@@ -5,6 +5,7 @@ const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "export",
   // 启用静态导出优化
   trailingSlash: false,
   // 压缩配置
@@ -40,7 +41,7 @@ const nextConfig = {
   // 重定向配置已移至 vercel.json 避免双重跳转
   // Next.js 层面只保留应用逻辑相关的重定向
   redirects: async () => {
-    return getLegacyBlogRedirects()
+    return []
   },
 }
 

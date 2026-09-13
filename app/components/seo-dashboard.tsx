@@ -32,7 +32,7 @@ export default function SEODashboard() {
     setError(null)
     
     try {
-      const response = await fetch('/api/seo-health')
+      const response = await fetch('/seo-health.json')
       if (!response.ok) throw new Error('Failed to fetch SEO report')
       
       const data = await response.json()

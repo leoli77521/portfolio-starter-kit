@@ -62,7 +62,7 @@ test('GSC review URLs are backed by deterministic decisions and sitemap exclusio
     return result
   }, {})
   const sitemap = fs.readFileSync(path.join(root, 'app', 'sitemap.ts'), 'utf8')
-  const template = fs.readFileSync(path.join(root, 'app', 'templates', '[tech]', '[role]', 'page.tsx'), 'utf8')
+  const template = fs.readFileSync(path.join(root, 'app', 'templates', '[tech]', '[role]', 'view.tsx'), 'utf8')
   const rss = fs.readFileSync(path.join(root, 'app', 'rss', 'route.ts'), 'utf8')
 
   assert.equal(new Set(paths).size, paths.length)

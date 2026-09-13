@@ -1,6 +1,6 @@
 import { buildLocalizedSitemap } from 'app/lib/localized-sitemap'
 
-export const revalidate = 3600
+export const dynamic = "force-static"
 
 export function GET() {
   return buildLocalizedSitemap('fr')

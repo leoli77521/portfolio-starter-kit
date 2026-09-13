@@ -1,11 +1,10 @@
+import { defaultOgImage } from './lib/seo'
 import './global.css'
 import type { Metadata, Viewport } from 'next'
 import { geistMono, geistSans } from './fonts'
 import { Navbar } from './components/nav'
-import { Analytics } from '@vercel/analytics/react'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider } from 'next-intl'
-import { getLocale, getMessages, getTranslations } from 'next-intl/server'
+import { getLocale, getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import Footer from './components/footer'
 import GoogleAnalytics from './components/google-analytics'
 import GoogleAdSense from './components/google-adsense'
@@ -27,8 +26,8 @@ export const viewport: Viewport = {
   colorScheme: 'dark light',
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale()
+export async function generateMetadata(locale: string = "en"): Promise<Metadata> {
+  setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'Metadata' })
   const title = t('homeTitle')
   const description = t('rootDescription')
@@ -64,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       images: [
         {
-          url: `${baseUrl}/og`,
+          url: defaultOgImage,
           width: 1200,
           height: 630,
           alt: 'ToLearn Blog homepage preview',
@@ -75,7 +74,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: [`${baseUrl}/og`],
+      images: [defaultOgImage],
     },
     robots: {
       index: true,
@@ -104,11 +103,12 @@ export async function generateMetadata(): Promise<Metadata> {
 const cx = (...classes: (string | undefined | false)[]) => classes.filter(Boolean).join(' ')
 
 export default async function RootLayout({
-  children,
+  children, locale = "en",
 }: {
   children: React.ReactNode
+  locale?: string
 }) {
-  const locale = await getLocale()
+  setRequestLocale(locale)
   const messages = await getMessages()
   const t = await getTranslations({ locale, namespace: 'Common' })
 
@@ -157,8 +157,8 @@ export default async function RootLayout({
             <Navbar />
             {children}
             <Footer />
-            <Analytics />
-            <SpeedInsights />
+
+
             <GoogleAdSense />
           </main>
         </NextIntlClientProvider>

@@ -102,7 +102,10 @@
     "subscribeCopy": "Un e-mail concis par semaine avec des notes à fort signal sur les agents de code, la visibilité search et les patterns d'exécution réels.",
     "successShort": "Merci pour votre abonnement !",
     "errorShort": "Impossible de s'abonner maintenant. Réessayez plus tard.",
-    "privacy": "Pas de spam. Désabonnement facile. Juste du signal."
+    "privacy": "Pas de spam. Désabonnement facile. Juste du signal.",
+    "rssTitle": "S’abonner par RSS",
+    "rssDescription": "Suivez les nouveaux articles dans votre lecteur RSS.",
+    "rssLink": "Ouvrir le flux RSS"
   },
   "Home": {
     "heroKicker": "Analyse indépendante pour builders",

@@ -102,7 +102,10 @@
     "subscribeCopy": "Eine knappe E-Mail pro Woche mit signalstarken Notizen zu Coding Agents, Suchsichtbarkeit und realen Umsetzungsmustern.",
     "successShort": "Danke fürs Abonnieren!",
     "errorShort": "Abo ist gerade nicht möglich. Bitte später erneut versuchen.",
-    "privacy": "Kein Spam. Einfach abbestellen. Nur Signal."
+    "privacy": "Kein Spam. Einfach abbestellen. Nur Signal.",
+    "rssTitle": "Per RSS abonnieren",
+    "rssDescription": "Neue Artikel in Ihrem RSS-Reader verfolgen.",
+    "rssLink": "RSS-Feed öffnen"
   },
   "Home": {
     "heroKicker": "Unabhängige Analyse für Builder",

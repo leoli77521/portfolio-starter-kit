@@ -38,7 +38,7 @@ export default function SeoMetricsDashboard() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch('/api/seo-metrics')
+    fetch('/seo-metrics.json')
       .then((response) => {
         if (!response.ok) throw new Error('Metrics endpoint failed')
         return response.json()

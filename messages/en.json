@@ -102,7 +102,10 @@
     "subscribeCopy": "One concise email per week with signal-first notes on coding agents, search visibility, and real execution patterns.",
     "successShort": "Thanks for subscribing!",
     "errorShort": "Unable to subscribe right now. Please try again later.",
-    "privacy": "No spam. Easy unsubscribe. Just signal."
+    "privacy": "No spam. Easy unsubscribe. Just signal.",
+    "rssTitle": "Subscribe via RSS",
+    "rssDescription": "Follow new articles in your RSS reader.",
+    "rssLink": "Open RSS feed"
   },
   "Home": {
     "heroKicker": "Independent analysis for builders",

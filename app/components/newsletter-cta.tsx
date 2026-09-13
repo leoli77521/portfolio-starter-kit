@@ -1,5 +1,7 @@
 'use client'
 
+import RssSubscription from './rss-subscription'
+
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Mail, CheckCircle, Loader2 } from 'lucide-react'
@@ -53,6 +55,8 @@ export function NewsletterCTA() {
     t('ctaBullets.three'),
     t('ctaBullets.four'),
   ]
+
+  if (!process.env.NEXT_PUBLIC_CONVERTKIT_FORM_ID) return <RssSubscription />
 
   return (
     <section id="newsletter" className="py-16 md:py-20">

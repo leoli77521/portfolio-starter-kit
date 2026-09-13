@@ -1,9 +1,10 @@
+import { staticOgPath } from './static-og'
 import { baseUrl } from './constants'
 
 const ABSOLUTE_URL_PATTERN = /^https?:\/\//i
 
 export const siteName = 'ToLearn Blog'
-export const defaultOgImage = `${baseUrl}/og`
+export const defaultOgImage = `${baseUrl}${staticOgPath()}`
 const metadataTitleSuffix = ` | ${siteName}`
 const DEFAULT_SEO_TITLE_LENGTH = 60 - metadataTitleSuffix.length
 const DEFAULT_SOCIAL_TITLE_LENGTH = 72 - metadataTitleSuffix.length
@@ -70,7 +71,7 @@ export function trimSocialTitle(
 export function resolveOgImage(image: string | undefined, fallbackTitle?: string): string {
   if (!image) {
     return fallbackTitle
-      ? `${defaultOgImage}?title=${encodeURIComponent(fallbackTitle)}`
+      ? `${baseUrl}${staticOgPath(fallbackTitle)}`
       : defaultOgImage
   }
 

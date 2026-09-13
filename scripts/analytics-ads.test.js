@@ -59,7 +59,7 @@ test('Google integrations use environment configuration and Consent Mode v2 defa
 test('AdSense is limited to English articles and the ad request waits for consent', () => {
   const adsense = read('app/components/google-adsense.tsx')
   const adUnit = read('app/components/AdUnit.tsx')
-  const article = read('app/blog/[slug]/page.tsx')
+  const article = read('app/blog/[slug]/view.tsx')
 
   assert.match(adsense, /\^\\\/blog\\\/\[\^\/\]\+\$/)
   assert.match(adsense, /requestIdleCallback/)

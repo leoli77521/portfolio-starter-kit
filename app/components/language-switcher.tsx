@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { Globe2 } from 'lucide-react'
 import {
   defaultLocale,
@@ -17,12 +17,11 @@ interface LanguageSwitcherProps {
 export function LanguageSwitcher({ variant = 'header' }: LanguageSwitcherProps) {
   const locale = useLocale()
   const pathname = usePathname()
-  const searchParams = useSearchParams()
   const t = useTranslations('LanguageSwitcher')
   const currentLocale = locales.includes(locale) ? locale : defaultLocale
 
   const handleChange = (nextLocale: string) => {
-    const query = searchParams.toString()
+    const query = window.location.search.slice(1)
     const nextPath = getContentPath(pathname || '/', nextLocale)
     window.location.href = query ? `${nextPath}?${query}` : nextPath
   }

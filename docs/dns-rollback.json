@@ -1,0 +1,20 @@
+{
+  "domain": "tolearn.blog",
+  "records": [
+    {
+      "type": "CNAME",
+      "name": "tolearn.blog",
+      "content": "06e1ab5c37f600e6.vercel-dns-017.com",
+      "proxied": false,
+      "ttl": 1
+    },
+    {
+      "type": "CNAME",
+      "name": "www",
+      "content": "06e1ab5c37f600e6.vercel-dns-017.com",
+      "proxied": false,
+      "ttl": 1
+    }
+  ],
+  "note": "Preserve all existing TXT verification records."
+}

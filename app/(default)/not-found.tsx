@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getLocale, getTranslations } from 'next-intl/server'
-import { baseUrl } from './sitemap'
-import { getBlogPosts } from './blog/utils'
-import { getContentPath, localizePath } from './lib/i18n-paths'
+import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server'
+import { baseUrl } from 'app/sitemap'
+import { getBlogPosts } from 'app/blog/utils'
+import { getContentPath, localizePath } from 'app/lib/i18n-paths'
 
 export const metadata: Metadata = {
   title: '404 - Page Not Found',
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 }
 
 export default async function NotFound() {
+  setRequestLocale("en")
   const locale = await getLocale()
   const t = await getTranslations({ locale, namespace: 'NotFound' })
   const allPosts = getBlogPosts()

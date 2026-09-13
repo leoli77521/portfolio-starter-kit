@@ -133,9 +133,9 @@ test('top AI authority posts have explicit share images', () => {
 
 test('AI directory pages exist for the main editorial entry points', () => {
   const directories = [
-    'app/ai-coding-agents/page.tsx',
-    'app/ai-tools/page.tsx',
-    'app/ai-models/page.tsx',
+    'app/ai-coding-agents/view.tsx',
+    'app/ai-tools/view.tsx',
+    'app/ai-models/view.tsx',
   ]
 
   for (const directoryPage of directories) {

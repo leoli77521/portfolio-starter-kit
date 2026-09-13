@@ -102,7 +102,10 @@
     "subscribeCopy": "每周一封简洁邮件，提供关于编码代理、搜索可见性和真实执行模式的高信号笔记。",
     "successShort": "订阅成功，谢谢！",
     "errorShort": "暂时无法订阅，请稍后重试。",
-    "privacy": "无垃圾邮件。可轻松退订。只保留信号。"
+    "privacy": "无垃圾邮件。可轻松退订。只保留信号。",
+    "rssTitle": "通过 RSS 订阅",
+    "rssDescription": "在 RSS 阅读器中关注新文章。",
+    "rssLink": "打开 RSS 订阅源"
   },
   "Home": {
     "heroKicker": "给建设者的独立分析",

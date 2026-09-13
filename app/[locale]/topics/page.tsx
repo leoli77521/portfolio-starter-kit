@@ -1,1 +1,4 @@
-export { default, generateMetadata } from '../../topics/page'
+import * as Implementation from '../../topics/view'
+import {setRequestLocale} from 'next-intl/server'
+export default function Page(props: any) { setRequestLocale(props.params.locale); return (Implementation.default as any)(props) }
+export function generateMetadata(props: any) { setRequestLocale(props.params.locale); return (Implementation.generateMetadata as any)(props) }

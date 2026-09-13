@@ -99,7 +99,7 @@ test('sitemap prioritizes English editorial canonicals while translations are re
 test('high-opportunity SEO pages use the planned title and actionable performance evidence', () => {
   const topicHubs = fs.readFileSync(path.join(root, 'app/lib/topic-hubs.ts'), 'utf8')
   const guides = fs.readFileSync(path.join(root, 'app/lib/guides.ts'), 'utf8')
-  const guidePage = fs.readFileSync(path.join(root, 'app/guides/[slug]/page.tsx'), 'utf8')
+  const guidePage = fs.readFileSync(path.join(root, 'app/guides/[slug]/view.tsx'), 'utf8')
 
   assert.match(
     topicHubs,

@@ -87,11 +87,12 @@ test('localized alternates include all UI locales for localizable pages', () => 
   })
 })
 
-test('middleware serves default-locale canonicals directly and removes an explicit en prefix', () => {
-  const middleware = fs.readFileSync(path.join(process.cwd(), 'middleware.ts'), 'utf8')
-
-  assert.match(middleware, /NEXT_INTL_LOCALE_HEADER/)
-  assert.match(middleware, /pathname === canonicalPath/)
-  assert.match(middleware, /default-locale-prefix-removal/)
-  assert.match(middleware, /NextResponse\.next\(\{/)
+test('static export serves English canonicals and redirects explicit en prefixes', () => {
+  const redirects = fs.readFileSync(path.join(process.cwd(), 'out/_redirects'), 'utf8')
+  const home = fs.readFileSync(path.join(process.cwd(), 'out/index.html'), 'utf8')
+  assert.match(redirects, /^\/en \/ 301$/m)
+  assert.match(redirects, /^\/en\/\* \/:splat 301$/m)
+  assert.match(home, /^<!DOCTYPE html><html/i)
+  assert.match(home, /<html[^>]*lang="en-US"/)
+  assert.match(home, /rel="canonical" href="https:\/\/tolearn\.blog"/)
 })

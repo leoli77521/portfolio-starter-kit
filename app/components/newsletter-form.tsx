@@ -1,5 +1,7 @@
 'use client'
 
+import RssSubscription from './rss-subscription'
+
 import { useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { ArrowUpRight, Mail } from 'lucide-react'
@@ -51,6 +53,8 @@ export default function NewsletterForm() {
       setLoading(false)
     }
   }
+
+  if (!process.env.NEXT_PUBLIC_CONVERTKIT_FORM_ID) return <RssSubscription />
 
   return (
     <div className="rounded-[1.75rem] border border-slate-200/70 bg-white/80 p-5 shadow-sm backdrop-blur theme-dark:border-slate-800 theme-dark:bg-slate-950/80">

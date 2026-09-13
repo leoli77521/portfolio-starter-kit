@@ -26,21 +26,7 @@ export function WebVitals() {
       metric_rating: rating,
     })
 
-    if (process.env.NODE_ENV === 'production') {
-      const body = JSON.stringify(metric)
-      const url = '/api/vitals'
 
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(url, body)
-      } else {
-        fetch(url, {
-          body,
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          keepalive: true,
-        }).catch(console.error)
-      }
-    }
   })
 
   return null

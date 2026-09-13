@@ -102,7 +102,10 @@
     "subscribeCopy": "Um e-mail conciso por semana com notas de alto sinal sobre coding agents, visibilidade em busca e padrões reais de execução.",
     "successShort": "Obrigado por assinar!",
     "errorShort": "Não foi possível assinar agora. Tente novamente mais tarde.",
-    "privacy": "Sem spam. Fácil de cancelar. Só sinal."
+    "privacy": "Sem spam. Fácil de cancelar. Só sinal.",
+    "rssTitle": "Assinar por RSS",
+    "rssDescription": "Acompanhe novos artigos no seu leitor RSS.",
+    "rssLink": "Abrir feed RSS"
   },
   "Home": {
     "heroKicker": "Análise independente para builders",

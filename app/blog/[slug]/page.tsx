@@ -27,7 +27,7 @@ import {
   isLocale,
   localizePath,
 } from 'app/lib/i18n-paths'
-import { getAbsoluteArticleAlternates, getArticlePath } from 'app/lib/blog-i18n'
+import { getAbsoluteArticleAlternates, getArticlePath, isPostTranslationReviewed } from 'app/lib/blog-i18n'
 import { findRelevantGuides } from 'app/lib/pseo-content'
 import {
   getFeaturedSeriesContextForPost,
@@ -148,39 +148,6 @@ function getArticleLocale(params: ArticlePageProps['params']) {
   return params.locale && isLocale(params.locale) ? params.locale : defaultLocale
 }
 
-function insertInArticleAd(source: string) {
-  const headingPositions: number[] = []
-  const linePattern = /^(.*)$/gm
-  let inCodeFence = false
-  let match: RegExpExecArray | null
-
-  while ((match = linePattern.exec(source)) !== null) {
-    const line = match[1]
-    if (/^\s*(```|~~~)/.test(line)) {
-      inCodeFence = !inCodeFence
-    } else if (!inCodeFence && /^##\s+\S/.test(line)) {
-      headingPositions.push(match.index)
-    }
-
-    if (linePattern.lastIndex === match.index) {
-      linePattern.lastIndex += 1
-    }
-  }
-
-  if (headingPositions.length < 2) {
-    return source
-  }
-
-  const targetPosition = source.length * 0.4
-  const insertionPosition =
-    headingPositions.find((position) => position >= targetPosition) ||
-    headingPositions[Math.floor(headingPositions.length / 2)]
-
-  return `${source.slice(0, insertionPosition).trimEnd()}\n\n<InArticleAdPlacement />\n\n${source
-    .slice(insertionPosition)
-    .trimStart()}`
-}
-
 function buildDescription(
   category: string | undefined,
   summary: string | undefined,
@@ -260,6 +227,8 @@ function generateArticleMetadata({ params }: ArticlePageProps): Metadata {
   const modifiedTime = updatedAt || publishedTime
   const ogImage = resolveOgImage(image, title)
   const hasFreshLocalizedContent = locale === defaultLocale || post.isTranslated
+  const shouldIndex = locale === defaultLocale ||
+    (hasFreshLocalizedContent && isPostTranslationReviewed(post.slug, locale))
   const articlePath = getArticlePath(post.slug, hasFreshLocalizedContent ? locale : defaultLocale)
   const canonicalUrl = `${baseUrl}${articlePath}`
   const optimizedDescription =
@@ -309,11 +278,11 @@ function generateArticleMetadata({ params }: ArticlePageProps): Metadata {
       languages: getAbsoluteArticleAlternates(post.slug, baseUrl),
     },
     robots: {
-      index: hasFreshLocalizedContent,
+      index: shouldIndex,
       follow: true,
       nocache: true,
       googleBot: {
-        index: hasFreshLocalizedContent,
+        index: shouldIndex,
         follow: true,
         noimageindex: false,
         'max-video-preview': -1,
@@ -416,7 +385,6 @@ export default function BlogArticle({ params }: ArticlePageProps) {
   const clusterSiblingPosts = getSiblingPostsForPost(cleanSlug, allPosts, 3)
   const inArticleAdSlot = process.env.NEXT_PUBLIC_IN_ARTICLE_AD_SLOT?.trim() || ''
   const shouldRenderInArticleAd = locale === defaultLocale && /^\d+$/.test(inArticleAdSlot)
-  const articleContent = shouldRenderInArticleAd ? insertInArticleAd(post.content) : post.content
   const articleMdxComponents = shouldRenderInArticleAd
     ? {
         InArticleAdPlacement: () => <InArticleAd slot={inArticleAdSlot} />,
@@ -731,8 +699,9 @@ export default function BlogArticle({ params }: ArticlePageProps) {
           <article className="surface-panel px-6 py-8 md:px-10 md:py-10">
             <div className="prose max-w-none">
               <CustomMDX
-                source={articleContent}
+                slug={cleanSlug}
                 locale={locale}
+                contentLocale={post.locale}
                 components={articleMdxComponents}
               />
             </div>

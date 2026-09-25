@@ -46,6 +46,25 @@ test('language sitemap and freshness policy are wired into the production surfac
   assert.match(i18n, /isPostTranslationReviewed/)
 })
 
+test('pending translations stay readable but are excluded from indexable alternates', () => {
+  const {
+    getAvailablePostLocales,
+    getArticlePath,
+    isPostTranslationFresh,
+    isPostTranslationReviewed,
+  } = require('../app/lib/blog-i18n')
+  const slug = 'ai-agent-tools-comparison-2026'
+
+  assert.equal(isPostTranslationFresh(slug, 'zh'), true)
+  assert.equal(isPostTranslationReviewed(slug, 'zh'), false)
+  assert.equal(getArticlePath(slug, 'zh'), `/zh/blog/${slug}`)
+  assert.deepEqual(getAvailablePostLocales(slug), ['en'])
+
+  const article = fs.readFileSync(path.join(root, 'app', 'blog', '[slug]', 'page.tsx'), 'utf8')
+  assert.match(article, /hasFreshLocalizedContent && isPostTranslationReviewed\(post\.slug, locale\)/)
+  assert.match(article, /index: shouldIndex/)
+})
+
 test('AI authority audit is closed for images, tags, body links, and hub assignments', () => {
   const audit = require('./audit-ai-seo.js').runAudit({rootDir: root})
   assert.equal(audit.summary.primaryHubCoveragePercent, 100)

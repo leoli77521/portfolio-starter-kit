@@ -32,15 +32,27 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },
-  // SEO 优化 - Headers 已移至 vercel.json 避免重复配置
-  // 仅保留 Next.js 特定的 headers
+  // Apply these headers on both Vercel and Cloudflare.
   headers: async () => {
-    return []
+    return [{
+      source: '/:path*',
+      headers: [
+        {key: 'X-Content-Type-Options', value: 'nosniff'},
+        {key: 'X-Frame-Options', value: 'DENY'},
+        {key: 'Referrer-Policy', value: 'origin-when-cross-origin'},
+        {key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload'},
+        {key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()'},
+      ],
+    }]
   },
-  // 重定向配置已移至 vercel.json 避免双重跳转
-  // Next.js 层面只保留应用逻辑相关的重定向
   redirects: async () => {
-    return getLegacyBlogRedirects()
+    return [
+      {source: '/sitemap', destination: '/sitemap.xml', permanent: true},
+      {source: '/index.html', destination: '/', permanent: true},
+      {source: '/index.php', destination: '/', permanent: true},
+      {source: '/index.htm', destination: '/', permanent: true},
+      ...getLegacyBlogRedirects(),
+    ]
   },
 }
 

@@ -1,6 +1,6 @@
 {
   "id": "llm-benchmark-title-round-1",
-  "status": "running",
+  "status": "completed-inconclusive",
   "page": "/blog/llm-coding-benchmark-comparison-2026",
   "goal": "Increase organic CTR without reducing average position or assisted conversions.",
   "startedAt": "2026-08-21",
@@ -39,6 +39,25 @@
     "aiSearchImpressions": 146,
     "previousAiSearchImpressions": 325,
     "decision": "No change before the scheduled 2026-09-11 review; preserve one-variable attribution."
+  },
+  "review": {
+    "observedAt": "2026-09-24",
+    "source": "Google Search Console, last 28 days versus previous 28 days",
+    "currentPeriod": "2026-08-26 to 2026-09-22",
+    "previousPeriod": "2026-07-29 to 2026-08-25",
+    "pageImpressions": 1494,
+    "previousPageImpressions": 6129,
+    "pageClicks": 0,
+    "previousPageClicks": 1,
+    "siteAveragePosition": 20.4,
+    "previousSiteAveragePosition": 16.8,
+    "decision": "The title variant did not produce a measurable click lift. Site and page visibility also fell, so causality is unclear. End the first round and test a query-aligned SEO title only; preserve body and numeric benchmark data until source verification."
+  },
+  "nextTest": {
+    "startedAt": "2026-09-24",
+    "variable": "seoTitle",
+    "value": "LLM Coding Benchmarks 2026: Scores",
+    "reviewAfter": "2026-10-22"
   },
   "decisionRule": "Ship the next step only when the completed window has a meaningful CTR lift and no material loss in average position or core-page conversions."
 }

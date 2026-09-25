@@ -2,7 +2,7 @@
   "private": true,
   "scripts": {
     "translate:i18n": "node scripts/translate-blog-posts.js",
-    "prepare:i18n": "node scripts/generate-blog-translation-manifest.js && node scripts/generate-search-index.js",
+    "prepare:i18n": "node scripts/generate-blog-translation-manifest.js && node scripts/generate-blog-content-bundle.js && node scripts/generate-mdx-modules.mjs && node scripts/generate-search-index.js",
     "audit:i18n": "node scripts/audit-blog-translations.js",
     "audit:i18n:strict": "node scripts/audit-blog-translations.js --strict",
     "audit:i18n:quality": "node scripts/audit-translation-quality.js",
@@ -13,12 +13,16 @@
     "audit:benchmark": "node scripts/audit-benchmark-evidence.js",
     "dev": "pnpm prepare:i18n && next dev",
     "build": "pnpm prepare:i18n && next build",
+    "cf:build": "pnpm prepare:i18n && opennextjs-cloudflare build && node scripts/copy-cloudflare-static.js",
+    "cf:preview": "opennextjs-cloudflare preview",
+    "cf:deploy": "pnpm cf:build && opennextjs-cloudflare deploy",
     "start": "next start",
-    "test": "node --test scripts/*.test.js"
+    "test": "pnpm prepare:i18n && node --test scripts/*.test.js"
   },
   "dependencies": {
     "@giscus/react": "^3.1.0",
     "@next/third-parties": "14.2.18",
+    "@opennextjs/cloudflare": "1.15.0",
     "@tailwindcss/postcss": "4.1.18",
     "@types/node": "20.11.17",
     "@types/qrcode": "^1.5.5",
@@ -28,7 +32,7 @@
     "@vercel/speed-insights": "^1.0.9",
     "geist": "1.2.2",
     "lucide-react": "^0.535.0",
-    "next": "14.2.18",
+    "next": "14.2.35",
     "next-intl": "^4.13.0",
     "next-mdx-remote": "^6.0.0",
     "next-sitemap": "^4.2.3",
@@ -54,5 +58,9 @@
       "@types/react-dom": "^18.3.1"
     }
   },
-  "packageManager": "pnpm@10.30.3+sha512.c961d1e0a2d8e354ecaa5166b822516668b7f44cb5bd95122d590dd81922f606f5473b6d23ec4a5be05e7fcd18e8488d47d978bbe981872f1145d06e9a740017"
+  "packageManager": "pnpm@10.30.3+sha512.c961d1e0a2d8e354ecaa5166b822516668b7f44cb5bd95122d590dd81922f606f5473b6d23ec4a5be05e7fcd18e8488d47d978bbe981872f1145d06e9a740017",
+  "devDependencies": {
+    "@mdx-js/mdx": "3.1.1",
+    "wrangler": "^4.139.0"
+  }
 }

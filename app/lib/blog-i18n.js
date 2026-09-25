@@ -1,5 +1,5 @@
-const fs = require('fs')
 const path = require('path')
+const metadataBundle = require('./blog-translation-metadata.generated.json')
 const {
   defaultLocale,
   isLocale,
@@ -39,15 +39,9 @@ function normalizeSlug(value) {
 }
 
 function getSourcePostMap() {
-  if (!fs.existsSync(blogPostsDirectory)) {
-    return new Map()
-  }
-
   return new Map(
-    fs
-      .readdirSync(blogPostsDirectory)
-      .filter((file) => path.extname(file) === '.mdx')
-      .map((file) => [createCleanSlug(file), path.join(blogPostsDirectory, file)])
+    Object.keys(metadataBundle.sources)
+      .map((slug) => [createCleanSlug(slug), path.join(blogPostsDirectory, `${slug}.mdx`)])
   )
 }
 
@@ -72,7 +66,7 @@ function hasPostTranslation(slug, locale) {
     return false
   }
 
-  return fs.existsSync(getPostTranslationPath(slug, locale))
+  return Object.hasOwn(metadataBundle.translations[locale] || {}, normalizeSlug(slug))
 }
 
 function isPostTranslationFresh(slug, locale) {
@@ -109,15 +103,7 @@ function getTranslatedPostSlugsForLocale(locale) {
     return []
   }
 
-  const directory = getTranslationDirectory(locale)
-  if (!fs.existsSync(directory)) {
-    return []
-  }
-
-  return fs
-    .readdirSync(directory)
-    .filter((file) => path.extname(file) === '.mdx')
-    .map((file) => path.basename(file, '.mdx'))
+  return Object.keys(metadataBundle.translations[locale] || {})
     .filter(hasSourcePost)
     .sort()
 }
@@ -128,7 +114,10 @@ function getAvailablePostLocales(slug) {
     return []
   }
 
-  return locales.filter((locale) => locale === defaultLocale || isPostTranslationFresh(safeSlug, locale))
+  return locales.filter((locale) =>
+    locale === defaultLocale ||
+    (isPostTranslationFresh(safeSlug, locale) && isPostTranslationReviewed(safeSlug, locale))
+  )
 }
 
 function getArticlePath(slug, locale = defaultLocale) {
@@ -163,38 +152,12 @@ function getAbsoluteArticleAlternates(slug, baseUrl) {
   )
 }
 
-function parseFrontmatter(fileContent) {
-  const frontmatterRegex = /---\s*([\s\S]*?)\s*---/
-  const match = frontmatterRegex.exec(fileContent)
-
-  if (!match) {
-    return {}
-  }
-
-  const metadata = {}
-  match[1]
-    .trim()
-    .split('\n')
-    .forEach((line) => {
-      const [key, ...valueParts] = line.split(': ')
-      const trimmedKey = key.trim()
-
-      if (!trimmedKey) {
-        return
-      }
-
-      metadata[trimmedKey] = valueParts.join(': ').trim().replace(/^['"](.*)['"]$/, '$1')
-    })
-
-  return metadata
-}
-
 function readMetadata(filePath) {
-  try {
-    return parseFrontmatter(fs.readFileSync(filePath, 'utf8'))
-  } catch {
-    return {}
-  }
+  const sourceSlug = path.basename(filePath, '.mdx')
+  const locale = path.basename(path.dirname(filePath))
+  return locale === 'posts'
+    ? metadataBundle.sources[sourceSlug] || {}
+    : metadataBundle.translations[locale]?.[sourceSlug] || {}
 }
 
 function validatePostTranslations(slugs = featuredTranslatedPostSlugs) {

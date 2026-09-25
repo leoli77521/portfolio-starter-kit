@@ -1,12 +1,8 @@
-import fs from 'node:fs/promises'
-import path from 'node:path'
 import { NextResponse } from 'next/server'
-
-const storePath = path.join(process.cwd(), 'data', 'seo-monitoring.json')
+import store from 'data/seo-monitoring.json'
 
 export async function GET() {
   try {
-    const store = JSON.parse(await fs.readFile(storePath, 'utf8'))
     const latest = store.snapshots?.at(-1) || null
 
     return NextResponse.json(

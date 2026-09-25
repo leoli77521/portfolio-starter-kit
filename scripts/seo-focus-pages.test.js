@@ -103,7 +103,7 @@ test('high-opportunity SEO pages use the planned title and actionable performanc
 
   assert.match(
     topicHubs,
-    /seoTitle: 'SEO Fundamentals: Google SEO Basics Checklist \(2026\)'/
+    /seoTitle: 'SEO Fundamentals: 2026 Beginner Checklist'/
   )
   assert.match(guides, /metric: 'LCP'[\s\S]*target: '≤ 2\.5 seconds'/)
   assert.match(guides, /metric: 'INP'[\s\S]*target: '≤ 200 milliseconds'/)

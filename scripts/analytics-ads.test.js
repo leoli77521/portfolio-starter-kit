@@ -60,6 +60,7 @@ test('AdSense is limited to English articles and the ad request waits for consen
   const adsense = read('app/components/google-adsense.tsx')
   const adUnit = read('app/components/AdUnit.tsx')
   const article = read('app/blog/[slug]/page.tsx')
+  const mdxCompiler = read('scripts/generate-mdx-modules.mjs')
 
   assert.match(adsense, /\^\\\/blog\\\/\[\^\/\]\+\$/)
   assert.match(adsense, /requestIdleCallback/)
@@ -67,8 +68,8 @@ test('AdSense is limited to English articles and the ad request waits for consen
   assert.match(adUnit, /ad_storage !== 'granted'/)
   assert.match(adUnit, /requestedRef\.current = true/)
   assert.match(adUnit, /if \(!hasAdStorageConsent\)/)
-  assert.match(article, /source\.length \* 0\.4/)
-  assert.match(article, /headingPositions\.length < 2/)
+  assert.match(mdxCompiler, /source\.length \* 0\.4/)
+  assert.match(mdxCompiler, /positions\.length < 2/)
   assert.match(article, /locale === defaultLocale/)
   assert.match(article, /NEXT_PUBLIC_IN_ARTICLE_AD_SLOT/)
 })

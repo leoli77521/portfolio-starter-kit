@@ -247,8 +247,15 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
               {hub.title}
             </h1>
             <p className="mt-4 text-base leading-8 text-slate-600 theme-dark:text-slate-300 md:text-lg">
-              {hub.seoDescription || hub.description}
+              {hub.description}
             </p>
+            {hub.slug === 'seo-fundamentals' ? (
+              <nav aria-label="SEO fundamentals guide sections" className="mt-5 flex flex-wrap gap-3 text-sm">
+                <a className="editorial-link" href="#seo-guide">Start with the basics</a>
+                <a className="editorial-link" href="#checklist">Use the checklist</a>
+                <a className="editorial-link" href="#faq">Read common questions</a>
+              </nav>
+            ) : null}
             {!shouldIndex ? (
               <p className="mt-3 text-sm leading-7 text-slate-500 theme-dark:text-slate-400">
                 This hub currently acts as a planning layer rather than a fully populated archive,
@@ -310,7 +317,7 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
           </div>
 
           {guideSections.length > 0 ? (
-            <div className="surface-panel px-6 py-6 md:px-8">
+            <div id={hub.slug === 'seo-fundamentals' ? 'seo-guide' : undefined} className="surface-panel px-6 py-6 md:px-8">
               <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                 <div>
                   <p className="section-kicker">Guide</p>

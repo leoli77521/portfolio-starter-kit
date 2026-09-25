@@ -1,8 +1,7 @@
 import Link from 'next/link'
-import { MDXRemote, MDXRemoteProps } from 'next-mdx-remote/rsc'
 import { highlight } from 'sugar-high'
 import React from 'react'
-import remarkGfm from 'remark-gfm'
+import { getCompiledMdx } from 'app/lib/mdx-generated'
 import { slugify } from '@/app/lib/formatters'
 import { getArticlePath } from 'app/lib/blog-i18n'
 import { defaultLocale, localizePath } from 'app/lib/i18n-paths'
@@ -206,24 +205,23 @@ const baseComponents = {
   table: NativeTable,
 } as MDXComponents
 
-interface CustomMDXProps extends Omit<MDXRemoteProps, 'components'> {
+interface CustomMDXProps {
+  slug: string
   components?: MDXComponents
   locale?: string
+  contentLocale?: string
 }
 
-export function CustomMDX({
+export async function CustomMDX({
+  slug,
   components: userComponents,
   locale = defaultLocale,
-  ...props
+  contentLocale = locale,
 }: CustomMDXProps) {
+  const Content = await getCompiledMdx(slug, contentLocale, Boolean(userComponents?.InArticleAdPlacement))
+  if (!Content) return null
   return (
-    <MDXRemote
-      {...props}
-      options={{
-        mdxOptions: {
-          remarkPlugins: [remarkGfm],
-        },
-      }}
+    <Content
       components={{ ...baseComponents, a: createCustomLink(locale), ...(userComponents || {}) }}
     />
   )

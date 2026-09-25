@@ -1,5 +1,6 @@
 import { timingSafeEqual } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
+import { POST as triggerSeoHealth } from 'app/api/seo-health/route'
 
 function isAuthorized(authHeader: string | null, secret: string) {
   const expected = `Bearer ${secret}`
@@ -25,13 +26,13 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const response = await fetch(`${request.nextUrl.origin}/api/seo-health`, {
+    const response = await triggerSeoHealth(new NextRequest(`${request.nextUrl.origin}/api/seo-health`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ webhook: true }),
-    })
+    }))
 
     if (!response.ok) {
       throw new Error(`SEO health check failed: ${response.status}`)

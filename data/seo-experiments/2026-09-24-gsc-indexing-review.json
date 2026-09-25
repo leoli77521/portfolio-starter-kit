@@ -1,0 +1,56 @@
+{
+  "property": "sc-domain:tolearn.blog",
+  "observedAt": "2026-09-24",
+  "source": "authenticated Google Search Console UI",
+  "performance": {
+    "currentPeriod": "2026-08-26 to 2026-09-22",
+    "previousPeriod": "2026-07-29 to 2026-08-25",
+    "currentClicks": 2,
+    "previousClicks": 6,
+    "currentImpressionsApprox": 6340,
+    "previousImpressionsApprox": 11900,
+    "currentAveragePosition": 20.4,
+    "previousAveragePosition": 16.8,
+    "benchmarkPage": {"currentImpressions": 1494, "previousImpressions": 6129, "currentClicks": 0, "previousClicks": 1},
+    "seoFundamentalsHub": {"currentImpressions": 3778, "previousImpressions": 3987, "currentClicks": 0},
+    "topQueryChanges": [
+      {"query": "seo fundamentals", "currentImpressions": 2110, "previousImpressions": 2156, "currentClicks": 0},
+      {"query": "llm benchmark scores 2026 coding math reasoning comparison", "currentImpressions": 345, "previousImpressions": 671, "currentClicks": 0}
+    ],
+    "countryExamples": [
+      {"country": "United States", "currentImpressions": 3949, "previousImpressions": 5757},
+      {"country": "United Kingdom", "currentImpressions": 504, "previousImpressions": 913}
+    ],
+    "deviceBreakdown": [
+      {"device": "desktop", "currentImpressions": 4700, "previousImpressions": 9708},
+      {"device": "mobile", "currentImpressions": 1634, "previousImpressions": 2165}
+    ]
+  },
+  "indexing": {
+    "reportUpdatedAt": "2026-09-20",
+    "indexed": 121,
+    "notIndexed": 296,
+    "crawledNotIndexed": 121,
+    "redirectErrors": 11,
+    "other4xx": 6,
+    "other4xxExamples": [
+      "/th/blog/spaces-vs-tabs",
+      "/th/blog/ai-agents-production-guide",
+      "/zh/blog/ai-agent-tools-comparison-2026",
+      "/pt/blog/2026-04-02-hooks-plugins-sessions-ai-agents",
+      "/templates/nextjs/backend-developer",
+      "/tags/keyword-research"
+    ],
+    "redirectErrorExamples": [
+      "/th/blog/ai-javascript-seo-blog",
+      "/de/blog/ai-generated-presentations",
+      "/fr/blog/2026-03-10-google-gemini-phone-layer",
+      "/blog/sora-2-azure-ai-generated-reality",
+      "/topics/ai-model-comparisons"
+    ],
+    "discoveredNotIndexed": 69,
+    "noindex": 62,
+    "review": "Crawled-not-indexed examples include pending localized articles, an OG image URL, and English editorial articles. Pending translations and the OG URL are not indexing targets; English articles need separate content and internal-link review. Redirect-error examples were last crawled in July and August; GSC validation has been running since August 21."
+  },
+  "followUp": "After deployment, inspect live response and final redirect destination for the 11 redirect errors and 6 other-4xx URLs, then review GSC validation. Do not request indexing for expected noindex translations."
+}

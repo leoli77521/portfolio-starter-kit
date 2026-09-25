@@ -10,6 +10,13 @@
 
 # next.js
 /.next/
+/.open-next/
+/.wrangler/
+/app/lib/mdx-generated/
+/app/lib/blog-content.generated.json
+/app/lib/blog-source.generated.json
+/app/lib/blog-translation-metadata.generated.json
+/app/lib/blog-translations-*.generated.json
 /out/
 
 # production

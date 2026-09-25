@@ -1,5 +1,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
+const sourcePosts = require('./blog-source.generated.json')
+const bundledClusters = require('../../data/ai-topic-clusters.json')
 
 const slugMappings = {
   SEO: 'seo-optimization-guide',
@@ -22,8 +24,7 @@ function createSlug(fileName) {
     .replace(/^-|-$/g, '')
 }
 
-function parseFrontmatter(filePath) {
-  const raw = fs.readFileSync(filePath, 'utf8')
+function parseFrontmatter(raw) {
   const match = /^---\s*([\s\S]*?)\s*---/.exec(raw)
 
   if (!match) {
@@ -77,14 +78,15 @@ function parseTagCount(value) {
     .filter(Boolean).length
 }
 
-function getPosts(rootDir) {
+function getPosts(rootDir, bundled = false) {
   const postsDir = path.join(rootDir, 'app', 'blog', 'posts')
+  const entries = bundled
+    ? Object.entries(sourcePosts).map(([name, raw]) => [`${name}.mdx`, raw])
+    : fs.readdirSync(postsDir).filter((file) => file.endsWith('.mdx'))
+      .map((file) => [file, fs.readFileSync(path.join(postsDir, file), 'utf8')])
 
-  return fs
-    .readdirSync(postsDir)
-    .filter((file) => file.endsWith('.mdx'))
-    .map((file) => {
-      const parsed = parseFrontmatter(path.join(postsDir, file))
+  return entries.map(([file, raw]) => {
+      const parsed = parseFrontmatter(raw)
       const contentLinks = parsed.content.match(/\/(?:blog|topics|guides|categories|tags)\//g) || []
 
       return {
@@ -110,10 +112,11 @@ function buildIssue(type, severity, post, message) {
 
 function runAudit(options = {}) {
   const rootDir = options.rootDir || process.cwd()
-  const clustersPath = path.join(rootDir, 'data', 'ai-topic-clusters.json')
-  const clusters = JSON.parse(fs.readFileSync(clustersPath, 'utf8'))
+  const clusters = options.rootDir
+    ? JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'ai-topic-clusters.json'), 'utf8'))
+    : bundledClusters
   const hubSlugs = new Set(clusters.hubs.map((hub) => hub.slug))
-  const posts = getPosts(rootDir)
+  const posts = getPosts(rootDir, !options.rootDir)
   const aiPosts = posts.filter((post) => post.metadata.category === 'AI Technology')
 
   const issues = []

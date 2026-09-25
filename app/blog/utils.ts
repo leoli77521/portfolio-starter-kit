@@ -1,5 +1,5 @@
-import fs from 'fs'
 import path from 'path'
+import sourcePosts from 'app/lib/blog-source.generated.json'
 import type { BlogMetadata, Heading } from '@/app/types'
 import {
   formatDate as formatDateUtil,
@@ -13,7 +13,6 @@ import { defaultLocale, isLocale } from 'app/lib/i18n-paths'
 import {
   getArticlePath,
   getAvailablePostLocales,
-  getPostTranslationPath,
   isPostTranslationFresh,
 } from 'app/lib/blog-i18n'
 
@@ -93,15 +92,6 @@ function parseFrontmatter(fileContent: string) {
   return { metadata: metadata as Metadata, content }
 }
 
-function getMDXFiles(dir: string): string[] {
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === '.mdx')
-}
-
-function readMDXFile(filePath: string): { metadata: Metadata; content: string } {
-  const rawContent = fs.readFileSync(filePath, 'utf-8')
-  return parseFrontmatter(rawContent)
-}
-
 function createCleanSlug(filename: string): string {
   return createCleanSlugUtil(path.basename(filename, path.extname(filename)))
 }
@@ -133,13 +123,10 @@ const translatableMetadataKeys: Array<keyof Metadata> = [
   'reviewStatus',
 ]
 
-const postsDirectory = path.join(process.cwd(), 'app', 'blog', 'posts')
-
-function getMDXData(dir: string): BlogPost[] {
-  const mdxFiles = getMDXFiles(dir)
-  return mdxFiles.map((file) => {
-    const { metadata, content } = readMDXFile(path.join(dir, file))
-    const slug = createCleanSlug(file)
+function getMDXData(): BlogPost[] {
+  return Object.entries(sourcePosts).map(([filename, rawContent]) => {
+    const { metadata, content } = parseFrontmatter(rawContent)
+    const slug = createCleanSlug(filename)
 
     return {
       metadata,
@@ -171,6 +158,17 @@ function mergeTranslationMetadata(source: Metadata, translation: Partial<Metadat
   return merged
 }
 
+function getTranslationContent(locale: string, slug: string): string | undefined {
+  switch (locale) {
+    case 'zh': return require('app/lib/blog-translations-zh.generated.json')[slug]
+    case 'de': return require('app/lib/blog-translations-de.generated.json')[slug]
+    case 'fr': return require('app/lib/blog-translations-fr.generated.json')[slug]
+    case 'th': return require('app/lib/blog-translations-th.generated.json')[slug]
+    case 'pt': return require('app/lib/blog-translations-pt.generated.json')[slug]
+    default: return undefined
+  }
+}
+
 function localizePost(post: BlogPost, locale = defaultLocale): BlogPost {
   const safeLocale = getSafeLocale(locale)
   const availableLocales = getAvailablePostLocales(post.slug)
@@ -186,7 +184,9 @@ function localizePost(post: BlogPost, locale = defaultLocale): BlogPost {
     }
   }
 
-  const { metadata, content } = readMDXFile(getPostTranslationPath(post.slug, safeLocale))
+  const translation = getTranslationContent(safeLocale, post.slug)
+  if (!translation) return post
+  const { metadata, content } = parseFrontmatter(translation)
 
   return {
     ...post,
@@ -202,7 +202,7 @@ function localizePost(post: BlogPost, locale = defaultLocale): BlogPost {
 
 export function getBlogPosts(locale = defaultLocale) {
   const safeLocale = getSafeLocale(locale)
-  return getMDXData(postsDirectory).map((post) => localizePost(post, safeLocale))
+  return getMDXData().map((post) => localizePost(post, safeLocale))
 }
 
 export function getBlogPost(
@@ -213,7 +213,7 @@ export function getBlogPost(
   const { fallbackToDefault = true } = options
   const safeLocale = getSafeLocale(locale)
   const normalizedSlug = resolveBlogSlug(requestedSlug)
-  const posts = getMDXData(postsDirectory)
+  const posts = getMDXData()
   let post = posts.find((item) => item.slug === normalizedSlug)
 
   if (!post) {

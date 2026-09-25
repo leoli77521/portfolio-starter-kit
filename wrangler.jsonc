@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tolearn-blog",
+  "workers_dev": true,
+  "account_id": "23c0c44113e1dd0d5f5474ef0dc2937d",
+  "main": "cloudflare-worker.js",
+  "compatibility_date": "2026-09-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": {"crons": ["0 9 * * *"]},
+  "routes": [
+    {"pattern": "tolearn.blog/*", "zone_name": "tolearn.blog"},
+    {"pattern": "www.tolearn.blog/*", "zone_name": "tolearn.blog"}
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {"enabled": true}
+}

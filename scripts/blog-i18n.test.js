@@ -65,17 +65,12 @@ test('article paths localize only when a real translation exists', () => {
   assert.equal(getArticlePath(missingSlug, 'zh'), `/blog/${missingSlug}`)
 })
 
-test('available post locales and hreflang alternates reflect existing translation files', () => {
-  assert.deepEqual(getAvailablePostLocales(translatedSlug), locales)
+test('available post locales and hreflang alternates include only reviewed translations', () => {
+  assert.deepEqual(getAvailablePostLocales(translatedSlug), [defaultLocale])
   assert.deepEqual(getAvailablePostLocales(missingSlug), [])
 
   assert.deepEqual(getArticleAlternates(translatedSlug), {
     [localeLanguageTags.en]: `/blog/${translatedSlug}`,
-    [localeLanguageTags.zh]: `/zh/blog/${translatedSlug}`,
-    [localeLanguageTags.de]: `/de/blog/${translatedSlug}`,
-    [localeLanguageTags.fr]: `/fr/blog/${translatedSlug}`,
-    [localeLanguageTags.th]: `/th/blog/${translatedSlug}`,
-    [localeLanguageTags.pt]: `/pt/blog/${translatedSlug}`,
     'x-default': `/blog/${translatedSlug}`,
   })
 
@@ -122,7 +117,12 @@ test('translation manifests match available files while English-first pages may 
       const isFresh = nonDefaultLocales.every((currentLocale) =>
         isPostTranslationFresh(slug, currentLocale)
       )
-      assert.deepEqual(getAvailablePostLocales(slug), isFresh ? locales : [defaultLocale])
+      assert.deepEqual(
+        getAvailablePostLocales(slug),
+        isFresh ? [defaultLocale, ...nonDefaultLocales.filter((currentLocale) =>
+          isPostTranslationReviewed(slug, currentLocale)
+        )] : [defaultLocale]
+      )
     }
 
     const report = validatePostTranslations(translatedSlugs)

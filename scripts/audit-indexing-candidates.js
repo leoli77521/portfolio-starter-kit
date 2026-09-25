@@ -152,12 +152,12 @@ function classify(rawUrl) {
     const reviewed = isPostTranslationReviewed(slug, locale)
     return {
       url: rawUrl,
-      decision: fresh && reviewed ? 'index' : fresh ? 'review' : 'noindex',
+      decision: fresh && reviewed ? 'index' : 'noindex',
       target: fresh ? pathname : `/blog/${slug}`,
       reason: fresh && reviewed
         ? 'Translation is current and has completed human review.'
         : fresh
-          ? 'Translation is current but remains out of localized sitemaps until human review is recorded.'
+          ? 'Translation is current but emits noindex until human review is recorded.'
         : 'Translation is missing or stale; keep the page accessible but out of the index until reviewed.',
     }
   }

@@ -1,6 +1,15 @@
+import { timingSafeEqual } from 'node:crypto'
 import { getBlogPosts } from 'app/blog/utils'
 import { NextResponse } from 'next/server'
 import type { SearchResult } from '@/app/types'
+
+function isAuthorized(authHeader: string | null, secret: string) {
+  const expected = `Bearer ${secret}`
+  if (!authHeader || authHeader.length !== expected.length) {
+    return false
+  }
+  return timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected))
+}
 
 // Cache configuration
 const CACHE_TTL = 60 * 60 * 1000 // 1 hour in milliseconds
@@ -64,12 +73,15 @@ function invalidateSearchCache(): void {
   cacheTimestamp = null
 }
 
-// POST endpoint to manually invalidate cache (protected)
+// POST endpoint to manually invalidate cache (protected, fail-closed)
 export async function POST(request: Request) {
-  const authHeader = request.headers.get('authorization')
   const expectedToken = process.env.CACHE_INVALIDATION_TOKEN
 
-  if (expectedToken && authHeader !== `Bearer ${expectedToken}`) {
+  if (!expectedToken) {
+    return NextResponse.json({ error: 'Server misconfigured' }, { status: 500 })
+  }
+
+  if (!isAuthorized(request.headers.get('authorization'), expectedToken)) {
     return new Response('Unauthorized', { status: 401 })
   }
 

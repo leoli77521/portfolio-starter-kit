@@ -80,7 +80,6 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: {
       index: true,
       follow: true,
-      nocache: true,
       googleBot: {
         index: true,
         follow: true,
@@ -136,7 +135,6 @@ export default async function RootLayout({
 
         {/* 图标优化 */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="alternate" type="application/rss+xml" href="/rss" title="ToLearn Blog RSS Feed" />
 
         <script
@@ -145,7 +143,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className={cx('antialiased max-w-7xl mx-4 lg:mx-auto mt-8 lg:mt-12')}>
+      <body className={cx('antialiased max-w-7xl mx-4 lg:mx-auto mt-4 lg:mt-6')}>
         <a href="#main-content" className="skip-to-content">
           {t('skipToContent')}
         </a>
@@ -153,14 +151,16 @@ export default async function RootLayout({
           <GooglePrivacyMessage />
           <GoogleAnalytics />
           <WebVitals />
-          <main id="main-content" className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0" role="main">
+          <div className="flex-auto min-w-0 flex flex-col px-2 md:px-0">
             <Navbar />
-            {children}
+            <main id="main-content" className="flex-auto min-w-0" role="main">
+              {children}
+            </main>
             <Footer />
             <Analytics />
             <SpeedInsights />
             <GoogleAdSense />
-          </main>
+          </div>
         </NextIntlClientProvider>
       </body>
     </html>

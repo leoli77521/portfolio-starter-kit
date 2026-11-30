@@ -142,7 +142,16 @@
     "latestKicker": "最新记录",
     "latestTitle": "笔记本里的新文章",
     "latestBody": "覆盖 AI 系统、搜索可见性与现代 Web 执行的最新分析。",
-    "latestLink": "查看所有文章"
+    "latestLink": "查看所有文章",
+    "directoriesKicker": "专题目录",
+    "directoriesTitle": "进入 AI 归档的三条清晰路径",
+    "directoriesBody": "按你当前的决策场景选择入口：模型选型、开发工具评估，或编程 Agent 架构。",
+    "dirModelsLabel": "AI 模型与基准评测",
+    "dirModelsDesc": "按基准表现、任务适配、成本与生产落地维度对比主流模型。",
+    "dirToolsLabel": "开发者 AI 工具",
+    "dirToolsDesc": "结合工作流、代码审查负担与自动化边界挑选开发工具。",
+    "dirAgentsLabel": "AI 编程 Agent",
+    "dirAgentsDesc": "深入运行时架构、权限隔离、MCP 协议、会话管理与迁移实践。"
   },
   "Blog": {
     "breadcrumbLabel": "面包屑导航",

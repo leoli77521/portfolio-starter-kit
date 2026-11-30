@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import SeoMetricsDashboard from 'app/components/seo-metrics-dashboard'
 
 export const metadata: Metadata = {
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 }
 
 export default function SeoDashboardPage() {
+  if (process.env.NODE_ENV === 'production' && process.env.INTERNAL_DASHBOARD_ENABLED !== 'true') {
+    notFound()
+  }
+
   return <SeoMetricsDashboard />
 }

@@ -39,6 +39,10 @@ export function PostCard({ post }: PostCardProps) {
     ? truncateSummary(post.metadata.summary, 180)
     : t('fallbackSummary')
   const categoryTone = getCategoryColor(post.metadata.category || 'All')
+  const customImage =
+    post.metadata.image && !post.metadata.image.startsWith('/og')
+      ? post.metadata.image
+      : null
 
   return (
     <article className="surface-card overflow-hidden">
@@ -75,12 +79,23 @@ export function PostCard({ post }: PostCardProps) {
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center justify-between md:block">
-            <span className="section-kicker">{t('openArticle')}</span>
-            <span className="mt-2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/80 text-slate-500 transition-colors group-hover:border-indigo-300 group-hover:text-indigo-700 theme-dark:border-slate-800 theme-dark:text-slate-400 theme-dark:group-hover:border-indigo-500/60 theme-dark:group-hover:text-indigo-300">
-              <ArrowUpRight className="h-4 w-4" />
-            </span>
-          </div>
+          {customImage ? (
+            <div className="shrink-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100/70 theme-dark:border-slate-800 theme-dark:bg-slate-900/70 md:w-48">
+              <img
+                src={customImage}
+                alt={post.metadata.title}
+                loading="lazy"
+                className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </div>
+          ) : (
+            <div className="flex shrink-0 items-center justify-between md:block">
+              <span className="section-kicker">{t('openArticle')}</span>
+              <span className="mt-2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/80 text-slate-500 transition-colors group-hover:border-indigo-300 group-hover:text-indigo-700 theme-dark:border-slate-800 theme-dark:text-slate-400 theme-dark:group-hover:border-indigo-500/60 theme-dark:group-hover:text-indigo-300">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </div>
+          )}
         </div>
       </Link>
     </article>

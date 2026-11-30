@@ -142,7 +142,16 @@
     "latestKicker": "Neueste Dispatches",
     "latestTitle": "Frische Notizen aus dem Notizbuch",
     "latestBody": "Die neuesten Analysen zu KI-Systemen, Suchsichtbarkeit und moderner Web-Umsetzung.",
-    "latestLink": "Alle Beiträge ansehen"
+    "latestLink": "Alle Beiträge ansehen",
+    "directoriesKicker": "Redaktionelle Verzeichnisse",
+    "directoriesTitle": "Drei klare Einstiege ins AI-Archiv",
+    "directoriesBody": "Starten Sie mit dem Verzeichnis, das zu Ihrer Entscheidung passt: Modellwahl, Tool-Auswahl oder Agent-Architektur.",
+    "dirModelsLabel": "AI-Modelle & Benchmarks",
+    "dirModelsDesc": "Vergleichen Sie Modelle nach Benchmark, Aufgabe, Kosten und Produktionstauglichkeit.",
+    "dirToolsLabel": "AI-Tools für Entwickler",
+    "dirToolsDesc": "Wählen Sie Tools nach Workflow, Review-Aufwand und Automatisierungstiefe.",
+    "dirAgentsLabel": "AI-Coding-Agents",
+    "dirAgentsDesc": "Analysieren Sie Runtimes, Berechtigungen, MCP, Sessions und Migrationspraxis."
   },
   "Blog": {
     "breadcrumbLabel": "Breadcrumb-Navigation",

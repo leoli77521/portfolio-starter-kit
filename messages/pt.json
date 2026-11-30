@@ -142,7 +142,16 @@
     "latestKicker": "Últimos dispatches",
     "latestTitle": "Notas novas do caderno",
     "latestBody": "As análises mais recentes sobre sistemas de IA, visibilidade em busca e execução web moderna.",
-    "latestLink": "Ver todos os posts"
+    "latestLink": "Ver todos os posts",
+    "directoriesKicker": "Diretórios editoriais",
+    "directoriesTitle": "Três entradas claras para o arquivo de IA",
+    "directoriesBody": "Comece pelo diretório que combina com sua decisão: escolha de modelo, escolha de ferramenta ou arquitetura de agentes.",
+    "dirModelsLabel": "Modelos de IA & Benchmarks",
+    "dirModelsDesc": "Compare modelos por benchmark, tarefa, custo e aderência em produção.",
+    "dirToolsLabel": "Ferramentas de IA para devs",
+    "dirToolsDesc": "Escolha ferramentas por fluxo de trabalho, carga de revisão e superfície de automação.",
+    "dirAgentsLabel": "Agentes de código IA",
+    "dirAgentsDesc": "Estude runtimes, permissões, MCP, sessões e práticas de migração."
   },
   "Blog": {
     "breadcrumbLabel": "Navegação estrutural",

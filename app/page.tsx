@@ -19,7 +19,6 @@ import {
   HomepageTrackExplorer,
 } from 'app/components/homepage-sections'
 import { LatestPostsList } from 'app/components/latest-posts-list'
-import { NewsletterCTA } from 'app/components/newsletter-cta'
 import { topicHubs } from 'app/lib/topic-hubs'
 import {
   getAbsoluteLocalizedAlternates,
@@ -154,6 +153,8 @@ export default async function Page() {
 
       <HomepageStartHere items={homepageStartHere} />
 
+      <LatestPostsList limit={3} />
+
       <HomepageDirectoryLinks />
 
       <HomepageTrackExplorer tracks={trackData} />
@@ -161,10 +162,6 @@ export default async function Page() {
       <HomepageGuidedPaths paths={guidedPaths} />
 
       <HomepageFeaturedSeriesCard series={featuredSeries} />
-
-      <LatestPostsList limit={3} />
-
-      <NewsletterCTA />
 
       <HomepageMiniAbout />
     </div>

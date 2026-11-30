@@ -70,16 +70,21 @@ export function resolveBlogSlug(requestedSlug: string) {
 }
 
 function parseFrontmatter(fileContent: string) {
-  const frontmatterRegex = /---\s*([\s\S]*?)\s*---/
+  const frontmatterRegex = /^---\s*\r?\n([\s\S]*?)\r?\n---/
   const match = frontmatterRegex.exec(fileContent)
-  const frontMatterBlock = match![1]
-  const content = fileContent.replace(frontmatterRegex, '').trim()
-  const frontMatterLines = frontMatterBlock.trim().split('\n')
+  if (!match) {
+    return { metadata: {} as Metadata, content: fileContent.trim() }
+  }
+  const frontMatterBlock = match[1]
+  const content = fileContent.slice(match[0].length).trim()
+  const frontMatterLines = frontMatterBlock.trim().split(/\r?\n/)
   const metadata: Partial<Metadata> = {}
 
   frontMatterLines.forEach((line) => {
-    const [key, ...valueArr] = line.split(': ')
-    let value = valueArr.join(': ').trim()
+    const separatorIndex = line.indexOf(': ')
+    if (separatorIndex === -1) return
+    const key = line.slice(0, separatorIndex)
+    let value = line.slice(separatorIndex + 2).trim()
     value = value.replace(/^['"](.*)['"]$/, '$1')
 
     const trimmedKey = key.trim() as keyof Metadata
@@ -134,10 +139,17 @@ const translatableMetadataKeys: Array<keyof Metadata> = [
 ]
 
 const postsDirectory = path.join(process.cwd(), 'app', 'blog', 'posts')
+const isProduction = process.env.NODE_ENV === 'production'
+let basePostsCache: BlogPost[] | null = null
+const localizedPostsCache = new Map<string, BlogPost[]>()
 
 function getMDXData(dir: string): BlogPost[] {
+  if (isProduction && dir === postsDirectory && basePostsCache) {
+    return basePostsCache
+  }
+
   const mdxFiles = getMDXFiles(dir)
-  return mdxFiles.map((file) => {
+  const posts = mdxFiles.map((file) => {
     const { metadata, content } = readMDXFile(path.join(dir, file))
     const slug = createCleanSlug(file)
 
@@ -152,6 +164,12 @@ function getMDXData(dir: string): BlogPost[] {
       href: getArticlePath(slug, defaultLocale),
     }
   })
+
+  if (isProduction && dir === postsDirectory) {
+    basePostsCache = posts
+  }
+
+  return posts
 }
 
 function getSafeLocale(locale = defaultLocale) {
@@ -202,7 +220,18 @@ function localizePost(post: BlogPost, locale = defaultLocale): BlogPost {
 
 export function getBlogPosts(locale = defaultLocale) {
   const safeLocale = getSafeLocale(locale)
-  return getMDXData(postsDirectory).map((post) => localizePost(post, safeLocale))
+  if (isProduction) {
+    const cached = localizedPostsCache.get(safeLocale)
+    if (cached) {
+      return cached
+    }
+  }
+
+  const localized = getMDXData(postsDirectory).map((post) => localizePost(post, safeLocale))
+  if (isProduction) {
+    localizedPostsCache.set(safeLocale, localized)
+  }
+  return localized
 }
 
 export function getBlogPost(

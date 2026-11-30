@@ -142,7 +142,16 @@
     "latestKicker": "Latest dispatches",
     "latestTitle": "Fresh notes from the notebook",
     "latestBody": "The newest analysis across AI systems, search visibility, and modern web execution.",
-    "latestLink": "See every post"
+    "latestLink": "See every post",
+    "directoriesKicker": "Editorial directories",
+    "directoriesTitle": "Three clear ways into the AI archive",
+    "directoriesBody": "Start with the directory that matches your decision: model choice, tool choice, or agent architecture.",
+    "dirModelsLabel": "AI Models & Benchmarks",
+    "dirModelsDesc": "Compare models by benchmark, task, cost, and production fit.",
+    "dirToolsLabel": "AI Tools for Developers",
+    "dirToolsDesc": "Choose tools by workflow, review burden, and automation surface.",
+    "dirAgentsLabel": "AI Coding Agents",
+    "dirAgentsDesc": "Study runtimes, permissions, MCP, sessions, and migration practice."
   },
   "Blog": {
     "breadcrumbLabel": "Breadcrumb navigation",

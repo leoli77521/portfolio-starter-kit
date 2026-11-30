@@ -44,6 +44,10 @@ next-env.d.ts
 .claude/skills/pseo-engine/outputs/*
 !.claude/skills/pseo-engine/outputs/.gitkeep
 
-# agent files
+# agent & debug artifacts
 .gemini/
 .cursor/
+.codex-*
+build.log
+*.backup
+package-lock.json

@@ -55,24 +55,6 @@
 
 /* Global transition removed for performance */
 
-/* Hero section glow effect in dark mode */
-.dark .hero-glow {
-  position: relative;
-}
-
-.dark .hero-glow::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80%;
-  height: 60%;
-  background: radial-gradient(ellipse at center top, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.08) 40%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
 /* 键盘导航焦点样式：保持清晰可见的焦点指示 */
 :focus-visible {
   outline: 2px solid currentColor;
@@ -297,63 +279,9 @@ input[type='email'] {
   }
 }
 
-/* 移动端 hover 位移减弱 */
-@media (max-width: 768px) {
-
-  .featured-card:hover,
-  .card-hover:hover {
-    transform: translateY(-2px);
-  }
-
-  /* 渐变背景在移动端降级为纯色 */
-  .bg-gradient-primary {
-    background: #f0f9ff;
-  }
-
-  .dark .bg-gradient-primary {
-    background: #0f172a;
-  }
-}
-
 /* Enhanced visual hierarchy and spacing */
 .content-section {
   @apply mb-12 lg:mb-16;
-}
-
-.section-title {
-  @apply text-3xl font-bold text-gray-900 mb-6 tracking-tight;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-}
-
-.featured-card {
-  @apply bg-white/60 backdrop-blur-md rounded-2xl p-8 border border-gray-200/60 transition-all duration-300;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
-}
-
-.featured-card:hover {
-  @apply border-indigo-200/80 bg-white/90;
-  transform: translateY(-4px);
-  box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.08), 0 8px 10px -6px rgba(99, 102, 241, 0.04);
-}
-
-.card-title {
-  @apply font-bold text-primary-strong mb-3 text-xl leading-tight;
-  letter-spacing: -0.02em;
-}
-
-.card-description {
-  @apply text-gray-600 leading-relaxed;
-  font-size: 1rem;
-}
-
-/* Modern button styles */
-.btn-primary {
-  @apply inline-flex items-center px-6 py-3 bg-gradient-to-r from-indigo-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold rounded-full transition-all duration-200 hover:shadow-lg hover:scale-105 active:scale-95 active:shadow-inner;
-}
-
-.btn-secondary {
-  @apply inline-flex items-center px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-900 font-semibold rounded-full transition-all duration-200 hover:shadow-md;
 }
 
 /* Mobile optimizations */
@@ -362,12 +290,12 @@ input[type='email'] {
     font-size: 16px;
   }
 
-  a,
+  .utility-button,
   button {
     min-height: 44px;
   }
 
-  /* 正文行内链接例外：强制 flex 会破坏段落排版，行内链接不受 44px 触控目标约束 */
+  /* 正文行内链接保持自然行高 */
   .prose a {
     display: inline;
     min-height: 0;
@@ -380,14 +308,6 @@ input[type='email'] {
   .prose pre {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-  }
-
-  .featured-card {
-    @apply p-4;
-  }
-
-  .section-title {
-    @apply text-xl mb-4;
   }
 }
 
@@ -474,21 +394,6 @@ input[type='email'] {
   text-wrap: balance;
 }
 
-/* Enhanced link styles */
-.nav-link {
-  @apply relative font-medium text-gray-700 hover:text-indigo-600 transition-colors duration-200 px-4 py-2 rounded-full hover:bg-gray-100;
-}
-
-.nav-link:hover::after {
-  @apply opacity-100;
-  width: 100%;
-}
-
-.nav-link::after {
-  content: '';
-  @apply absolute bottom-0 left-0 h-0.5 bg-indigo-600 opacity-0 transition-all duration-300 w-0 mx-auto right-0;
-}
-
 /* Enhanced footer styles */
 .footer-link {
   @apply flex items-center text-gray-600 hover:text-indigo-600 transition-colors duration-200 font-medium;
@@ -496,24 +401,6 @@ input[type='email'] {
 
 .footer-link:hover {
   transform: translateX(3px);
-}
-
-/* Gradient backgrounds */
-.bg-gradient-primary {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-}
-
-.dark .bg-gradient-primary {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-}
-
-/* Modern card hover effects */
-.card-hover {
-  @apply transition-all duration-300 hover:shadow-2xl;
-}
-
-.card-hover:hover {
-  transform: translateY(-8px) scale(1.02);
 }
 
 /* Enhanced prose styles */
@@ -539,30 +426,6 @@ ins.adsbygoogle {
 @media (max-width: 768px) {
   ins.adsbygoogle {
     min-height: 200px;
-  }
-}
-
-/* Page Transition Animation */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.page-enter {
-  animation: fadeIn 0.5s ease-in-out forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-enter {
-    animation: none;
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -637,50 +500,6 @@ ins.adsbygoogle {
 .dark .prose h3,
 .dark .prose h4 {
   color: #f3f4f6;
-}
-
-.dark .section-title {
-  color: #f9fafb;
-}
-
-.dark .featured-card {
-  border-color: rgb(30 41 59 / 0.6);
-  background-color: rgb(15 23 42 / 0.6);
-}
-
-.dark .featured-card:hover {
-  border-color: rgb(99 102 241 / 0.3);
-  background-color: rgb(15 23 42 / 0.9);
-}
-
-.dark .card-title {
-  color: var(--color-primary-soft);
-}
-
-.dark .card-description {
-  color: #9ca3af;
-}
-
-.dark .btn-secondary {
-  background-color: #1f2937;
-  color: #f3f4f6;
-}
-
-.dark .btn-secondary:hover {
-  background-color: #374151;
-}
-
-.dark .nav-link {
-  color: #e2e8f0;
-}
-
-.dark .nav-link:hover {
-  background-color: rgb(30 27 75 / 0.4);
-  color: #a5b4fc;
-}
-
-.dark .nav-link::after {
-  background-color: #818cf8;
 }
 
 .dark .footer-link {

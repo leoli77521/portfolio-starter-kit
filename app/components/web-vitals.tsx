@@ -26,7 +26,10 @@ export function WebVitals() {
       metric_rating: rating,
     })
 
-    if (process.env.NODE_ENV === 'production') {
+    if (
+      process.env.NODE_ENV === 'production' &&
+      process.env.NEXT_PUBLIC_ENABLE_VITALS_WEBHOOK === 'true'
+    ) {
       const body = JSON.stringify(metric)
       const url = '/api/vitals'
 

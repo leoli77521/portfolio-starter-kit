@@ -88,32 +88,19 @@ export function middleware(request: NextRequest) {
   let pathAlreadyModified = false
   const redirectReasons: string[] = []
 
-  const trackingParamNames = new Set(['gclid', 'fbclid', 'msclkid', 'igshid', 'ref', 'ref_src'])
-  let removedTrackingParams = false
-  for (const paramKey of [...url.searchParams.keys()]) {
-    const lowerKey = paramKey.toLowerCase()
-    if (lowerKey.startsWith('utm_') || trackingParamNames.has(lowerKey)) {
-      url.searchParams.delete(paramKey)
-      removedTrackingParams = true
-    }
-  }
-  if (removedTrackingParams) {
-    shouldRedirect = true
-    redirectReasons.push('tracking-param-cleanup')
-  }
-
-  if (pathname !== '/' && pathname.endsWith('/')) {
-    newPathname = pathname.slice(0, -1)
-    shouldRedirect = true
-    pathAlreadyModified = true
-    redirectReasons.push('trailing-slash-removal')
-  }
-
-  if (pathname.includes('//')) {
-    newPathname = pathname.replace(/\/+/g, '/')
+  // Preserve UTM/ad attribution params for client analytics (canonical link tags handle SEO deduplication).
+  if (newPathname.includes('//')) {
+    newPathname = newPathname.replace(/\/+/g, '/')
     shouldRedirect = true
     pathAlreadyModified = true
     redirectReasons.push('double-slash-cleanup')
+  }
+
+  if (newPathname !== '/' && newPathname.endsWith('/')) {
+    newPathname = newPathname.slice(0, -1)
+    shouldRedirect = true
+    pathAlreadyModified = true
+    redirectReasons.push('trailing-slash-removal')
   }
 
   const pathToNormalize = pathAlreadyModified ? newPathname : pathname

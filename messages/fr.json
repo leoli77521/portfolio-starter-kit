@@ -142,7 +142,16 @@
     "latestKicker": "Derniers billets",
     "latestTitle": "Notes fraîches du carnet",
     "latestBody": "Les dernières analyses sur les systèmes IA, la visibilité search et l'exécution web moderne.",
-    "latestLink": "Voir tous les articles"
+    "latestLink": "Voir tous les articles",
+    "directoriesKicker": "Répertoires éditoriaux",
+    "directoriesTitle": "Trois accès clairs vers les archives IA",
+    "directoriesBody": "Commencez par le répertoire adapté à votre décision : choix de modèle, choix d’outil ou architecture d’agent.",
+    "dirModelsLabel": "Modèles IA & Benchmarks",
+    "dirModelsDesc": "Comparez les modèles par benchmark, tâche, coût et adéquation en production.",
+    "dirToolsLabel": "Outils IA pour développeurs",
+    "dirToolsDesc": "Choisissez vos outils selon le workflow, la charge de revue et la surface d’automatisation.",
+    "dirAgentsLabel": "Agents de code IA",
+    "dirAgentsDesc": "Étudiez les runtimes, permissions, MCP, sessions et pratiques de migration."
   },
   "Blog": {
     "breadcrumbLabel": "Fil d'Ariane",

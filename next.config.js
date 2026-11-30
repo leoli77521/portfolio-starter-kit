@@ -32,15 +32,54 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },
-  // SEO 优化 - Headers 已移至 vercel.json 避免重复配置
-  // 仅保留 Next.js 特定的 headers
+  // 安全响应头与静态资源缓存头（直接配置在 Next.js 层，确保 Cloudflare 等平台生效）
   headers: async () => {
-    return []
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'X-XSS-Protection', value: '1; mode=block' },
+          { key: 'Referrer-Policy', value: 'origin-when-cross-origin' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+      {
+        source: '/fonts/(.*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
+        source: '/_next/static/(.*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+    ]
   },
-  // 重定向配置已移至 vercel.json 避免双重跳转
-  // Next.js 层面只保留应用逻辑相关的重定向
   redirects: async () => {
-    return getLegacyBlogRedirects()
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.tolearn.blog' }],
+        destination: 'https://tolearn.blog/:path*',
+        permanent: true,
+      },
+      {
+        source: '/sitemap',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
+      {
+        source: '/index.:ext(html|php|htm)',
+        destination: '/',
+        permanent: true,
+      },
+      ...getLegacyBlogRedirects(),
+    ]
   },
 }
 

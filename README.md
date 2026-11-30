@@ -8,7 +8,7 @@ Production codebase for [ToLearn Blog](https://tolearn.blog) — an editorial te
 - **Styling**: Tailwind CSS v4 + Geist fonts (`dark` / `light` theme)
 - **Content**: Local MDX posts (`app/blog/posts`) with 5 localized variants (`app/blog/translations/{zh,de,fr,th,pt}`) powered by `next-intl` and `next-mdx-remote`
 - **SEO & Growth**: Native App Router `sitemap.ts` + localized sitemaps, `robots.ts`, JSON-LD structured data, RSS (`/rss`), dynamic OG images (`/og`), pSEO templates & solutions, and AI topic hubs
-- **Analytics & Monetization**: Google Analytics 4 + Consent Mode v2, Google AdSense (English articles, consent-gated), Vercel Analytics & Speed Insights, ConvertKit Newsletter, Giscus comments
+- **Analytics & Monetization**: Google Analytics 4 + Consent Mode v2, Google AdSense (English articles, consent-gated), ConvertKit Newsletter, Giscus comments (deployed on Cloudflare)
 
 ## Getting Started
 

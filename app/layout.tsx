@@ -2,8 +2,6 @@ import './global.css'
 import type { Metadata, Viewport } from 'next'
 import { geistMono, geistSans } from './fonts'
 import { Navbar } from './components/nav'
-import { Analytics } from '@vercel/analytics/react'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import Footer from './components/footer'
@@ -157,8 +155,6 @@ export default async function RootLayout({
               {children}
             </main>
             <Footer />
-            <Analytics />
-            <SpeedInsights />
             <GoogleAdSense />
           </div>
         </NextIntlClientProvider>

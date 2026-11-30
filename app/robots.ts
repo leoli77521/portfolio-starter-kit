@@ -16,7 +16,6 @@ export default function robots() {
         '/static/',
         '*.json',
         '/manifest.json',
-        '/_vercel/',
         '/500',
         '/seo-audit',
         '/seo-dashboard',

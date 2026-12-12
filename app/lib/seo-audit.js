@@ -1,28 +1,8 @@
 const fs = require('node:fs')
 const path = require('node:path')
-const sourcePosts = require('./blog-source.generated.json')
+const blogIndex = require('./blog-index.generated.json')
 const bundledClusters = require('../../data/ai-topic-clusters.json')
-
-const slugMappings = {
-  SEO: 'seo-optimization-guide',
-  'AI生成PPT': 'ai-generated-presentations',
-  'AI-Revolution-Finance': 'ai-revolution-finance',
-  'AI-Revolution-American-Workplaces': 'ai-revolution-american-workplaces',
-}
-
-function createSlug(fileName) {
-  const rawSlug = fileName.replace(/\.[^/.]+$/, '')
-
-  if (slugMappings[rawSlug]) {
-    return slugMappings[rawSlug]
-  }
-
-  return rawSlug
-    .toLowerCase()
-    .replace(/[^a-z0-9-]/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
+const { createCleanSlug, countWords } = require('./slug-utils')
 
 function parseFrontmatter(raw) {
   const match = /^---\s*([\s\S]*?)\s*---/.exec(raw)
@@ -79,25 +59,39 @@ function parseTagCount(value) {
 }
 
 function getPosts(rootDir, bundled = false) {
+  if (bundled) {
+    return Object.entries(blogIndex.sources).map(([slug, entry]) => ({
+      file: `${slug}.mdx`,
+      slug,
+      metadata: entry.metadata,
+      content: entry.excerpt || '',
+      internalLinkCount: entry.internalLinkCount ?? 0,
+      tagCount: Array.isArray(entry.metadata?.tags)
+        ? entry.metadata.tags.length
+        : parseTagCount(entry.metadata?.tags),
+      wordCount: entry.wordCount ?? 0,
+    }))
+  }
+
   const postsDir = path.join(rootDir, 'app', 'blog', 'posts')
-  const entries = bundled
-    ? Object.entries(sourcePosts).map(([name, raw]) => [`${name}.mdx`, raw])
-    : fs.readdirSync(postsDir).filter((file) => file.endsWith('.mdx'))
-      .map((file) => [file, fs.readFileSync(path.join(postsDir, file), 'utf8')])
+  const entries = fs
+    .readdirSync(postsDir)
+    .filter((file) => file.endsWith('.mdx'))
+    .map((file) => [file, fs.readFileSync(path.join(postsDir, file), 'utf8')])
 
   return entries.map(([file, raw]) => {
-      const parsed = parseFrontmatter(raw)
-      const contentLinks = parsed.content.match(/\/(?:blog|topics|guides|categories|tags)\//g) || []
+    const parsed = parseFrontmatter(raw)
+    const contentLinks = parsed.content.match(/\/(?:blog|topics|guides|categories|tags)\//g) || []
 
-      return {
-        ...parsed,
-        file,
-        slug: createSlug(file),
-        internalLinkCount: contentLinks.length,
-        tagCount: parseTagCount(parsed.metadata.tags),
-        wordCount: parsed.content.split(/\s+/).filter(Boolean).length,
-      }
-    })
+    return {
+      ...parsed,
+      file,
+      slug: createCleanSlug(file),
+      internalLinkCount: contentLinks.length,
+      tagCount: parseTagCount(parsed.metadata.tags),
+      wordCount: countWords(parsed.content),
+    }
+  })
 }
 
 function buildIssue(type, severity, post, message) {

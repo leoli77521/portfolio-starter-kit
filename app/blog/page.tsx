@@ -54,7 +54,7 @@ export default async function Page() {
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    '@id': `${baseUrl}/blog/#blog`,
+    '@id': `${baseUrl}/blog#blog`,
     name: 'ToLearn Technology Blog',
     description: t('intro'),
     url: canonicalUrl,

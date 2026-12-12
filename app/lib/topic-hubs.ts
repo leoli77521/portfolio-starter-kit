@@ -7,6 +7,7 @@ export interface TopicHub {
   title: string
   seoTitle?: string
   seoDescription?: string
+  updatedAt?: string
   description: string
   longDescription: string
   relatedTags: string[]
@@ -17,10 +18,22 @@ export interface TopicHub {
   learningGoals?: string[]
   readingOrderDescription?: string
   learningGoalsDescription?: string
+  guideTitle?: string
+  guideDescription?: string
   guideSections?: {
+    id?: string
     title: string
     body: string[]
     bullets?: string[]
+    example?: {
+      label: string
+      language: string
+      code: string
+    }
+    links?: {
+      label: string
+      href: string
+    }[]
   }[]
   checklist?: {
     title: string
@@ -69,175 +82,223 @@ export const topicHubs: TopicHub[] = [
   {
     slug: 'seo-fundamentals',
     title: 'SEO Fundamentals',
-    seoTitle: 'SEO Fundamentals: 2026 Beginner Checklist',
+    seoTitle: 'SEO Fundamentals: Audit Your Website',
     seoDescription:
-      'Learn SEO fundamentals with a beginner checklist: make pages crawlable, answer search intent, improve titles and internal links, then measure results in Search Console.',
+      'Audit one page from crawl to click: test HTTP responses, check indexing and canonicals, improve the answer, and measure changes in Search Console.',
+    updatedAt: '2026-10-19',
     description:
-      'SEO fundamentals are the essential steps that help Google crawl, understand, index, and rank a page. Use this 2026 checklist to audit each one.',
-    longDescription: `SEO fundamentals are not tricks for gaming Google. They are the basic signals that help search engines discover your pages, understand what each page covers, and decide whether the result is useful enough to show to searchers. Start with crawlability, search intent, helpful content, clean page structure, internal links, mobile performance, and Search Console measurement before chasing advanced tactics.`,
+      'Start with one important URL. Check whether Google can fetch it, whether it is indexed under the right canonical, and whether its answer gives searchers a reason to click.',
+    longDescription:
+      'SEO fundamentals connect five jobs: discovery, crawling, indexing, useful content, and measurement. Work through them in that order so that a server failure does not get mistaken for weak content, or a zero-click report for an indexing failure. This audit uses practical checks and lessons from maintaining ToLearn’s Next.js site on Cloudflare. You need a browser and Search Console access; the optional terminal example uses curl and ripgrep (rg).',
     relatedTags: ['SEO Optimization', 'Keyword Research', 'Technical SEO', 'Content Marketing', 'Analytics'],
     relatedCategories: ['SEO & Marketing', 'Web Development'],
-    targetKeywords: ['SEO fundamentals', 'Google SEO fundamentals', 'SEO learning hub', 'fundamentals of SEO', 'SEO basics', 'search engine optimization guide', 'improve search ranking', 'SEO tutorial'],
+    targetKeywords: ['SEO fundamentals', 'website SEO audit', 'Google Search Console indexing', 'canonical URL', 'Next.js SEO'],
     icon: '📈',
     featuredArticleSlugs: [
       'seo-optimization-guide',
       'ai-tools-seo-optimization',
-      'ai-javascript-seo-blog',
       '2025-08-15-ai-content-pipeline-seo',
     ],
     learningGoals: [
-      'Understand how Google crawls, indexes, renders, and ranks pages before optimizing individual keywords.',
-      'Turn search intent and keyword research into titles, headings, summaries, internal links, and useful answers.',
-      'Improve mobile SEO with readable layouts, fast loading, stable images, and Core Web Vitals basics.',
-      'Use Google Search Console to find query-page pairs that already have impressions and refresh them systematically.',
+      'Separate a failed fetch, an indexing decision, and a page that appears in search but receives no clicks.',
+      'Check production responses, visible content, robots directives, and canonical signals for one URL.',
+      'Handle real translations and untranslated language routes without creating conflicting indexing signals.',
+      'Document a useful content change and compare its results with the same Search Console filters.',
     ],
     readingOrderDescription:
-      'Start with the core Google SEO checklist, then move into AI-assisted optimization, JavaScript rendering, and repeatable content refresh workflows.',
+      'Use the audit below first. Then follow the publishing checklist, assess where AI tools can help, and build a repeatable review workflow.',
     learningGoalsDescription:
-      'Use these goals as a practical path from SEO basics to measurable ranking improvements, especially for mobile search results.',
+      'The outcome is a short evidence log for one page: what is broken, what you changed, and how you will verify it.',
+    guideTitle: 'A Five-Step Website SEO Audit',
+    guideDescription:
+      'Choose a page that matters to readers. Save its current response, indexing state, and search performance before making changes.',
     guideSections: [
       {
-        title: 'What Are SEO Fundamentals?',
+        id: 'crawl',
+        title: '1. Check the Production Response and Content',
         body: [
-          'SEO fundamentals are the core practices that help search engines discover, understand, and rank a page: crawlable URLs, helpful content, clear title tags, structured headings, internal links, schema markup, fast mobile performance, and measurement. They are the baseline signals every page needs before advanced search engine optimization work can compound.',
-          'For a beginner, the goal is not to memorize every ranking factor. The goal is to build pages that answer a real query better than the current results and make that answer easy for Google and users to parse.',
+          'Open the public URL in a fresh browser session and follow its redirects. Confirm that the final page contains the article, rather than a login screen, error template, or empty application shell. Check that another relevant page links to it through a normal, crawlable link.',
+          'ToLearn case: in October 2026, some language routes returned HTTP 503 and Cloudflare Error 1102. Worker logs recorded exceededCpu. A successful local build had not proved that production requests could complete within the runtime limit. We checked the deployed routes again after the runtime and rendering fixes; we did not treat the fix as proof of a ranking recovery.',
+          'The command below makes a GET request, follows redirects, and saves both the response chain and the HTML. Replace the example URL. Review the final status and the saved document; repeat the check if a failure is intermittent. A browser fetch cannot establish what every Googlebot request received, so use verified server logs and URL Inspection for that evidence.',
+        ],
+        example: {
+          label: 'Save a production response',
+          language: 'bash',
+          code: String.raw`# Replace this URL with the page you are auditing.
+curl --silent --show-error --location \
+  --dump-header response-headers.txt \
+  --output response.html \
+  'https://example.com/your-page'
+
+# Inspect every status in the redirect chain.
+rg --ignore-case '^HTTP/|^location:|^x-robots-tag:' response-headers.txt`,
+        },
+        bullets: [
+          'If the final response is 5xx, investigate the hosting error and production logs before rewriting the title.',
+          'If the response is 200, read the actual body. A successful status is only one requirement for indexing.',
+          'Compare the initial HTML with the rendered page when JavaScript supplies important content or links.',
+        ],
+        links: [
+          { label: 'Google’s minimum technical requirements', href: 'https://developers.google.com/search/docs/essentials/technical' },
+          { label: 'Next.js performance checks', href: '/guides/nextjs-performance-optimization' },
         ],
       },
       {
-        title: 'How Google Search Works: Crawl, Index, Rank',
+        id: 'index',
+        title: '2. Separate Indexability From Actual Indexing',
         body: [
-          'Google first needs to crawl a URL, render the page, and decide whether it belongs in the index. After that, ranking depends on how well the page satisfies search intent compared with other pages for the same query.',
-          'That means technical SEO and content quality work together. A useful article can underperform if it is blocked, slow, duplicated, missing a canonical URL, or buried without internal links.',
+          'Indexability means the page meets the technical conditions to be considered. Inspect robots.txt access, the HTML robots meta tag, any X-Robots-Tag response header, and whether useful text is available. A page can return 200 and still be excluded by noindex or not selected for indexing.',
+          'If you deliberately use noindex, Google must be allowed to crawl the page to read that instruction. Blocking the URL in robots.txt is not a reliable way to remove it from the index.',
+          'In Search Console, inspect the exact final URL. Record whether it is on Google, the last crawl date, the indexing reason, and the user-declared and Google-selected canonicals when available. Compare these with the current page. A sitemap helps Google discover URLs; submitting one does not guarantee indexing.',
+          'Use the live test to investigate the page Google can fetch now. The stored inspection result describes the indexed state and may be older. A successful live test does not establish that Google has indexed the page or selected its current canonical.',
         ],
         bullets: [
-          'Crawlability: important pages should be reachable through links and included in an XML sitemap.',
-          'Indexing: each page should have a clear canonical URL, unique content, and no accidental noindex rule.',
-          'Ranking: the page should answer the query quickly, show topical depth, and earn trust through useful examples and sources.',
+          'Blocked or failed fetch: investigate access and responses.',
+          'Crawled, currently not indexed: review the actual content, duplication, and indexing details; a new sitemap alone is not a diagnosis.',
+          'Indexed with impressions but no clicks: move to query relevance and the search preview instead of repeatedly requesting indexing.',
+        ],
+        links: [
+          { label: 'Read the URL Inspection results', href: 'https://support.google.com/webmasters/answer/9012289' },
+          { label: 'How sitemaps work', href: 'https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview' },
         ],
       },
       {
-        title: 'Match Search Intent Before Writing',
+        id: 'canonical',
+        title: '3. Align Canonicals, Links, and Language Routes',
         body: [
-          'Search intent is the reason behind the query. For "seo fundamentals", most users want a beginner-friendly guide, a checklist, plain-language definitions, and a path for improving one website without buying a full SEO tool stack.',
-          'Before updating a page, compare the top results and ask what format Google is rewarding: definition, step-by-step guide, checklist, comparison table, FAQ, or examples. Then make the page satisfy that format faster and more completely.',
-        ],
-      },
-      {
-        title: 'On-Page SEO That Still Moves Rankings',
-        body: [
-          'On-page SEO turns keyword research into a page Google can understand. Put the primary keyword in the title, H1, early introduction, and at least one H2, then support it with natural semantic terms like SEO basics, Google SEO, technical SEO, on-page SEO, internal linking, and Core Web Vitals.',
-          'The page should answer first and explain second. A strong opening definition, a tight table of steps, and descriptive headings help both mobile users and search crawlers understand the page faster.',
+          'For duplicate versions of a page, choose a preferred URL and align the redirect destination, canonical link, internal links, and sitemap entry. Canonicalization is a signal to Google, which can select a different URL. Investigate a mismatch rather than assuming the tag alone has settled it.',
+          'ToLearn case: our Next.js language routes included real translations and list pages that still displayed English. We kept untranslated list copies accessible, excluded them from indexing, pointed their canonicals to the English page, and removed them from language sitemaps and alternate-language annotations. That was a policy for duplicate English copies, not a reason to canonicalize every genuine translation to English.',
+          'A reviewed, indexable translation should have an appropriate canonical in its own language and reciprocal hreflang links to available equivalent versions. Do not advertise missing translations as alternates. Our separate review gate keeps unfinished translations out of the index until they are ready for readers.',
+          'For an unexpected Google-selected canonical, compare the stored crawl date with the live test and check the response, rendered content, redirects, and internal links. At ToLearn, a live test detected the current self-canonical declaration while the stored inspection still reported an older duplicate decision. We recorded the difference and kept recovery unconfirmed until the indexed result changed.',
         ],
         bullets: [
-          'Write a 50-60 character title tag that includes the primary keyword and a clear benefit.',
-          'Use a 150-160 character meta description that tells searchers what they will learn.',
-          'Use H2 questions such as "What are SEO fundamentals?" and "How do I start SEO?" to target People Also Ask style intent.',
-          'Add descriptive internal links to related guides instead of vague anchors like "read more".',
+          'Check both the clean URL and common variants: old slug, language prefix, trailing slash, and protocol or hostname redirects.',
+          'Verify that a sitemap lists the preferred, indexable URL and that navigation links to that same destination.',
+          'For duplicates you want consolidated in Search, use consistent canonical signals instead of blocking crawling or using noindex as a canonicalization tool. Keep a separate editorial noindex policy for content you do not want indexed.',
+        ],
+        links: [
+          { label: 'Consolidate duplicate URLs', href: 'https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls' },
+          { label: 'Tell Google about localized versions', href: 'https://developers.google.com/search/docs/specialty/international/localized-versions' },
         ],
       },
       {
-        title: 'Technical SEO and Mobile Performance',
+        id: 'content',
+        title: '4. Improve the Answer and the Search Preview',
         body: [
-          'Mobile rankings depend on more than responsive design. The page should load quickly, keep text readable without zooming, avoid horizontal scrolling, reserve image dimensions to prevent layout shift, and keep tap targets comfortable.',
-          'For technical SEO, check HTTPS, sitemap coverage, robots.txt rules, canonical tags, structured data, image compression, and Core Web Vitals. If the mobile page feels slow or cramped, users leave before the content has a chance to earn trust.',
+          'Once the page is accessible and indexed, choose the task it should help a reader complete. Compare that task with the queries actually associated with the page. A definition query, a troubleshooting query, and a product comparison need different answers; adding all three to one page can make the purpose harder to see.',
+          'Write a descriptive title and opening answer that accurately explain the value on the page. Google can generate a different title link or snippet. Character counts are editing aids, not ranking rules, and repeating a phrase in every heading does not add evidence.',
+          'Add something the reader can use: a reproduced failure, a tested command, an original comparison, a screenshot with context, or a clear decision checklist. State what you observed and what remains unknown. For changing technical claims, link to the source and record when you checked it. Then add a descriptive internal link to the next useful explanation.',
+        ],
+        bullets: [
+          'Check the page on a phone: readable text, usable navigation, stable images, and no obstructive overlays.',
+          'Use structured data only when it accurately describes visible content and the page meets the relevant requirements. It does not guarantee a search feature.',
+          'Improve the actual answer before changing the published date. Keep author information and references easy to find.',
+        ],
+        links: [
+          { label: 'Google’s people-first content questions', href: 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content' },
+          { label: 'How Google generates title links', href: 'https://developers.google.com/search/docs/appearance/title-link' },
+          { label: 'On-page publishing checklist', href: '/blog/seo-optimization-guide' },
         ],
       },
       {
-        title: 'SEO in the AI Search Era',
+        id: 'measure',
+        title: '5. Measure the Change With Comparable Data',
         body: [
-          'AI Overviews and AI assistants do not make SEO fundamentals obsolete. They raise the value of clear answers, original examples, trustworthy sources, structured data, and pages that cover related subtopics without becoming bloated.',
-          'Write for retrieval as well as clicks: define the topic plainly, cite authoritative sources when claims need support, use FAQ sections for direct answers, and connect the page to related topic clusters such as AI search and GEO.',
+          'Save a baseline before editing: property, search type, date range, exact page filter, queries, clicks, impressions, click-through rate, and average position. Separate unavailable data from a measured zero. Use complete dates and equal-length comparison periods, and check country or device differences when the mix changes.',
+          'Read the metrics together. Falling impressions with a similar average position can reflect changes in demand or query coverage; it does not identify the cause by itself. Average position also changes with the mix of queries. A handful of clicks is too little evidence to credit a title change with a reliable improvement.',
+          'Write down the specific change and its intended effect. Recheck production immediately for technical regressions, then monitor indexing and page-query performance over time. Google’s recrawl and processing schedules vary, so avoid a fixed promise about when a ranking change will appear.',
         ],
-      },
-      {
-        title: 'Measure, Refresh, Repeat',
-        body: [
-          'SEO is a feedback loop. Use Google Search Console to find queries where a page already has impressions but ranks outside the top 10, then improve the exact section that should answer that query.',
-          'Track impressions, click-through rate, average position, mobile usability, and indexed status. Refresh the title, intro, headings, examples, internal links, and FAQ when the query data shows a mismatch between what people search and what the page answers.',
+        example: {
+          label: 'A minimal change log',
+          language: 'text',
+          code: `Page: /your-page
+Baseline: complete dates, same page/query filters
+Observed issue: readers cannot find the setup requirements
+Change: add tested setup steps and a descriptive section link
+Technical check: final response, robots, canonical, rendered answer
+Review: indexing state, same queries, impressions and clicks
+Remaining uncertainty: demand changes and small sample size`,
+        },
+        links: [
+          { label: 'Investigate a search traffic drop', href: 'https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops' },
+          { label: 'Understand Search Console performance metrics', href: 'https://support.google.com/webmasters/answer/7576553' },
         ],
       },
     ],
     checklist: {
-      title: 'SEO Fundamentals Checklist for 2026',
+      title: 'Your One-Page SEO Audit Checklist',
       description:
-        'Use this checklist when publishing or refreshing any important page. It covers the baseline SEO signals that support search visibility before advanced tactics matter.',
+        'Record evidence for each item. Fix the earliest failing step before treating the next one as the cause.',
       items: [
-        'Confirm the page is crawlable, indexable, canonicalized, and included in the sitemap.',
-        'Match one primary search intent instead of mixing beginner guide, product pitch, and news angles.',
-        'Use the primary keyword in the title tag, H1, first paragraph, URL, and one H2 naturally.',
-        'Write a meta description that promises a specific outcome and earns the click on mobile.',
-        'Answer the main question in the first 100 words before adding background context.',
-        'Structure the page with H2 and H3 headings that work as a scan-friendly outline.',
-        'Add original examples, screenshots, tables, or checklists that competitors do not provide.',
-        'Use internal links with descriptive anchor text to connect the page to its topic cluster.',
-        'Add FAQ or HowTo schema when the page includes real questions or step-by-step guidance.',
-        'Compress images, reserve width and height, and test for mobile layout stability.',
-        'Cite official or high-authority sources for claims about Google Search behavior.',
-        'Review Search Console impressions, CTR, and average position after every major refresh.',
+        'Save the exact URL, final response, redirect chain, and visible page content.',
+        'Confirm that an existing relevant page links to this URL.',
+        'Check robots.txt, robots meta, and response headers against the intended indexing policy.',
+        'Record the stored URL Inspection result and its crawl date separately from the live test.',
+        'Compare the declared canonical, Google-selected canonical, internal links, and sitemap URL.',
+        'Verify language alternates only reference available, equivalent versions intended for indexing.',
+        'Identify one reader task and answer it clearly in the title, opening, and main content.',
+        'Add verifiable examples or evidence and link to the next useful page.',
+        'Check mobile readability and production performance after the edit.',
+        'Save a dated change log and compare the same page-query filters using complete periods.',
       ],
     },
     faq: [
       {
         question: 'What are SEO fundamentals?',
         answer:
-          'SEO fundamentals are the baseline practices that help search engines discover, understand, and rank a page: crawlability, indexing, search intent, helpful content, title tags, headings, internal links, structured data, mobile performance, and measurement.',
+          'SEO fundamentals are the practices that let search engines discover and fetch a page, understand its content, choose an appropriate URL for indexing, and match it to a useful search result. Begin with access and indexing, then improve the answer and measure how readers find it.',
       },
       {
-        question: 'How do I learn Google SEO fundamentals?',
+        question: 'Does HTTP 200 mean my page is indexed?',
         answer:
-          'Start with how Google crawls and indexes pages, then optimize one page at a time. Learn keyword research, search intent, title tags, meta descriptions, headings, internal links, technical SEO, and Search Console measurement before moving to advanced tactics.',
+          'No. A 200 status means the request succeeded. The response can still contain noindex, an error-like page, duplicate content, or too little useful information. Check the content and the stored URL Inspection result to establish the current indexing state.',
       },
       {
-        question: 'Are SEO fundamentals different in 2026?',
+        question: 'Why does the live test pass while Search Console still shows a problem?',
         answer:
-          'The basics are still the same, but the bar is higher. Pages need fast mobile experiences, answer-first structure, original value, trustworthy sourcing, and content that can be understood by traditional search results and AI-assisted search features.',
+          'The live test checks the page Google can access now. The stored report reflects earlier crawling and processing. Passing the live test does not guarantee indexing or predict Google’s selected canonical. Compare the dates and keep monitoring the indexed result.',
       },
       {
-        question: 'How long does SEO take?',
+        question: 'Should every translated URL point its canonical to English?',
         answer:
-          'Small indexing or title changes can be noticed quickly, but meaningful ranking gains usually take weeks or months. The fastest improvements often come from refreshing pages that already have impressions but rank outside the top 10.',
+          'No. A genuine translation generally needs a suitable canonical in that language and correct language alternates. An English fallback displayed under another language route is a different case. Decide whether it should redirect or remain accessible under an explicit duplicate-content policy.',
       },
       {
-        question: 'What should I fix first for mobile SEO rankings?',
+        question: 'What should I do if a page gets impressions but no clicks?',
         answer:
-          'Fix crawl and index issues first, then improve mobile readability, page speed, layout stability, title relevance, and the opening answer. If users cannot read or trust the page quickly on a phone, rankings and engagement both suffer.',
+          'Inspect its actual queries, position, country, and device mix. Check whether the title and snippet accurately describe an answer the searcher needs. Improve the page and preview for that task, then compare equivalent periods. Impressions alone do not establish why people did not click.',
       },
     ],
     conclusion: {
-      title: 'The Practical Way to Improve SEO Rankings',
+      title: 'Finish With an Evidence Log',
       body: [
-        'SEO works best when you treat it as a publishing system, not a one-time optimization task. Start with the fundamentals: make every important page discoverable, answer a clear search intent, write titles and headings that match the topic, connect related pages with internal links, and keep the mobile experience fast.',
-        'From there, improve one page at a time. Check Search Console for queries where you already get impressions, refresh the page with clearer answers and better structure, then monitor CTR, position, and engagement over the next few weeks. Small, consistent improvements compound.',
-        'If you only do one thing after reading this guide, audit your most important page against the checklist above. Fix what blocks crawling, clarify what the page is about, add the missing answer users came for, and make the next useful step obvious.',
+        'Pick one important page and work through the five checks. Your next action should follow the evidence: repair a failed fetch, resolve conflicting URL signals, make the answer more useful, or investigate the queries already producing impressions.',
+        'Keep the original observations, the change date, and the follow-up result together. A working page is a technical milestone; indexing and useful search visits require their own checks.',
       ],
     },
     coreTerms: [
-      'SEO basics',
-      'search engine optimization',
-      'Google SEO',
-      'search intent',
-      'keyword research',
-      'on-page SEO',
-      'technical SEO',
-      'crawlability and indexing',
-      'internal linking',
-      'Core Web Vitals',
+      'Crawling',
+      'Indexing',
+      'Canonical URL',
+      'Search intent',
+      'Internal links',
+      'Search Console',
     ],
     referenceLinks: [
       {
         label: 'Google SEO Starter Guide',
         href: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide',
-        description: 'Official baseline guidance on helping Google understand and surface your content.',
+        description: 'The official starting point for discovery, content, links, and search presentation.',
       },
       {
-        label: 'Helpful Content Guidance',
-        href: 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content',
-        description: 'Google guidance for creating people-first content that satisfies real searchers.',
+        label: 'URL Inspection',
+        href: 'https://support.google.com/webmasters/answer/9012289',
+        description: 'What the indexed result and live test can each establish.',
       },
       {
-        label: 'AI Features and Your Website',
-        href: 'https://developers.google.com/search/docs/appearance/ai-features',
-        description: 'Google guidance on how existing SEO practices apply to AI search experiences.',
+        label: 'Canonicalization Guidance',
+        href: 'https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls',
+        description: 'How redirects, canonical tags, and sitemap signals help consolidate duplicate URLs.',
       },
     ],
   },

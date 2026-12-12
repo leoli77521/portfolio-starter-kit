@@ -1,6 +1,7 @@
 import { getBlogPosts } from 'app/blog/utils'
 import { NextResponse } from 'next/server'
 import type { SearchResult } from '@/app/types'
+import { verifyBearerSecret } from 'app/lib/api-auth'
 
 // Cache configuration
 const CACHE_TTL = 60 * 60 * 1000 // 1 hour in milliseconds
@@ -64,15 +65,17 @@ function invalidateSearchCache(): void {
   cacheTimestamp = null
 }
 
-// POST endpoint to manually invalidate cache (protected)
+// POST endpoint to manually invalidate cache (protected, fail-closed)
 export async function POST(request: Request) {
-  const authHeader = request.headers.get('authorization')
   const expectedToken = process.env.CACHE_INVALIDATION_TOKEN
+  if (!expectedToken) {
+    return NextResponse.json({ error: 'Cache invalidation is disabled' }, { status: 503 })
+  }
 
-  if (expectedToken && authHeader !== `Bearer ${expectedToken}`) {
-    return new Response('Unauthorized', { status: 401 })
+  if (!verifyBearerSecret(request.headers.get('authorization'), expectedToken)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   invalidateSearchCache()
-  return new Response('Cache invalidated', { status: 200 })
+  return NextResponse.json({ invalidated: true }, { status: 200 })
 }

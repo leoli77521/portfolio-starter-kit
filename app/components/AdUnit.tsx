@@ -2,18 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-type GoogleConsentState = {
-  ad_storage?: 'granted' | 'denied'
-}
-
 type AdSenseWindow = Window & {
   adsbygoogle?: Record<string, never>[]
-  __tolearnGoogleConsent?: GoogleConsentState
+  __tolearnGoogleAdsEligible?: boolean
 }
 
 interface AdUnitProps {
   slot: string
   format?: 'auto' | 'fluid' | 'rectangle' | 'vertical' | 'horizontal'
+  layout?: string
   responsive?: boolean
   style?: React.CSSProperties
   className?: string
@@ -27,18 +24,20 @@ function getAdSenseClient() {
 export function AdUnit({
   slot,
   format = 'auto',
+  layout,
   responsive = true,
   style = { display: 'block' },
   className = ''
 }: AdUnitProps) {
   const client = getAdSenseClient()
-  const [hasAdStorageConsent, setHasAdStorageConsent] = useState(false)
-  const requestedRef = useRef(false)
+  const [canRequestAds, setCanRequestAds] = useState(false)
+  const adElementRef = useRef<HTMLModElement | null>(null)
+  const requestedRef = useRef<HTMLModElement | null>(null)
 
   useEffect(() => {
     const syncConsent = () => {
       const adsenseWindow = window as AdSenseWindow
-      setHasAdStorageConsent(adsenseWindow.__tolearnGoogleConsent?.ad_storage === 'granted')
+      setCanRequestAds(adsenseWindow.__tolearnGoogleAdsEligible === true)
     }
 
     syncConsent()
@@ -50,24 +49,31 @@ export function AdUnit({
   }, [])
 
   useEffect(() => {
-    if (!hasAdStorageConsent) {
+    if (!canRequestAds) {
       return
     }
 
     const requestAd = () => {
       const adsenseWindow = window as AdSenseWindow
+      const adElement = adElementRef.current
       if (
-        requestedRef.current ||
-        adsenseWindow.__tolearnGoogleConsent?.ad_storage !== 'granted' ||
+        !adElement ||
+        !adElement.isConnected ||
+        requestedRef.current === adElement ||
+        adElement.dataset.adsbygoogleStatus ||
+        adsenseWindow.__tolearnGoogleAdsEligible !== true ||
         !adsenseWindow.adsbygoogle
       ) {
         return
       }
 
       try {
+        // Consent withdrawal removes this node. A later grant creates a new unit.
+        // Set the guard before push because AdSense can synchronously emit events.
+        requestedRef.current = adElement
         adsenseWindow.adsbygoogle.push({})
-        requestedRef.current = true
       } catch (error) {
+        requestedRef.current = null
         console.error('Unable to request the AdSense unit:', error)
       }
     }
@@ -78,23 +84,26 @@ export function AdUnit({
     return () => {
       window.removeEventListener('tolearn:adsense-ready', requestAd)
     }
-  }, [hasAdStorageConsent])
+  }, [canRequestAds, client, slot, format, layout])
 
   if (!/^ca-pub-\d+$/.test(client) || !/^\d+$/.test(slot)) {
     return null
   }
 
-  if (!hasAdStorageConsent) {
+  if (!canRequestAds) {
     return <div aria-hidden="true" className={className} style={style} />
   }
 
   return (
     <ins
+      key={`${client}:${slot}:${format}:${layout || ''}`}
+      ref={adElementRef}
       className={`adsbygoogle ${className}`}
       style={style}
       data-ad-client={client}
       data-ad-slot={slot}
       data-ad-format={format}
+      data-ad-layout={layout}
       data-full-width-responsive={responsive ? 'true' : 'false'}
     />
   )
@@ -110,6 +119,7 @@ export function InArticleAd({ slot }: { slot: string }) {
       <AdUnit
         slot={slot}
         format="fluid"
+        layout="in-article"
         style={{ display: 'block', textAlign: 'center', minHeight: '250px' }}
         className="in-article-ad"
       />

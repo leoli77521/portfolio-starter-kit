@@ -1,0 +1,1968 @@
+{
+  "id": "seo-optimization-round-1-2026-10-19",
+  "preparedAt": "2026-10-19",
+  "timezone": "America/Los_Angeles",
+  "status": "deployed-and-verified",
+  "deployment": {
+    "status": "deployed",
+    "deployedAt": "2026-10-20T06:34:21.369576Z",
+    "deployedAtLocal": "2026-10-19T23:34:21.369576-07:00",
+    "worker": "tolearn-blog",
+    "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+    "deploymentId": "a5657db2-0d52-463b-8f50-9af3c64b87ba",
+    "activePercentage": 100,
+    "previousVersionId": "d6bf3d55-c2e0-499d-82f8-0c9b9315a3e8",
+    "cpuMs": 1000,
+    "command": "pnpm exec opennextjs-cloudflare deploy --keep-vars --tag seo-2026-10-19 --message seo-optimization-2026-10-19",
+    "artifactHashes": ".local/seo-optimization-2026-10-19/release-artifact-hashes.json",
+    "sourceHead": "8ce10c2",
+    "hasWorkingTreeChanges": true,
+    "sourceNote": "Uploaded the verified worktree build, preserving previously deployed fixes. No Git commit or push was performed.",
+    "rollbackCommand": "pnpm exec wrangler rollback d6bf3d55-c2e0-499d-82f8-0c9b9315a3e8 --name tolearn-blog --yes --message rollback-seo-2026-10-19"
+  },
+  "diagnosisRecord": "data/seo-experiments/2026-10-19-gsc-diagnosis.json",
+  "baseline": {
+    "source": "Authenticated GSC UI, observed 2026-10-19",
+    "currentPeriod": [
+      "2026-09-20",
+      "2026-10-17"
+    ],
+    "previousPeriod": [
+      "2026-08-23",
+      "2026-09-19"
+    ],
+    "site": {
+      "clicks": 4,
+      "previousClicks": 2,
+      "impressionsApprox": 3640,
+      "previousImpressionsApprox": 6820,
+      "position": 15.4,
+      "previousPosition": 20.9
+    },
+    "latest7Days": {
+      "period": [
+        "2026-10-11",
+        "2026-10-17"
+      ],
+      "impressions": 799,
+      "clicks": 0
+    },
+    "pages": [
+      {
+        "path": "/topics/seo-fundamentals",
+        "impressions": 1075,
+        "previousImpressions": 4064,
+        "clicks": 0,
+        "position": 21.9,
+        "previousPosition": 20.8
+      },
+      {
+        "path": "/blog/llm-coding-benchmark-comparison-2026",
+        "impressions": 1410,
+        "previousImpressions": 1576,
+        "clicks": 0,
+        "position": 8.5,
+        "previousPosition": 10.2
+      }
+    ],
+    "limits": "Headline impressions are rounded UI values. Page and property impressions use different aggregation. These observations do not isolate a causal driver."
+  },
+  "changes": [
+    {
+      "path": "/topics/seo-fundamentals",
+      "hypothesis": "A concrete website audit and useful original evidence better serve the intended reader task than a generic overview. This is not a proven traffic cause.",
+      "implemented": [
+        "five-step audit",
+        "tested command example",
+        "official sources",
+        "section anchors and checklist",
+        "descriptive metadata",
+        "visible update date",
+        "mobile code overflow fix"
+      ]
+    },
+    {
+      "path": "/blog/llm-coding-benchmark-comparison-2026",
+      "hypothesis": "Clarify the value of the answer and make the evidence comparable for a page already receiving impressions.",
+      "implemented": [
+        "10 source-checked score rows with explicit context",
+        "correct Gemini and DeepSeek identifiers",
+        "separate source check date from row date",
+        "12-task pilot and hypothetical total-cost example",
+        "updated description and visible title"
+      ],
+      "preservedSeoTitle": "LLM Coding Benchmarks 2026: Scores",
+      "qualifications": "Publisher results; not independently rerun and not an exhaustive current ranking."
+    },
+    {
+      "path": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+      "implemented": [
+        "replace unsupported percentages with a bounded audit workflow",
+        "remove duplicate H1 and repeated FAQ",
+        "source architectural terms",
+        "repair internal links"
+      ],
+      "canonicalFinding": "Current production self-canonical already passes; content work is not evidence of Google-selected canonical recovery."
+    },
+    {
+      "files": [
+        "app/sitemap.ts",
+        "scripts/audit-canonical-responses.js",
+        "scripts/canonical-responses.test.js"
+      ],
+      "implemented": [
+        "include hub update dates in sitemap lastmod",
+        "offline audit of original HTTP response metadata",
+        "regression fixtures including scoped robots directives"
+      ]
+    }
+  ],
+  "verification": {
+    "tests": {
+      "command": "pnpm test",
+      "passed": 101,
+      "failed": 0,
+      "log": "/Users/micheal/Documents/New project/portfolio-blog-starter/.local/seo-optimization-2026-10-19/test-verified.log"
+    },
+    "build": {
+      "command": "pnpm cf:build",
+      "passed": true,
+      "staticPages": 630,
+      "log": "/Users/micheal/Documents/New project/portfolio-blog-starter/.local/seo-optimization-2026-10-19/build-verified.log"
+    },
+    "benchmark": {
+      "generatedAt": "2026-10-20T06:27:13.870Z",
+      "page": "/blog/llm-coding-benchmark-comparison-2026",
+      "ledgerRows": 10,
+      "numericClaimsFoundInArticle": 10,
+      "errors": [],
+      "editorialReviewPending": [],
+      "readyForEditorialReview": true,
+      "readyForUnqualifiedPublication": false,
+      "unqualifiedPublicationBlockers": [
+        "swebench-verified-bash-claude-45-opus-high",
+        "swebench-verified-bash-gemini-3-flash-high",
+        "swebench-verified-bash-minimax-m25-high",
+        "swebench-verified-bash-claude-46-opus",
+        "swebench-verified-bash-gpt-52-codex",
+        "swebench-verified-bash-deepseek-v32-high",
+        "aider-polyglot-gpt5-high",
+        "aider-polyglot-gpt5-medium",
+        "aider-polyglot-gemini25pro-0605-32k",
+        "aider-polyglot-deepseek-v32-exp-reasoner"
+      ],
+      "note": "Editorial verification confirms the live source, date/context, version, metric, and caveat. It does not turn vendor or leaderboard results into independently reproduced benchmark data; publish those rows only with the recorded qualifications."
+    },
+    "canonicalProduction": {
+      "auditedAt": "2026-10-20T06:27:13.923Z",
+      "passed": true,
+      "responses": [
+        {
+          "requestedUrl": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "responseUrl": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "status": 200,
+          "expectedCanonical": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "expectedIndexable": true,
+          "contentType": "text/html; charset=utf-8",
+          "htmlCanonicals": [
+            {
+              "href": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+              "inHead": true
+            }
+          ],
+          "httpCanonicals": [],
+          "robots": [
+            {
+              "name": "robots",
+              "content": "index, follow, nocache",
+              "inHead": true
+            },
+            {
+              "name": "googlebot",
+              "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+              "inHead": true
+            }
+          ],
+          "xRobots": [],
+          "issues": [],
+          "passed": true
+        },
+        {
+          "requestedUrl": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution?utm_source=canonical-audit",
+          "responseUrl": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution?utm_source=canonical-audit",
+          "status": 200,
+          "expectedCanonical": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "expectedIndexable": true,
+          "contentType": "text/html; charset=utf-8",
+          "htmlCanonicals": [
+            {
+              "href": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+              "inHead": true
+            }
+          ],
+          "httpCanonicals": [],
+          "robots": [
+            {
+              "name": "robots",
+              "content": "index, follow, nocache",
+              "inHead": true
+            },
+            {
+              "name": "googlebot",
+              "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+              "inHead": true
+            }
+          ],
+          "xRobots": [],
+          "issues": [],
+          "passed": true
+        },
+        {
+          "requestedUrl": "https://tolearn.blog/topics/seo-fundamentals",
+          "responseUrl": "https://tolearn.blog/topics/seo-fundamentals",
+          "status": 200,
+          "expectedCanonical": "https://tolearn.blog/topics/seo-fundamentals",
+          "expectedIndexable": true,
+          "contentType": "text/html; charset=utf-8",
+          "htmlCanonicals": [
+            {
+              "href": "https://tolearn.blog/topics/seo-fundamentals",
+              "inHead": true
+            }
+          ],
+          "httpCanonicals": [],
+          "robots": [
+            {
+              "name": "robots",
+              "content": "index, follow",
+              "inHead": true
+            },
+            {
+              "name": "googlebot",
+              "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+              "inHead": true
+            }
+          ],
+          "xRobots": [],
+          "issues": [],
+          "passed": true
+        },
+        {
+          "requestedUrl": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+          "responseUrl": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+          "status": 200,
+          "expectedCanonical": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+          "expectedIndexable": true,
+          "contentType": "text/html; charset=utf-8",
+          "htmlCanonicals": [
+            {
+              "href": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+              "inHead": true
+            }
+          ],
+          "httpCanonicals": [],
+          "robots": [
+            {
+              "name": "robots",
+              "content": "index, follow, nocache",
+              "inHead": true
+            },
+            {
+              "name": "googlebot",
+              "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+              "inHead": true
+            }
+          ],
+          "xRobots": [],
+          "issues": [],
+          "passed": true
+        },
+        {
+          "requestedUrl": "https://tolearn.blog/tags/mcp",
+          "responseUrl": "https://tolearn.blog/tags/mcp",
+          "status": 200,
+          "expectedCanonical": "https://tolearn.blog/tags/mcp",
+          "expectedIndexable": true,
+          "contentType": "text/html; charset=utf-8",
+          "htmlCanonicals": [
+            {
+              "href": "https://tolearn.blog/tags/mcp",
+              "inHead": true
+            }
+          ],
+          "httpCanonicals": [],
+          "robots": [
+            {
+              "name": "robots",
+              "content": "index, follow",
+              "inHead": true
+            },
+            {
+              "name": "googlebot",
+              "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+              "inHead": true
+            }
+          ],
+          "xRobots": [],
+          "issues": [],
+          "passed": true
+        }
+      ],
+      "limits": "Checks captured HTTP responses and explicit SSR metadata only. Does not verify robots.txt, historical Googlebot responses, Google-selected canonical, redirect chains, or indexing recovery. A preview response URL may differ from its production canonical."
+    },
+    "canonicalLocal": {
+      "auditedAt": "2026-10-20T06:29:21.501Z",
+      "passed": true,
+      "responses": [
+        {
+          "requestedUrl": "http://localhost:8787/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "responseUrl": "http://localhost:8787/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "status": 200,
+          "expectedCanonical": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "expectedIndexable": true,
+          "contentType": "text/html; charset=utf-8",
+          "htmlCanonicals": [
+            {
+              "href": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+              "inHead": true
+            }
+          ],
+          "httpCanonicals": [],
+          "robots": [
+            {
+              "name": "robots",
+              "content": "index, follow, nocache",
+              "inHead": true
+            },
+            {
+              "name": "googlebot",
+              "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+              "inHead": true
+            }
+          ],
+          "xRobots": [],
+          "issues": [],
+          "passed": true
+        },
+        {
+          "requestedUrl": "http://localhost:8787/blog/from-chatbots-to-ai-agents-quiet-revolution?utm_source=canonical-audit",
+          "responseUrl": "http://localhost:8787/blog/from-chatbots-to-ai-agents-quiet-revolution?utm_source=canonical-audit",
+          "status": 200,
+          "expectedCanonical": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "expectedIndexable": true,
+          "contentType": "text/html; charset=utf-8",
+          "htmlCanonicals": [
+            {
+              "href": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+              "inHead": true
+            }
+          ],
+          "httpCanonicals": [],
+          "robots": [
+            {
+              "name": "robots",
+              "content": "index, follow, nocache",
+              "inHead": true
+            },
+            {
+              "name": "googlebot",
+              "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+              "inHead": true
+            }
+          ],
+          "xRobots": [],
+          "issues": [],
+          "passed": true
+        },
+        {
+          "requestedUrl": "http://localhost:8787/topics/seo-fundamentals",
+          "responseUrl": "http://localhost:8787/topics/seo-fundamentals",
+          "status": 200,
+          "expectedCanonical": "https://tolearn.blog/topics/seo-fundamentals",
+          "expectedIndexable": true,
+          "contentType": "text/html; charset=utf-8",
+          "htmlCanonicals": [
+            {
+              "href": "https://tolearn.blog/topics/seo-fundamentals",
+              "inHead": true
+            }
+          ],
+          "httpCanonicals": [],
+          "robots": [
+            {
+              "name": "robots",
+              "content": "index, follow",
+              "inHead": true
+            },
+            {
+              "name": "googlebot",
+              "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+              "inHead": true
+            }
+          ],
+          "xRobots": [],
+          "issues": [],
+          "passed": true
+        },
+        {
+          "requestedUrl": "http://localhost:8787/blog/llm-coding-benchmark-comparison-2026",
+          "responseUrl": "http://localhost:8787/blog/llm-coding-benchmark-comparison-2026",
+          "status": 200,
+          "expectedCanonical": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+          "expectedIndexable": true,
+          "contentType": "text/html; charset=utf-8",
+          "htmlCanonicals": [
+            {
+              "href": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+              "inHead": true
+            }
+          ],
+          "httpCanonicals": [],
+          "robots": [
+            {
+              "name": "robots",
+              "content": "index, follow, nocache",
+              "inHead": true
+            },
+            {
+              "name": "googlebot",
+              "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+              "inHead": true
+            }
+          ],
+          "xRobots": [],
+          "issues": [],
+          "passed": true
+        },
+        {
+          "requestedUrl": "http://localhost:8787/tags/mcp",
+          "responseUrl": "http://localhost:8787/tags/mcp",
+          "status": 200,
+          "expectedCanonical": "https://tolearn.blog/tags/mcp",
+          "expectedIndexable": true,
+          "contentType": "text/html; charset=utf-8",
+          "htmlCanonicals": [
+            {
+              "href": "https://tolearn.blog/tags/mcp",
+              "inHead": true
+            }
+          ],
+          "httpCanonicals": [],
+          "robots": [
+            {
+              "name": "robots",
+              "content": "index, follow",
+              "inHead": true
+            },
+            {
+              "name": "googlebot",
+              "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+              "inHead": true
+            }
+          ],
+          "xRobots": [],
+          "issues": [],
+          "passed": true
+        }
+      ],
+      "limits": "Checks captured HTTP responses and explicit SSR metadata only. Does not verify robots.txt, historical Googlebot responses, Google-selected canonical, redirect chains, or indexing recovery. A preview response URL may differ from its production canonical."
+    },
+    "browser": {
+      "driver": "gstack /browse with Cloudflare local preview",
+      "viewports": [
+        {
+          "width": 375,
+          "height": 812
+        },
+        {
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "pages": [
+        {
+          "url": "http://localhost:8787/topics/seo-fundamentals",
+          "width": 1440,
+          "viewportScrollWidth": 1425,
+          "h1": [
+            "SEO Fundamentals"
+          ],
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/topics/seo-fundamentals",
+              "inHead": true
+            }
+          ],
+          "schemas": [
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "ItemList"
+            },
+            {
+              "type": "CollectionPage",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "What are SEO fundamentals?",
+              "visible": true
+            },
+            {
+              "question": "Does HTTP 200 mean my page is indexed?",
+              "visible": true
+            },
+            {
+              "question": "Why does the live test pass while Search Console still shows a problem?",
+              "visible": true
+            },
+            {
+              "question": "Should every translated URL point its canonical to English?",
+              "visible": true
+            },
+            {
+              "question": "What should I do if a page gets impressions but no clicks?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "brokenImages": []
+        },
+        {
+          "url": "http://localhost:8787/topics/seo-fundamentals",
+          "width": 375,
+          "viewportScrollWidth": 360,
+          "h1": [
+            "SEO Fundamentals"
+          ],
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/topics/seo-fundamentals",
+              "inHead": true
+            }
+          ],
+          "schemas": [
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "ItemList"
+            },
+            {
+              "type": "CollectionPage",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "What are SEO fundamentals?",
+              "visible": true
+            },
+            {
+              "question": "Does HTTP 200 mean my page is indexed?",
+              "visible": true
+            },
+            {
+              "question": "Why does the live test pass while Search Console still shows a problem?",
+              "visible": true
+            },
+            {
+              "question": "Should every translated URL point its canonical to English?",
+              "visible": true
+            },
+            {
+              "question": "What should I do if a page gets impressions but no clicks?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "brokenImages": []
+        },
+        {
+          "url": "http://localhost:8787/blog/llm-coding-benchmark-comparison-2026",
+          "width": 1440,
+          "viewportScrollWidth": 1425,
+          "h1": [
+            "LLM Coding Benchmarks 2026: Scores, Tasks & Cost"
+          ],
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+              "inHead": true
+            }
+          ],
+          "schemas": [
+            {
+              "type": "BlogPosting",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "WebPage"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "Which LLM coding benchmark should I use?",
+              "visible": true
+            },
+            {
+              "question": "Can I compare SWE-bench Verified and SWE-Bench Pro scores?",
+              "visible": true
+            },
+            {
+              "question": "Are Aider benchmark costs current API prices?",
+              "visible": true
+            },
+            {
+              "question": "Which coding model is cheapest in practice?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "brokenImages": []
+        },
+        {
+          "url": "http://localhost:8787/blog/llm-coding-benchmark-comparison-2026",
+          "width": 375,
+          "viewportScrollWidth": 360,
+          "h1": [
+            "LLM Coding Benchmarks 2026: Scores, Tasks & Cost"
+          ],
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+              "inHead": true
+            }
+          ],
+          "schemas": [
+            {
+              "type": "BlogPosting",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "WebPage"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "Which LLM coding benchmark should I use?",
+              "visible": true
+            },
+            {
+              "question": "Can I compare SWE-bench Verified and SWE-Bench Pro scores?",
+              "visible": true
+            },
+            {
+              "question": "Are Aider benchmark costs current API prices?",
+              "visible": true
+            },
+            {
+              "question": "Which coding model is cheapest in practice?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "brokenImages": []
+        },
+        {
+          "url": "http://localhost:8787/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "width": 1440,
+          "viewportScrollWidth": 1425,
+          "h1": [
+            "Chatbots vs AI Agents: A Workflow Checklist"
+          ],
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+              "inHead": true
+            }
+          ],
+          "schemas": [
+            {
+              "type": "BlogPosting",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "WebPage"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "What is the difference between a chatbot and an AI agent?",
+              "visible": true
+            },
+            {
+              "question": "When is a fixed workflow enough?",
+              "visible": true
+            },
+            {
+              "question": "Does a successful tool call prove the task is complete?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "brokenImages": []
+        },
+        {
+          "url": "http://localhost:8787/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "width": 375,
+          "viewportScrollWidth": 360,
+          "h1": [
+            "Chatbots vs AI Agents: A Workflow Checklist"
+          ],
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+              "inHead": true
+            }
+          ],
+          "schemas": [
+            {
+              "type": "BlogPosting",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "WebPage"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "What is the difference between a chatbot and an AI agent?",
+              "visible": true
+            },
+            {
+              "question": "When is a fixed workflow enough?",
+              "visible": true
+            },
+            {
+              "question": "Does a successful tool call prove the task is complete?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "brokenImages": []
+        }
+      ],
+      "uniqueInternalLinksChecked": 69,
+      "allLinksFinalStatus200": true,
+      "consoleErrors": 0,
+      "nonBlockingWarnings": "Existing unused font preload warnings; font loading was not changed."
+    },
+    "freshness": {
+      "sitemapStatus": 200,
+      "sitemap": [
+        {
+          "path": "/topics/seo-fundamentals",
+          "lastmod": "2026-10-19T00:00:00.000Z"
+        },
+        {
+          "path": "/blog/llm-coding-benchmark-comparison-2026",
+          "lastmod": "2026-10-19T00:00:00.000Z"
+        },
+        {
+          "path": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "lastmod": "2026-10-19T00:00:00.000Z"
+        }
+      ],
+      "fallbacks": [
+        {
+          "requested": "/zh/blog/llm-coding-benchmark-comparison-2026",
+          "status": 200,
+          "finalPath": "/blog/llm-coding-benchmark-comparison-2026",
+          "redirected": true,
+          "expectedPath": "/blog/llm-coding-benchmark-comparison-2026"
+        },
+        {
+          "requested": "/zh/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "status": 200,
+          "finalPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "redirected": true,
+          "expectedPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution"
+        },
+        {
+          "requested": "/de/blog/llm-coding-benchmark-comparison-2026",
+          "status": 200,
+          "finalPath": "/blog/llm-coding-benchmark-comparison-2026",
+          "redirected": true,
+          "expectedPath": "/blog/llm-coding-benchmark-comparison-2026"
+        },
+        {
+          "requested": "/de/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "status": 200,
+          "finalPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "redirected": true,
+          "expectedPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution"
+        },
+        {
+          "requested": "/fr/blog/llm-coding-benchmark-comparison-2026",
+          "status": 200,
+          "finalPath": "/blog/llm-coding-benchmark-comparison-2026",
+          "redirected": true,
+          "expectedPath": "/blog/llm-coding-benchmark-comparison-2026"
+        },
+        {
+          "requested": "/fr/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "status": 200,
+          "finalPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "redirected": true,
+          "expectedPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution"
+        },
+        {
+          "requested": "/th/blog/llm-coding-benchmark-comparison-2026",
+          "status": 200,
+          "finalPath": "/blog/llm-coding-benchmark-comparison-2026",
+          "redirected": true,
+          "expectedPath": "/blog/llm-coding-benchmark-comparison-2026"
+        },
+        {
+          "requested": "/th/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "status": 200,
+          "finalPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "redirected": true,
+          "expectedPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution"
+        },
+        {
+          "requested": "/pt/blog/llm-coding-benchmark-comparison-2026",
+          "status": 200,
+          "finalPath": "/blog/llm-coding-benchmark-comparison-2026",
+          "redirected": true,
+          "expectedPath": "/blog/llm-coding-benchmark-comparison-2026"
+        },
+        {
+          "requested": "/pt/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "status": 200,
+          "finalPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "redirected": true,
+          "expectedPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution"
+        }
+      ]
+    },
+    "whitespaceCheck": "git diff --check passed",
+    "postDeployment": {
+      "canonical": {
+        "auditedAt": "2026-10-20T06:34:56.605Z",
+        "passed": true,
+        "responses": [
+          {
+            "requestedUrl": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "responseUrl": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 200,
+            "expectedCanonical": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "expectedIndexable": true,
+            "contentType": "text/html; charset=utf-8",
+            "htmlCanonicals": [
+              {
+                "href": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+                "inHead": true
+              }
+            ],
+            "httpCanonicals": [],
+            "robots": [
+              {
+                "name": "robots",
+                "content": "index, follow, nocache",
+                "inHead": true
+              },
+              {
+                "name": "googlebot",
+                "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+                "inHead": true
+              }
+            ],
+            "xRobots": [],
+            "issues": [],
+            "passed": true
+          },
+          {
+            "requestedUrl": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution?utm_source=canonical-audit",
+            "responseUrl": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution?utm_source=canonical-audit",
+            "status": 200,
+            "expectedCanonical": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "expectedIndexable": true,
+            "contentType": "text/html; charset=utf-8",
+            "htmlCanonicals": [
+              {
+                "href": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+                "inHead": true
+              }
+            ],
+            "httpCanonicals": [],
+            "robots": [
+              {
+                "name": "robots",
+                "content": "index, follow, nocache",
+                "inHead": true
+              },
+              {
+                "name": "googlebot",
+                "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+                "inHead": true
+              }
+            ],
+            "xRobots": [],
+            "issues": [],
+            "passed": true
+          },
+          {
+            "requestedUrl": "https://tolearn.blog/topics/seo-fundamentals",
+            "responseUrl": "https://tolearn.blog/topics/seo-fundamentals",
+            "status": 200,
+            "expectedCanonical": "https://tolearn.blog/topics/seo-fundamentals",
+            "expectedIndexable": true,
+            "contentType": "text/html; charset=utf-8",
+            "htmlCanonicals": [
+              {
+                "href": "https://tolearn.blog/topics/seo-fundamentals",
+                "inHead": true
+              }
+            ],
+            "httpCanonicals": [],
+            "robots": [
+              {
+                "name": "robots",
+                "content": "index, follow",
+                "inHead": true
+              },
+              {
+                "name": "googlebot",
+                "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+                "inHead": true
+              }
+            ],
+            "xRobots": [],
+            "issues": [],
+            "passed": true
+          },
+          {
+            "requestedUrl": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+            "responseUrl": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+            "status": 200,
+            "expectedCanonical": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+            "expectedIndexable": true,
+            "contentType": "text/html; charset=utf-8",
+            "htmlCanonicals": [
+              {
+                "href": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+                "inHead": true
+              }
+            ],
+            "httpCanonicals": [],
+            "robots": [
+              {
+                "name": "robots",
+                "content": "index, follow, nocache",
+                "inHead": true
+              },
+              {
+                "name": "googlebot",
+                "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+                "inHead": true
+              }
+            ],
+            "xRobots": [],
+            "issues": [],
+            "passed": true
+          },
+          {
+            "requestedUrl": "https://tolearn.blog/tags/mcp",
+            "responseUrl": "https://tolearn.blog/tags/mcp",
+            "status": 200,
+            "expectedCanonical": "https://tolearn.blog/tags/mcp",
+            "expectedIndexable": true,
+            "contentType": "text/html; charset=utf-8",
+            "htmlCanonicals": [
+              {
+                "href": "https://tolearn.blog/tags/mcp",
+                "inHead": true
+              }
+            ],
+            "httpCanonicals": [],
+            "robots": [
+              {
+                "name": "robots",
+                "content": "index, follow",
+                "inHead": true
+              },
+              {
+                "name": "googlebot",
+                "content": "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+                "inHead": true
+              }
+            ],
+            "xRobots": [],
+            "issues": [],
+            "passed": true
+          }
+        ],
+        "limits": "Checks captured HTTP responses and explicit SSR metadata only. Does not verify robots.txt, historical Googlebot responses, Google-selected canonical, redirect chains, or indexing recovery. A preview response URL may differ from its production canonical."
+      },
+      "freshness": {
+        "sitemapStatus": 200,
+        "sitemap": [
+          {
+            "path": "/topics/seo-fundamentals",
+            "lastmod": "2026-10-19T00:00:00.000Z"
+          },
+          {
+            "path": "/blog/llm-coding-benchmark-comparison-2026",
+            "lastmod": "2026-10-19T00:00:00.000Z"
+          },
+          {
+            "path": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "lastmod": "2026-10-19T00:00:00.000Z"
+          }
+        ],
+        "fallbacks": [
+          {
+            "requested": "/zh/blog/llm-coding-benchmark-comparison-2026",
+            "status": 200,
+            "finalPath": "/blog/llm-coding-benchmark-comparison-2026",
+            "redirected": true,
+            "expectedPath": "/blog/llm-coding-benchmark-comparison-2026"
+          },
+          {
+            "requested": "/zh/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 200,
+            "finalPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "redirected": true,
+            "expectedPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution"
+          },
+          {
+            "requested": "/de/blog/llm-coding-benchmark-comparison-2026",
+            "status": 200,
+            "finalPath": "/blog/llm-coding-benchmark-comparison-2026",
+            "redirected": true,
+            "expectedPath": "/blog/llm-coding-benchmark-comparison-2026"
+          },
+          {
+            "requested": "/de/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 200,
+            "finalPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "redirected": true,
+            "expectedPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution"
+          },
+          {
+            "requested": "/fr/blog/llm-coding-benchmark-comparison-2026",
+            "status": 200,
+            "finalPath": "/blog/llm-coding-benchmark-comparison-2026",
+            "redirected": true,
+            "expectedPath": "/blog/llm-coding-benchmark-comparison-2026"
+          },
+          {
+            "requested": "/fr/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 200,
+            "finalPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "redirected": true,
+            "expectedPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution"
+          },
+          {
+            "requested": "/th/blog/llm-coding-benchmark-comparison-2026",
+            "status": 200,
+            "finalPath": "/blog/llm-coding-benchmark-comparison-2026",
+            "redirected": true,
+            "expectedPath": "/blog/llm-coding-benchmark-comparison-2026"
+          },
+          {
+            "requested": "/th/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 200,
+            "finalPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "redirected": true,
+            "expectedPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution"
+          },
+          {
+            "requested": "/pt/blog/llm-coding-benchmark-comparison-2026",
+            "status": 200,
+            "finalPath": "/blog/llm-coding-benchmark-comparison-2026",
+            "redirected": true,
+            "expectedPath": "/blog/llm-coding-benchmark-comparison-2026"
+          },
+          {
+            "requested": "/pt/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 200,
+            "finalPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "redirected": true,
+            "expectedPath": "/blog/from-chatbots-to-ai-agents-quiet-revolution"
+          }
+        ]
+      },
+      "renderedPages": [
+        {
+          "url": "https://tolearn.blog/topics/seo-fundamentals",
+          "title": "SEO Fundamentals: Audit Your Website | ToLearn Blog",
+          "description": "Audit one page from crawl to click: test HTTP responses, check indexing and canonicals, improve the answer, and measure changes in Search Console.",
+          "h1": [
+            "SEO Fundamentals"
+          ],
+          "width": 375,
+          "documentWidth": 360,
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/topics/seo-fundamentals",
+              "inHead": true
+            }
+          ],
+          "dates": [
+            {
+              "value": "2026-10-19",
+              "text": "2026-10-19"
+            }
+          ],
+          "schemas": [
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "ItemList"
+            },
+            {
+              "type": "CollectionPage",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "What are SEO fundamentals?",
+              "visible": true
+            },
+            {
+              "question": "Does HTTP 200 mean my page is indexed?",
+              "visible": true
+            },
+            {
+              "question": "Why does the live test pass while Search Console still shows a problem?",
+              "visible": true
+            },
+            {
+              "question": "Should every translated URL point its canonical to English?",
+              "visible": true
+            },
+            {
+              "question": "What should I do if a page gets impressions but no clicks?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "codeBlocks": [
+            {
+              "clientWidth": 220,
+              "scrollWidth": 622,
+              "overflowX": "auto"
+            },
+            {
+              "clientWidth": 220,
+              "scrollWidth": 581,
+              "overflowX": "auto"
+            }
+          ],
+          "brokenImages": [],
+          "headings": [
+            "A Five-Step Website SEO Audit",
+            "1. Check the Production Response and Content",
+            "2. Separate Indexability From Actual Indexing",
+            "3. Align Canonicals, Links, and Language Routes",
+            "4. Improve the Answer and the Search Preview",
+            "5. Measure the Change With Comparable Data",
+            "Your One-Page SEO Audit Checklist",
+            "Recommended Reading Order",
+            "What You'll Learn",
+            "Common SEO Fundamentals Questions",
+            "What are SEO fundamentals?",
+            "Does HTTP 200 mean my page is indexed?",
+            "Why does the live test pass while Search Console still shows a problem?",
+            "Should every translated URL point its canonical to English?",
+            "What should I do if a page gets impressions but no clicks?",
+            "Finish With an Evidence Log",
+            "Continue With Deeper Articles",
+            "GEO Explained for Technical Practitioners: Optimizing for RAG and Generative Engines",
+            "AI Search SEO: How to Earn Visibility in 2026",
+            "AI Search vs Google 2025: Reliability Test",
+            "AI Content Pipeline 2025: SEO Automation",
+            "AI Tools for SEO: A Data-First Workflow for 2026",
+            "SEO Optimization Guide for Developers: 7 Practical Steps",
+            "ToLearn — signal-first notes for builders.",
+            "Browse",
+            "Collections",
+            "Company",
+            "Weekly analysis, not filler"
+          ]
+        },
+        {
+          "url": "https://tolearn.blog/topics/seo-fundamentals",
+          "title": "SEO Fundamentals: Audit Your Website | ToLearn Blog",
+          "description": "Audit one page from crawl to click: test HTTP responses, check indexing and canonicals, improve the answer, and measure changes in Search Console.",
+          "h1": [
+            "SEO Fundamentals"
+          ],
+          "width": 1440,
+          "documentWidth": 1425,
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/topics/seo-fundamentals",
+              "inHead": true
+            }
+          ],
+          "dates": [
+            {
+              "value": "2026-10-19",
+              "text": "2026-10-19"
+            }
+          ],
+          "schemas": [
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "ItemList"
+            },
+            {
+              "type": "CollectionPage",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "What are SEO fundamentals?",
+              "visible": true
+            },
+            {
+              "question": "Does HTTP 200 mean my page is indexed?",
+              "visible": true
+            },
+            {
+              "question": "Why does the live test pass while Search Console still shows a problem?",
+              "visible": true
+            },
+            {
+              "question": "Should every translated URL point its canonical to English?",
+              "visible": true
+            },
+            {
+              "question": "What should I do if a page gets impressions but no clicks?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "codeBlocks": [
+            {
+              "clientWidth": 828,
+              "scrollWidth": 828,
+              "overflowX": "auto"
+            },
+            {
+              "clientWidth": 828,
+              "scrollWidth": 828,
+              "overflowX": "auto"
+            }
+          ],
+          "brokenImages": [],
+          "headings": [
+            "A Five-Step Website SEO Audit",
+            "1. Check the Production Response and Content",
+            "2. Separate Indexability From Actual Indexing",
+            "3. Align Canonicals, Links, and Language Routes",
+            "4. Improve the Answer and the Search Preview",
+            "5. Measure the Change With Comparable Data",
+            "Your One-Page SEO Audit Checklist",
+            "Recommended Reading Order",
+            "What You'll Learn",
+            "Common SEO Fundamentals Questions",
+            "What are SEO fundamentals?",
+            "Does HTTP 200 mean my page is indexed?",
+            "Why does the live test pass while Search Console still shows a problem?",
+            "Should every translated URL point its canonical to English?",
+            "What should I do if a page gets impressions but no clicks?",
+            "Finish With an Evidence Log",
+            "Continue With Deeper Articles",
+            "GEO Explained for Technical Practitioners: Optimizing for RAG and Generative Engines",
+            "AI Search SEO: How to Earn Visibility in 2026",
+            "AI Search vs Google 2025: Reliability Test",
+            "AI Content Pipeline 2025: SEO Automation",
+            "AI Tools for SEO: A Data-First Workflow for 2026",
+            "SEO Optimization Guide for Developers: 7 Practical Steps",
+            "ToLearn — signal-first notes for builders.",
+            "Browse",
+            "Collections",
+            "Company",
+            "Weekly analysis, not filler"
+          ]
+        },
+        {
+          "url": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+          "title": "LLM Coding Benchmarks 2026: Scores | ToLearn Blog",
+          "description": "Compare LLM benchmark scores for coding across SWE-bench, Aider, LiveCodeBench and Terminal-Bench, with dated sources, run settings and cost per accepted fix.",
+          "h1": [
+            "LLM Coding Benchmarks 2026: Scores, Tasks & Cost"
+          ],
+          "width": 375,
+          "documentWidth": 360,
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+              "inHead": true
+            }
+          ],
+          "dates": [],
+          "schemas": [
+            {
+              "type": "BlogPosting",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "WebPage"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "Which LLM coding benchmark should I use?",
+              "visible": true
+            },
+            {
+              "question": "Can I compare SWE-bench Verified and SWE-Bench Pro scores?",
+              "visible": true
+            },
+            {
+              "question": "Are Aider benchmark costs current API prices?",
+              "visible": true
+            },
+            {
+              "question": "Which coding model is cheapest in practice?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "codeBlocks": [],
+          "brokenImages": [],
+          "headings": [
+            "Choose a benchmark for the task",
+            "SWE-bench Verified scores: the same agent environment",
+            "Aider Polyglot scores: editing accuracy and run cost",
+            "Why these benchmark scores cannot form one ranking",
+            "What each score can tell you",
+            "Run a 12-task comparison in your repository",
+            "Calculate cost per accepted fix",
+            "Continue through AI Model Comparisons",
+            "AI Benchmark Methodology: How to Compare Models Fairly",
+            "Verbose AI Beats Fast AI: Moonshot K2 $1,172 Paradox",
+            "Apple M5 Chip: The AI Programming Revolution Developers Need",
+            "Implementation steps",
+            "Choose the matching benchmark",
+            "Keep scores in their evaluation context",
+            "Run a small repository pilot",
+            "Compare accepted changes and total cost",
+            "Common questions",
+            "Which LLM coding benchmark should I use?",
+            "Can I compare SWE-bench Verified and SWE-Bench Pro scores?",
+            "Are Aider benchmark costs current API prices?",
+            "Which coding model is cheapest in practice?",
+            "Related guides and topic hubs",
+            "Choose where to go from here",
+            "Continue the series",
+            "Explore this topic hub",
+            "Get the weekly brief",
+            "Share This Article",
+            "Related technical articles",
+            "MCP Protocol Guide 2026: Connect AI to Any Data Source",
+            "AI Content Pipeline 2025: SEO Automation",
+            "GPT-5.4 and Codex Signal OpenAI's Agent Stack",
+            "ToLearn — signal-first notes for builders.",
+            "Browse",
+            "Collections",
+            "Company",
+            "Weekly analysis, not filler"
+          ]
+        },
+        {
+          "url": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+          "title": "LLM Coding Benchmarks 2026: Scores | ToLearn Blog",
+          "description": "Compare LLM benchmark scores for coding across SWE-bench, Aider, LiveCodeBench and Terminal-Bench, with dated sources, run settings and cost per accepted fix.",
+          "h1": [
+            "LLM Coding Benchmarks 2026: Scores, Tasks & Cost"
+          ],
+          "width": 1440,
+          "documentWidth": 1425,
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+              "inHead": true
+            }
+          ],
+          "dates": [],
+          "schemas": [
+            {
+              "type": "BlogPosting",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "WebPage"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "Which LLM coding benchmark should I use?",
+              "visible": true
+            },
+            {
+              "question": "Can I compare SWE-bench Verified and SWE-Bench Pro scores?",
+              "visible": true
+            },
+            {
+              "question": "Are Aider benchmark costs current API prices?",
+              "visible": true
+            },
+            {
+              "question": "Which coding model is cheapest in practice?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "codeBlocks": [],
+          "brokenImages": [],
+          "headings": [
+            "Choose a benchmark for the task",
+            "SWE-bench Verified scores: the same agent environment",
+            "Aider Polyglot scores: editing accuracy and run cost",
+            "Why these benchmark scores cannot form one ranking",
+            "What each score can tell you",
+            "Run a 12-task comparison in your repository",
+            "Calculate cost per accepted fix",
+            "Continue through AI Model Comparisons",
+            "AI Benchmark Methodology: How to Compare Models Fairly",
+            "Verbose AI Beats Fast AI: Moonshot K2 $1,172 Paradox",
+            "Apple M5 Chip: The AI Programming Revolution Developers Need",
+            "Implementation steps",
+            "Choose the matching benchmark",
+            "Keep scores in their evaluation context",
+            "Run a small repository pilot",
+            "Compare accepted changes and total cost",
+            "Common questions",
+            "Which LLM coding benchmark should I use?",
+            "Can I compare SWE-bench Verified and SWE-Bench Pro scores?",
+            "Are Aider benchmark costs current API prices?",
+            "Which coding model is cheapest in practice?",
+            "Related guides and topic hubs",
+            "Choose where to go from here",
+            "Continue the series",
+            "Explore this topic hub",
+            "Get the weekly brief",
+            "Share This Article",
+            "Related technical articles",
+            "MCP Protocol Guide 2026: Connect AI to Any Data Source",
+            "AI Content Pipeline 2025: SEO Automation",
+            "GPT-5.4 and Codex Signal OpenAI's Agent Stack",
+            "ToLearn — signal-first notes for builders.",
+            "Browse",
+            "Collections",
+            "Company",
+            "Weekly analysis, not filler"
+          ]
+        },
+        {
+          "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "title": "Chatbots vs AI Agents: Workflow Checklist | ToLearn Blog",
+          "description": "Compare chatbots, fixed workflows, and AI agents through a website audit example. Define tool access, evidence, stop conditions, and approval before a pilot.",
+          "h1": [
+            "Chatbots vs AI Agents: A Workflow Checklist"
+          ],
+          "width": 375,
+          "documentWidth": 360,
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+              "inHead": true
+            }
+          ],
+          "dates": [],
+          "schemas": [
+            {
+              "type": "BlogPosting",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "WebPage"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "What is the difference between a chatbot and an AI agent?",
+              "visible": true
+            },
+            {
+              "question": "When is a fixed workflow enough?",
+              "visible": true
+            },
+            {
+              "question": "Does a successful tool call prove the task is complete?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "codeBlocks": [],
+          "brokenImages": [],
+          "headings": [
+            "Chatbot, Workflow, or Agent?",
+            "Work Through One Bounded Example",
+            "Keep Tool Access Separate From Tool Selection",
+            "Test Failure Cases Before Increasing Autonomy",
+            "A Practical Starting Point",
+            "Continue through Enterprise AI Governance",
+            "AI Detection Evaluation: A Better Way to Review Authorship",
+            "EU AI Act Transparency Rules Start August 2: A Builder's Checklist",
+            "The Next AI War Won't Be Won on Benchmarks. It'll Be Won in Distribution.",
+            "Implementation steps",
+            "Define the result",
+            "Choose the simplest execution pattern",
+            "Verify before expanding access",
+            "Common questions",
+            "What is the difference between a chatbot and an AI agent?",
+            "When is a fixed workflow enough?",
+            "Does a successful tool call prove the task is complete?",
+            "Related guides and topic hubs",
+            "Choose where to go from here",
+            "Read a structured guide",
+            "Explore this topic hub",
+            "Get the weekly brief",
+            "Share This Article",
+            "Related technical articles",
+            "AI Search vs Google 2025: Reliability Test",
+            "Gemini Deep Thinking API: Build Math AI Apps",
+            "Google Wants Gemini to Run Your Phone",
+            "ToLearn — signal-first notes for builders.",
+            "Browse",
+            "Collections",
+            "Company",
+            "Weekly analysis, not filler"
+          ]
+        },
+        {
+          "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "title": "Chatbots vs AI Agents: Workflow Checklist | ToLearn Blog",
+          "description": "Compare chatbots, fixed workflows, and AI agents through a website audit example. Define tool access, evidence, stop conditions, and approval before a pilot.",
+          "h1": [
+            "Chatbots vs AI Agents: A Workflow Checklist"
+          ],
+          "width": 1440,
+          "documentWidth": 1425,
+          "canonicals": [
+            {
+              "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+              "inHead": true
+            }
+          ],
+          "dates": [],
+          "schemas": [
+            {
+              "type": "BlogPosting",
+              "dateModified": "2026-10-19"
+            },
+            {
+              "type": "BreadcrumbList"
+            },
+            {
+              "type": "WebPage"
+            },
+            {
+              "type": "FAQPage"
+            },
+            {
+              "type": "HowTo"
+            }
+          ],
+          "faq": [
+            {
+              "question": "What is the difference between a chatbot and an AI agent?",
+              "visible": true
+            },
+            {
+              "question": "When is a fixed workflow enough?",
+              "visible": true
+            },
+            {
+              "question": "Does a successful tool call prove the task is complete?",
+              "visible": true
+            }
+          ],
+          "brokenAnchors": [],
+          "codeBlocks": [],
+          "brokenImages": [],
+          "headings": [
+            "Chatbot, Workflow, or Agent?",
+            "Work Through One Bounded Example",
+            "Keep Tool Access Separate From Tool Selection",
+            "Test Failure Cases Before Increasing Autonomy",
+            "A Practical Starting Point",
+            "Continue through Enterprise AI Governance",
+            "AI Detection Evaluation: A Better Way to Review Authorship",
+            "EU AI Act Transparency Rules Start August 2: A Builder's Checklist",
+            "The Next AI War Won't Be Won on Benchmarks. It'll Be Won in Distribution.",
+            "Implementation steps",
+            "Define the result",
+            "Choose the simplest execution pattern",
+            "Verify before expanding access",
+            "Common questions",
+            "What is the difference between a chatbot and an AI agent?",
+            "When is a fixed workflow enough?",
+            "Does a successful tool call prove the task is complete?",
+            "Related guides and topic hubs",
+            "Choose where to go from here",
+            "Read a structured guide",
+            "Explore this topic hub",
+            "Get the weekly brief",
+            "Share This Article",
+            "Related technical articles",
+            "AI Search vs Google 2025: Reliability Test",
+            "Gemini Deep Thinking API: Build Math AI Apps",
+            "Google Wants Gemini to Run Your Phone",
+            "ToLearn — signal-first notes for builders.",
+            "Browse",
+            "Collections",
+            "Company",
+            "Weekly analysis, not filler"
+          ]
+        }
+      ],
+      "consoleErrorsSinceDeployment": 0,
+      "consoleWarningsSinceDeployment": 12,
+      "workerTail": {
+        "checkedAtUtc": "2026-10-20T06:35:56.590093+00:00",
+        "sourceStillStreaming": false,
+        "incompleteTrailingObjectIgnored": false,
+        "invalidCompleteObjectCount": 0,
+        "completeEventCount": 18,
+        "outcomeCounts": {
+          "ok": 18
+        },
+        "statusCounts": {
+          "200": 10,
+          "302": 8
+        },
+        "versionCounts": {
+          "9d86b67b-0575-4b44-b807-29cd183b0e29": 18
+        },
+        "cpuMs": {
+          "min": 1,
+          "max": 649,
+          "mean": 91.11
+        },
+        "cpuExceededCount": 0,
+        "nonOkOutcomeCount": 0,
+        "exceptionEventCount": 0,
+        "http5xxCount": 0,
+        "errorEventCount": 0,
+        "errors": [],
+        "events": [
+          {
+            "timestampUtc": "2026-10-20T06:34:40.314000+00:00",
+            "path": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 200,
+            "outcome": "ok",
+            "cpuMs": 649,
+            "wallMs": 665,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:41.930000+00:00",
+            "path": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 200,
+            "outcome": "ok",
+            "cpuMs": 381,
+            "wallMs": 390,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:42.969000+00:00",
+            "path": "/topics/seo-fundamentals",
+            "status": 200,
+            "outcome": "ok",
+            "cpuMs": 59,
+            "wallMs": 67,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:43.469000+00:00",
+            "path": "/blog/llm-coding-benchmark-comparison-2026",
+            "status": 200,
+            "outcome": "ok",
+            "cpuMs": 66,
+            "wallMs": 73,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:43.800000+00:00",
+            "path": "/tags/mcp",
+            "status": 200,
+            "outcome": "ok",
+            "cpuMs": 62,
+            "wallMs": 63,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:57.228000+00:00",
+            "path": "/zh/blog/llm-coding-benchmark-comparison-2026",
+            "status": 302,
+            "outcome": "ok",
+            "cpuMs": 3,
+            "wallMs": 3,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:57.438000+00:00",
+            "path": "/blog/llm-coding-benchmark-comparison-2026",
+            "status": 200,
+            "outcome": "ok",
+            "cpuMs": 51,
+            "wallMs": 52,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:57.753000+00:00",
+            "path": "/zh/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 302,
+            "outcome": "ok",
+            "cpuMs": 2,
+            "wallMs": 2,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:58.014000+00:00",
+            "path": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 200,
+            "outcome": "ok",
+            "cpuMs": 48,
+            "wallMs": 53,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:58.325000+00:00",
+            "path": "/de/blog/llm-coding-benchmark-comparison-2026",
+            "status": 302,
+            "outcome": "ok",
+            "cpuMs": 2,
+            "wallMs": 2,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:58.533000+00:00",
+            "path": "/blog/llm-coding-benchmark-comparison-2026",
+            "status": 200,
+            "outcome": "ok",
+            "cpuMs": 131,
+            "wallMs": 137,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:58.887000+00:00",
+            "path": "/de/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 302,
+            "outcome": "ok",
+            "cpuMs": 1,
+            "wallMs": 1,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:59.131000+00:00",
+            "path": "/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 200,
+            "outcome": "ok",
+            "cpuMs": 85,
+            "wallMs": 91,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:59.494000+00:00",
+            "path": "/fr/blog/llm-coding-benchmark-comparison-2026",
+            "status": 302,
+            "outcome": "ok",
+            "cpuMs": 1,
+            "wallMs": 1,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:34:59.712000+00:00",
+            "path": "/blog/llm-coding-benchmark-comparison-2026",
+            "status": 200,
+            "outcome": "ok",
+            "cpuMs": 96,
+            "wallMs": 101,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:35:00.039000+00:00",
+            "path": "/fr/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 302,
+            "outcome": "ok",
+            "cpuMs": 1,
+            "wallMs": 1,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:35:01.073000+00:00",
+            "path": "/th/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 302,
+            "outcome": "ok",
+            "cpuMs": 1,
+            "wallMs": 1,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          },
+          {
+            "timestampUtc": "2026-10-20T06:35:02.157000+00:00",
+            "path": "/pt/blog/from-chatbots-to-ai-agents-quiet-revolution",
+            "status": 302,
+            "outcome": "ok",
+            "cpuMs": 1,
+            "wallMs": 1,
+            "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29",
+            "exceptionNames": []
+          }
+        ]
+      },
+      "scope": "Bounded release verification, using only release-tagged requests; not an ongoing traffic monitor or evidence of GSC recovery."
+    }
+  },
+  "measurementPlan": {
+    "start": "Deployment confirmed at 2026-10-20T06:34:21.369576Z. Use complete GSC calendar dates after the partial deployment date.",
+    "immediate": [
+      "check final GET responses, visible answer, robots, canonical, sitemap and mobile layout",
+      "inspect the previously abnormal URL again; keep stored index and live test separate"
+    ],
+    "after7CompleteDays": [
+      "inspect response failures and indexing changes",
+      "record same property/search type/page/query/country/device filters; avoid causal conclusions from tiny click counts"
+    ],
+    "after14And28CompleteDays": [
+      "compare complete equal-length periods for impressions, clicks, CTR and query position",
+      "separate query demand and mix from ranking changes",
+      "treat benchmark body, visible title and description as a combined intervention after deployment; the preserved SEO title does not preserve title-only attribution"
+    ],
+    "firstCompletePostDeploymentDate": "2026-10-20",
+    "observationWindows": [
+      {
+        "lengthDays": 7,
+        "start": "2026-10-20",
+        "end": "2026-10-26"
+      },
+      {
+        "lengthDays": 14,
+        "start": "2026-10-20",
+        "end": "2026-11-02"
+      },
+      {
+        "lengthDays": 28,
+        "start": "2026-10-20",
+        "end": "2026-11-16"
+      }
+    ],
+    "availabilityNote": "Allow GSC reporting delay. These are observation windows, not scheduled jobs or promised recovery dates."
+  },
+  "limits": [
+    "Deployment was explicitly authorized by the user. No GSC indexing request, validation submission, sitemap submission or public backlink action was performed.",
+    "Current response checks do not establish historical Googlebot behavior or indexing recovery.",
+    "Existing unrelated worktree changes were preserved.",
+    "Source updates intentionally invalidate old translations; no translation was marked reviewed or fresh without review."
+  ]
+}

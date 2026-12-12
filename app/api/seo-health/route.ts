@@ -1,17 +1,59 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { baseUrl } from 'app/sitemap'
 import { defaultLocale, locales } from 'app/lib/i18n-paths'
+import { verifyBearerSecret } from 'app/lib/api-auth'
 
-// SEO健康检查配置
-interface SEOCheck {
+interface SEOCheckResult {
   name: string
-  check: () => Promise<{ passed: boolean; message: string; details?: any }>
+  passed: boolean
+  message: string
+  details?: unknown
 }
 
-const seoChecks: SEOCheck[] = [
-  {
-    name: 'Sitemap Accessibility',
-    check: async () => {
+function authorizeSeoHealth(request: NextRequest): NextResponse | null {
+  if (process.env.NODE_ENV !== 'production') {
+    return null
+  }
+
+  const secret = process.env.CRON_SECRET || process.env.INTERNAL_ADMIN_SECRET
+  if (!secret) {
+    return NextResponse.json({ error: 'Server misconfigured' }, { status: 500 })
+  }
+
+  if (!verifyBearerSecret(request.headers.get('authorization'), secret)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  return null
+}
+
+async function runSeoChecks(): Promise<SEOCheckResult[]> {
+  // Fetch the homepage once and share the response across homepage-based checks
+  // to avoid hammering our own Worker with 4 redundant requests per check.
+  let homepageResult:
+    | { ok: true; html: string; responseTime: number; contentEncoding: string | null }
+    | { ok: false; error: string }
+
+  try {
+    const startTime = Date.now()
+    const response = await fetch(baseUrl, { signal: AbortSignal.timeout(10_000) })
+    const responseTime = Date.now() - startTime
+    const html = await response.text()
+    homepageResult = {
+      ok: true,
+      html,
+      responseTime,
+      contentEncoding: response.headers.get('content-encoding'),
+    }
+  } catch (error) {
+    homepageResult = {
+      ok: false,
+      error: error instanceof Error ? error.message : 'Unknown error',
+    }
+  }
+
+  const [sitemapCheck, robotsCheck] = await Promise.all([
+    (async (): Promise<SEOCheckResult> => {
       try {
         const sitemapUrls = [
           `${baseUrl}/sitemap.xml`,
@@ -19,11 +61,15 @@ const seoChecks: SEOCheck[] = [
             .filter((locale) => locale !== defaultLocale)
             .map((locale) => `${baseUrl}/sitemap/${locale}.xml`),
         ]
-        const responses = await Promise.all(sitemapUrls.map((url) => fetch(url)))
+        const responses = await Promise.all(
+          sitemapUrls.map((url) => fetch(url, { signal: AbortSignal.timeout(10_000) }))
+        )
         const failed = responses
-          .map((response, index) => ({response, url: sitemapUrls[index]}))
-          .filter(({response}) => !response.ok)
+          .map((response, index) => ({ response, url: sitemapUrls[index] }))
+          .filter(({ response }) => !response.ok)
+
         return {
+          name: 'Sitemap Accessibility',
           passed: failed.length === 0,
           message:
             failed.length === 0
@@ -31,256 +77,190 @@ const seoChecks: SEOCheck[] = [
               : `${failed.length} sitemap(s) returned an error`,
           details: {
             urls: sitemapUrls,
-            failed: failed.map(({response, url}) => ({url, status: response.status})),
+            failed: failed.map(({ response, url }) => ({ url, status: response.status })),
           },
         }
       } catch (error) {
         return {
+          name: 'Sitemap Accessibility',
           passed: false,
           message: 'Failed to fetch sitemap',
-          details: { error: error instanceof Error ? error.message : 'Unknown error' }
+          details: { error: error instanceof Error ? error.message : 'Unknown error' },
         }
       }
-    }
-  },
-  {
-    name: 'Robots.txt Accessibility',
-    check: async () => {
+    })(),
+    (async (): Promise<SEOCheckResult> => {
       try {
-        const response = await fetch(`${baseUrl}/robots.txt`)
+        const response = await fetch(`${baseUrl}/robots.txt`, {
+          signal: AbortSignal.timeout(10_000),
+        })
         return {
+          name: 'Robots.txt Accessibility',
           passed: response.ok,
-          message: response.ok ? 'Robots.txt is accessible' : `Robots.txt returned ${response.status}`,
-          details: { status: response.status, url: `${baseUrl}/robots.txt` }
+          message: response.ok
+            ? 'Robots.txt is accessible'
+            : `Robots.txt returned ${response.status}`,
+          details: { status: response.status, url: `${baseUrl}/robots.txt` },
         }
       } catch (error) {
         return {
+          name: 'Robots.txt Accessibility',
           passed: false,
           message: 'Failed to fetch robots.txt',
-          details: { error: error instanceof Error ? error.message : 'Unknown error' }
+          details: { error: error instanceof Error ? error.message : 'Unknown error' },
         }
       }
-    }
-  },
-  {
-    name: 'Homepage Meta Tags',
-    check: async () => {
-      try {
-        const response = await fetch(baseUrl)
-        const html = await response.text()
-        
-        const hasTitle = html.includes('<title>')
-        const hasDescription = html.includes('<meta name="description"')
-        const hasCanonical = html.includes('<link rel="canonical"')
-        const hasOGImage = html.includes('<meta property="og:image"')
-        
-        const checks = {
-          title: hasTitle,
-          description: hasDescription,
-          canonical: hasCanonical,
-          ogImage: hasOGImage
-        }
-        
-        const passedCount = Object.values(checks).filter(Boolean).length
-        const totalCount = Object.keys(checks).length
-        
-        return {
-          passed: passedCount === totalCount,
-          message: `Meta tags check: ${passedCount}/${totalCount} passed`,
-          details: checks
-        }
-      } catch (error) {
-        return {
-          passed: false,
-          message: 'Failed to check homepage meta tags',
-          details: { error: error instanceof Error ? error.message : 'Unknown error' }
-        }
-      }
-    }
-  },
-  {
-    name: 'Structured Data Validation',
-    check: async () => {
-      try {
-        const response = await fetch(baseUrl)
-        const html = await response.text()
-        
-        const jsonLdScripts = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi)
-        
-        if (!jsonLdScripts) {
-          return {
-            passed: false,
-            message: 'No structured data found',
-            details: { count: 0 }
-          }
-        }
-        
-        let validJsonCount = 0
-        const errors: string[] = []
-        
-        jsonLdScripts.forEach((script, index) => {
-          try {
-            const jsonContent = script.replace(/<script[^>]*>/, '').replace(/<\/script>/, '').trim()
-            JSON.parse(jsonContent)
-            validJsonCount++
-          } catch (error) {
-            const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-            errors.push(`Script ${index + 1}: ${errorMessage}`)
-          }
-        })
-        
-        return {
-          passed: validJsonCount === jsonLdScripts.length && errors.length === 0,
-          message: `Structured data: ${validJsonCount}/${jsonLdScripts.length} valid`,
-          details: { validCount: validJsonCount, totalCount: jsonLdScripts.length, errors }
-        }
-      } catch (error) {
-        return {
-          passed: false,
-          message: 'Failed to validate structured data',
-          details: { error: error instanceof Error ? error.message : 'Unknown error' }
-        }
-      }
-    }
-  },
-  {
-    name: 'Page Speed Basics',
-    check: async () => {
-      try {
-        const startTime = Date.now()
-        const response = await fetch(baseUrl)
-        const endTime = Date.now()
-        const responseTime = endTime - startTime
-        
-        const html = await response.text()
-        const hasLazyLoading = html.includes('loading="lazy"')
-        const hasPreconnect = html.includes('rel="preconnect"')
-        const hasCompression = response.headers.get('content-encoding') === 'gzip' || 
-                               response.headers.get('content-encoding') === 'br'
-        
-        const checks = {
-          responseTime: responseTime < 3000,
-          lazyLoading: hasLazyLoading,
-          preconnect: hasPreconnect,
-          compression: hasCompression
-        }
-        
-        const passedCount = Object.values(checks).filter(Boolean).length
-        const totalCount = Object.keys(checks).length
-        
-        return {
-          passed: passedCount >= totalCount * 0.75, // 75% pass rate
-          message: `Performance basics: ${passedCount}/${totalCount} passed`,
-          details: { ...checks, responseTime: `${responseTime}ms` }
-        }
-      } catch (error) {
-        return {
-          passed: false,
-          message: 'Failed to check page speed basics',
-          details: { error: error instanceof Error ? error.message : 'Unknown error' }
-        }
-      }
-    }
-  },
-  {
-    name: 'Mobile Friendliness',
-    check: async () => {
-      try {
-        const response = await fetch(baseUrl)
-        const html = await response.text()
-        
-        const hasViewport = html.includes('<meta name="viewport"')
-        const hasResponsiveImages = html.includes('srcset=') || html.includes('sizes=')
-        const hasTouchIcons = html.includes('apple-touch-icon')
-        
-        const checks = {
-          viewport: hasViewport,
-          responsiveImages: hasResponsiveImages,
-          touchIcons: hasTouchIcons
-        }
-        
-        const passedCount = Object.values(checks).filter(Boolean).length
-        const totalCount = Object.keys(checks).length
-        
-        return {
-          passed: checks.viewport, // Viewport is essential
-          message: `Mobile friendliness: ${passedCount}/${totalCount} passed`,
-          details: checks
-        }
-      } catch (error) {
-        return {
-          passed: false,
-          message: 'Failed to check mobile friendliness',
-          details: { error: error instanceof Error ? error.message : 'Unknown error' }
-        }
-      }
-    }
-  }
-]
+    })(),
+  ])
 
-export async function GET() {
-  const results = await Promise.all(
-    seoChecks.map(async (check) => ({
-      name: check.name,
-      ...(await check.check())
-    }))
-  )
-  
-  const passedCount = results.filter(r => r.passed).length
-  const totalCount = results.length
-  const overallScore = Math.round((passedCount / totalCount) * 100)
-  
-  const report = {
-    timestamp: new Date().toISOString(),
-    overallScore,
-    summary: {
-      passed: passedCount,
-      total: totalCount,
-      status: overallScore >= 80 ? 'excellent' : overallScore >= 60 ? 'good' : overallScore >= 40 ? 'needs-improvement' : 'poor'
-    },
-    checks: results
+  if (!homepageResult.ok) {
+    const failedDetail = { error: homepageResult.error }
+    return [
+      sitemapCheck,
+      robotsCheck,
+      { name: 'Homepage Meta Tags', passed: false, message: 'Failed to fetch homepage', details: failedDetail },
+      { name: 'Structured Data Validation', passed: false, message: 'Failed to fetch homepage', details: failedDetail },
+      { name: 'Page Speed Basics', passed: false, message: 'Failed to fetch homepage', details: failedDetail },
+      { name: 'Mobile Friendliness', passed: false, message: 'Failed to fetch homepage', details: failedDetail },
+    ]
   }
-  
-  return NextResponse.json(report, {
-    headers: {
-      'Cache-Control': 'no-store, max-age=0'
+
+  const { html, responseTime, contentEncoding } = homepageResult
+
+  const metaChecks = {
+    title: html.includes('<title>'),
+    description: html.includes('<meta name="description"'),
+    canonical: html.includes('<link rel="canonical"'),
+    ogImage: html.includes('<meta property="og:image"'),
+  }
+  const metaPassed = Object.values(metaChecks).filter(Boolean).length
+
+  const jsonLdScripts = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi) || []
+  let validJsonCount = 0
+  const jsonErrors: string[] = []
+  jsonLdScripts.forEach((script, index) => {
+    try {
+      const jsonContent = script.replace(/<script[^>]*>/, '').replace(/<\/script>/, '').trim()
+      JSON.parse(jsonContent)
+      validJsonCount++
+    } catch (error) {
+      jsonErrors.push(`Script ${index + 1}: ${error instanceof Error ? error.message : 'Unknown error'}`)
     }
   })
+
+  const speedChecks = {
+    responseTime: responseTime < 3000,
+    lazyLoading: html.includes('loading="lazy"') || html.includes('fetchpriority="high"'),
+    preconnect: html.includes('rel="preconnect"') || html.includes('rel="dns-prefetch"'),
+    compression: contentEncoding === 'gzip' || contentEncoding === 'br',
+  }
+  const speedPassed = Object.values(speedChecks).filter(Boolean).length
+
+  const mobileChecks = {
+    viewport: html.includes('<meta name="viewport"'),
+    responsiveImages: html.includes('srcset=') || html.includes('sizes='),
+    touchIcons: html.includes('apple-touch-icon'),
+  }
+  const mobilePassed = Object.values(mobileChecks).filter(Boolean).length
+
+  return [
+    sitemapCheck,
+    robotsCheck,
+    {
+      name: 'Homepage Meta Tags',
+      passed: metaPassed === Object.keys(metaChecks).length,
+      message: `Meta tags check: ${metaPassed}/${Object.keys(metaChecks).length} passed`,
+      details: metaChecks,
+    },
+    {
+      name: 'Structured Data Validation',
+      passed: jsonLdScripts.length > 0 && validJsonCount === jsonLdScripts.length && jsonErrors.length === 0,
+      message:
+        jsonLdScripts.length === 0
+          ? 'No structured data found'
+          : `Structured data: ${validJsonCount}/${jsonLdScripts.length} valid`,
+      details: { validCount: validJsonCount, totalCount: jsonLdScripts.length, errors: jsonErrors },
+    },
+    {
+      name: 'Page Speed Basics',
+      passed: speedPassed >= Object.keys(speedChecks).length * 0.75,
+      message: `Performance basics: ${speedPassed}/${Object.keys(speedChecks).length} passed`,
+      details: { ...speedChecks, responseTime: `${responseTime}ms` },
+    },
+    {
+      name: 'Mobile Friendliness',
+      passed: mobileChecks.viewport,
+      message: `Mobile friendliness: ${mobilePassed}/${Object.keys(mobileChecks).length} passed`,
+      details: mobileChecks,
+    },
+  ]
 }
 
-// POST endpoint for external monitoring services
+export async function GET(request: NextRequest) {
+  const authError = authorizeSeoHealth(request)
+  if (authError) return authError
+
+  const results = await runSeoChecks()
+  const passedCount = results.filter((r) => r.passed).length
+  const totalCount = results.length
+  const overallScore = Math.round((passedCount / totalCount) * 100)
+
+  return NextResponse.json(
+    {
+      timestamp: new Date().toISOString(),
+      overallScore,
+      summary: {
+        passed: passedCount,
+        total: totalCount,
+        status:
+          overallScore >= 80
+            ? 'excellent'
+            : overallScore >= 60
+              ? 'good'
+              : overallScore >= 40
+                ? 'needs-improvement'
+                : 'poor',
+      },
+      checks: results,
+    },
+    {
+      headers: {
+        'Cache-Control': 'no-store, max-age=0',
+      },
+    }
+  )
+}
+
 export async function POST(request: NextRequest) {
+  const authError = authorizeSeoHealth(request)
+  if (authError) return authError
+
   try {
-    const { webhook } = await request.json()
-    
+    const body = await request.json().catch(() => ({}))
+    const webhook = Boolean(body && typeof body === 'object' && body.webhook)
+
     if (webhook && process.env.SEO_WEBHOOK_URL) {
-      const results = await Promise.all(
-        seoChecks.map(async (check) => ({
-          name: check.name,
-          ...(await check.check())
-        }))
-      )
-      
-      const passedCount = results.filter(r => r.passed).length
+      const results = await runSeoChecks()
+      const passedCount = results.filter((r) => r.passed).length
       const totalCount = results.length
-      
-      // Send to webhook
+
       await fetch(process.env.SEO_WEBHOOK_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
+        signal: AbortSignal.timeout(10_000),
         body: JSON.stringify({
           timestamp: new Date().toISOString(),
           site: baseUrl,
           score: Math.round((passedCount / totalCount) * 100),
-          results
-        })
+          results,
+        }),
       })
     }
-    
+
     return NextResponse.json({ success: true, message: 'SEO monitoring triggered' })
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to process monitoring request' },
       { status: 500 }

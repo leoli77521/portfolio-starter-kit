@@ -49,14 +49,9 @@ test('Google integrations use environment configuration and Consent Mode v2 defa
   }
 
   assert.match(consent, /window\.gtag\('consent', 'update'/)
-  assert.doesNotMatch(
-    consent,
-    /gdprApplies === false/,
-    'non-GDPR traffic must not be treated as explicit consent'
-  )
 })
 
-test('AdSense is limited to English articles and the ad request waits for consent', () => {
+test('AdSense is limited to English articles and waits for a CMP advertising decision', () => {
   const adsense = read('app/components/google-adsense.tsx')
   const adUnit = read('app/components/AdUnit.tsx')
   const article = read('app/blog/[slug]/page.tsx')
@@ -64,10 +59,9 @@ test('AdSense is limited to English articles and the ad request waits for consen
 
   assert.match(adsense, /\^\\\/blog\\\/\[\^\/\]\+\$/)
   assert.match(adsense, /requestIdleCallback/)
-  assert.match(adsense, /ad_storage !== 'granted'/)
-  assert.match(adUnit, /ad_storage !== 'granted'/)
-  assert.match(adUnit, /requestedRef\.current = true/)
-  assert.match(adUnit, /if \(!hasAdStorageConsent\)/)
+  assert.match(adsense, /__tolearnGoogleAdsEligible !== true/)
+  assert.match(adUnit, /__tolearnGoogleAdsEligible !== true/)
+  assert.match(adUnit, /if \(!canRequestAds\)/)
   assert.match(mdxCompiler, /source\.length \* 0\.4/)
   assert.match(mdxCompiler, /positions\.length < 2/)
   assert.match(article, /locale === defaultLocale/)

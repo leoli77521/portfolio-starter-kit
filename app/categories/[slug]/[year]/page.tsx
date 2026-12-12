@@ -1,4 +1,4 @@
-import { calculateReadingTime, getBlogPosts } from 'app/blog/utils'
+import { getBlogPosts } from 'app/blog/utils'
 import { notFound } from 'next/navigation'
 import { categories, getCategoryColor, getCategorySlug } from 'app/lib/categories'
 import { getCategoryDescription } from 'app/lib/category-descriptions'
@@ -32,6 +32,13 @@ const normalizeCategorySlug = (value: string) => {
   } catch {
     return getCategorySlug(value)
   }
+}
+
+function parseCategoryYear(value: string) {
+  if (!/^\d{4}$/.test(value)) {
+    notFound()
+  }
+  return Number(value)
 }
 
 export async function generateStaticParams() {
@@ -68,10 +75,10 @@ export async function generateMetadata({
   params: { slug: string; year: string }
 }): Promise<Metadata> {
   const normalizedSlug = normalizeCategorySlug(params.slug)
-  const year = parseInt(params.year, 10)
+  const year = parseCategoryYear(params.year)
   const category = categories.find((item) => getCategorySlug(item.name) === normalizedSlug)
 
-  if (!category || isNaN(year)) {
+  if (!category) {
     return {
       title: 'Not Found',
     }
@@ -104,11 +111,11 @@ export default function CategoryYearPage({
   params: { slug: string; year: string }
 }) {
   const normalizedSlug = normalizeCategorySlug(params.slug)
-  const year = parseInt(params.year, 10)
+  const year = parseCategoryYear(params.year)
   const allPosts = getBlogPosts()
   const category = categories.find((item) => getCategorySlug(item.name) === normalizedSlug)
 
-  if (!category || isNaN(year)) {
+  if (!category) {
     notFound()
   }
 
@@ -139,7 +146,7 @@ export default function CategoryYearPage({
     .sort((a, b) => b - a)
 
   const totalReadingTime = posts.reduce(
-    (sum, post) => sum + calculateReadingTime(post.content),
+    (sum, post) => sum + post.readingTime,
     0
   )
 
@@ -300,7 +307,7 @@ export default function CategoryYearPage({
                 post={{
                   slug: post.slug,
                   metadata: post.metadata,
-                  readingTime: calculateReadingTime(post.content),
+                  readingTime: post.readingTime,
                 }}
               />
             ))}
@@ -346,4 +353,3 @@ export default function CategoryYearPage({
     </section>
   )
 }
-

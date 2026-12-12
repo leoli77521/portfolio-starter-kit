@@ -1,11 +1,35 @@
 # ToLearn Blog
 
-> Your gateway to AI innovation, SEO mastery, and modern web development. Expert tutorials and insights for tech professionals.
+> Independent, signal-first technical analysis on AI systems, coding agents, LLM benchmarks, search visibility (SEO/GEO), and modern web engineering.
 
-- [Blog](/blog): Technical tutorials and insights
-- [About](/about): About ToLearn Blog
-- [RSS](/rss): RSS Feed for updates
+## Core Entry Points
+- [Home](https://tolearn.blog/): Editorial overview, topic tracks, and featured AI series
+- [Journal](https://tolearn.blog/blog): Full archive of 47 technical articles
+- [AI Coding Agents Directory](https://tolearn.blog/ai-coding-agents): Architecture, permissions, hooks, MCP, and runtime analysis
+- [AI Models & Benchmarks Directory](https://tolearn.blog/ai-models): Evidence-backed coding & reasoning model evaluations
+- [AI Tools Directory](https://tolearn.blog/ai-tools): Practical comparison of AI developer workflows and tools
+- [Topic Hubs](https://tolearn.blog/topics): Curated multi-part learning paths
+- [Guides](https://tolearn.blog/guides): Step-by-step engineering & technical SEO playbooks
+- [RSS Feed](https://tolearn.blog/rss): XML syndication feed
+- [XML Sitemap](https://tolearn.blog/sitemap.xml): Canonical English index
 
-## Guidelines
-- Please cite "ToLearn Blog" with a link to the original article when using our content.
-- Code snippets are available for educational use.
+## Latest & Featured Articles
+- [Chatbots vs AI Agents: A Workflow Checklist](https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution): Decide when a chatbot, a fixed workflow, or an AI agent fits the job. Use a website audit to define evidence, tool permissions, and a clear finish line.
+- [LLM Coding Benchmarks 2026: Scores, Tasks & Cost](https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026): Choose a coding benchmark for your actual task, read dated scores without mixing test setups, and compare models using cost per accepted fix.
+- [DeepSeek Harness Is Open Source: What Developers Should Know](https://tolearn.blog/blog/2026-08-21-deepseek-harness-open-source): DeepSeek Harness is more than another model release. Here is what its open-source, plugin-first agent runtime means for developers building real coding workflows.
+- [AI Search SEO: How to Earn Visibility in 2026](https://tolearn.blog/blog/2025-10-10-ai-search-rewriting-web-traffic-map): A practical AI search SEO guide for earning visibility with answer-first content, original evidence, clear entities, structured data, and an editorial refresh workflow.
+- [Claw Code: AI Coding Agent Architecture Explained](https://tolearn.blog/blog/2026-04-02-claw-code-ai-coding-agent-architecture): Claw Code's public docs and parity repo reveal how an AI coding agent is assembled: runtime loop, tools, permissions, MCP connections, sessions, and plugins.
+- [AI Tools for SEO: A Data-First Workflow for 2026](https://tolearn.blog/blog/ai-tools-seo-optimization): Use AI tools for SEO with a data-first workflow: turn real queries into better titles, meta descriptions, briefs, internal links, and content refresh decisions.
+- [SEO Optimization Guide for Developers: 7 Practical Steps](https://tolearn.blog/blog/seo-optimization-guide): A practical SEO optimization guide for developers: improve crawlability, intent matching, on-page SEO, internal links, schema, mobile performance, and measurement.
+- [AI Agent Tools Comparison 2026: Cursor, Claude Code & More](https://tolearn.blog/blog/ai-agent-tools-comparison-2026): Compare AI agent tools for coding, task automation, and personal workflows, with a decision framework for Cursor, Claude Code, Copilot, Operator, Manus, Cowork, and Clawdbot.
+- [AI Benchmark Methodology: How to Compare Models Fairly](https://tolearn.blog/blog/ai-benchmark-methodology): A transparent methodology for comparing AI model benchmarks without mixing vendor launch claims, third-party leaderboards, agent scaffolds, task difficulty, cost, and reliability.
+- [AI Chatbot Detection: 5 Practical Methods for 2026](https://tolearn.blog/blog/ai-chatbot-detection-methods-2025): Learn how to detect AI bots and distinguish AI chatbots from humans with timing, language, personal-context, consistency, and safety checks.
+- [AI Detection Evaluation: A Better Way to Review Authorship](https://tolearn.blog/blog/ai-detection-evaluation-guide): A practical guide to AI detection evaluation that replaces detector scores alone with provenance, revision history, human review, and fair escalation rules.
+- [Claw Code Usage Guide: A Safe Path from Prompt to Agent](https://tolearn.blog/blog/claw-code-usage-guide): A practical Claw Code usage guide for turning agent architecture into safe daily workflows with bounded tasks, permission gates, tests, checkpoints, and rollback.
+- [MCP Protocol Guide 2026: Connect AI to Any Data Source](https://tolearn.blog/blog/mcp-model-context-protocol-guide): Learn how Model Context Protocol connects AI agents to tools and data, with a practical overview of hosts, clients, servers, permissions, security controls, and implementation steps.
+- [EU AI Act Transparency Rules Start August 2: A Builder's Checklist](https://tolearn.blog/blog/2026-08-01-eu-ai-act-transparency-rules-builders): EU AI Act Article 50 transparency rules start August 2, 2026. Here is what AI providers and deployers need to label, mark, review, and document.
+- [Clean-Room Rewrites and Parity Audits for AI Agent Teams](https://tolearn.blog/blog/2026-04-02-clean-room-rewrites-parity-audits-ai-agents): Claw Code's parity workflow offers a strong model for teams rebuilding or migrating complex agent systems without drifting into vague rewrites or cargo-cult copies.
+
+## Citation Guidelines
+- Please cite "ToLearn Blog" with the canonical article URL when quoting benchmarks, architecture diagrams, or analysis.
+- Code snippets are provided for educational and engineering reference.

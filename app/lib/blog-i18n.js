@@ -8,45 +8,26 @@ const {
   localizePath,
 } = require('./i18n-paths')
 const { translatedPostSlugsByLocale } = require('./blog-translation-manifest')
+const { createCleanSlug } = require('./slug-utils')
 
 const blogPostsDirectory = path.join(process.cwd(), 'app', 'blog', 'posts')
 const blogTranslationsDirectory = path.join(process.cwd(), 'app', 'blog', 'translations')
 
 const featuredTranslatedPostSlugs = Object.freeze([...translatedPostSlugsByLocale.zh])
 
-function createCleanSlug(filename) {
-  const slug = filename.replace(/\.[^/.]+$/, '')
-  const slugMappings = {
-    SEO: 'seo-optimization-guide',
-    'AI生成PPT': 'ai-generated-presentations',
-    'AI-Revolution-Finance': 'ai-revolution-finance',
-    'AI-Revolution-American-Workplaces': 'ai-revolution-american-workplaces',
-  }
-
-  if (slugMappings[slug]) {
-    return slugMappings[slug]
-  }
-
-  return slug
-    .toLowerCase()
-    .replace(/[^a-z0-9-]/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
 function normalizeSlug(value) {
   return String(value || '').trim()
 }
 
-function getSourcePostMap() {
-  return new Map(
-    Object.keys(metadataBundle.sources)
-      .map((slug) => [createCleanSlug(slug), path.join(blogPostsDirectory, `${slug}.mdx`)])
-  )
-}
+// The generated bundle is immutable until the next build. Rebuilding this map
+// for every locale check turns a single article render into quadratic work.
+const sourcePostMap = new Map(
+  Object.keys(metadataBundle.sources)
+    .map((slug) => [createCleanSlug(slug), path.join(blogPostsDirectory, `${slug}.mdx`)])
+)
 
 function getPostSourcePath(slug) {
-  return getSourcePostMap().get(normalizeSlug(slug)) || path.join(blogPostsDirectory, `${normalizeSlug(slug)}.mdx`)
+  return sourcePostMap.get(normalizeSlug(slug)) || path.join(blogPostsDirectory, `${normalizeSlug(slug)}.mdx`)
 }
 
 function getTranslationDirectory(locale) {
@@ -58,7 +39,7 @@ function getPostTranslationPath(slug, locale) {
 }
 
 function hasSourcePost(slug) {
-  return getSourcePostMap().has(normalizeSlug(slug))
+  return sourcePostMap.has(normalizeSlug(slug))
 }
 
 function hasPostTranslation(slug, locale) {
@@ -154,10 +135,13 @@ function getAbsoluteArticleAlternates(slug, baseUrl) {
 
 function readMetadata(filePath) {
   const sourceSlug = path.basename(filePath, '.mdx')
+  const cleanSourceSlug = createCleanSlug(sourceSlug)
   const locale = path.basename(path.dirname(filePath))
   return locale === 'posts'
-    ? metadataBundle.sources[sourceSlug] || {}
-    : metadataBundle.translations[locale]?.[sourceSlug] || {}
+    ? metadataBundle.sources[cleanSourceSlug] || metadataBundle.sources[sourceSlug] || {}
+    : metadataBundle.translations[locale]?.[cleanSourceSlug] ||
+      metadataBundle.translations[locale]?.[sourceSlug] ||
+      {}
 }
 
 function validatePostTranslations(slugs = featuredTranslatedPostSlugs) {

@@ -44,6 +44,21 @@ const localizableStaticPaths = Object.freeze(new Set([
   '/search',
 ]))
 
+// These routes have localized navigation, but their body content is English.
+// Keep them available to readers without presenting them as translated pages.
+const untranslatedStaticPaths = new Set([
+  '/categories',
+  '/tags',
+  '/topics',
+  '/guides',
+  '/templates',
+  '/solutions',
+  '/about',
+  '/contact',
+  '/privacy',
+  '/terms',
+])
+
 function isLocale(value) {
   return typeof value === 'string' && locales.includes(value)
 }
@@ -153,7 +168,7 @@ function getLocalizedAlternates(pathname) {
   const {path} = splitPathSuffix(stripLocaleFromPath(pathname).pathname)
   const normalizedPath = normalizePath(path)
 
-  if (!isLocalizablePath(normalizedPath)) {
+  if (isUntranslatedStaticPath(normalizedPath) || !isLocalizablePath(normalizedPath)) {
     return {
       [localeLanguageTags.en]: normalizedPath,
       'x-default': normalizedPath,
@@ -167,6 +182,11 @@ function getLocalizedAlternates(pathname) {
   alternates['x-default'] = localizePath(normalizedPath, defaultLocale)
 
   return alternates
+}
+
+function isUntranslatedStaticPath(pathname) {
+  const {path} = splitPathSuffix(stripLocaleFromPath(pathname).pathname)
+  return untranslatedStaticPaths.has(normalizePath(path))
 }
 
 function getAbsoluteLocalizedAlternates(pathname, baseUrl) {
@@ -195,6 +215,7 @@ module.exports = {
   getLocaleLabel,
   isArticlePath,
   isLocalizablePath,
+  isUntranslatedStaticPath,
   shouldUseLocaleRouting,
   localizePath,
   stripLocaleFromPath,

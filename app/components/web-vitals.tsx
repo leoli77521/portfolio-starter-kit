@@ -26,19 +26,30 @@ export function WebVitals() {
       metric_rating: rating,
     })
 
-    if (process.env.NODE_ENV === 'production') {
-      const body = JSON.stringify(metric)
+    // Only send beacons to /api/vitals when explicitly opted in (e.g. a downstream
+    // webhook collector is configured); otherwise GA4 handles Web Vitals without
+    // burning 5-6 Worker invocations per page load.
+    if (
+      process.env.NODE_ENV === 'production' &&
+      process.env.NEXT_PUBLIC_ENABLE_VITALS_BEACON === 'true'
+    ) {
+      const body = JSON.stringify({
+        id: metric.id,
+        name: metric.name,
+        value: metric.value,
+        rating,
+      })
       const url = '/api/vitals'
 
       if (navigator.sendBeacon) {
-        navigator.sendBeacon(url, body)
+        navigator.sendBeacon(url, new Blob([body], { type: 'application/json' }))
       } else {
         fetch(url, {
           body,
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           keepalive: true,
-        }).catch(console.error)
+        }).catch(() => undefined)
       }
     }
   })

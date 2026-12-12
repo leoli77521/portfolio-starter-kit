@@ -1,4 +1,4 @@
-import { calculateReadingTime, getBlogPosts } from 'app/blog/utils'
+import { getBlogPosts } from 'app/blog/utils'
 import { notFound } from 'next/navigation'
 import { categories, getCategoryColor, getCategorySlug } from 'app/lib/categories'
 import { getCategoryDescription } from 'app/lib/category-descriptions'
@@ -90,7 +90,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
 
   const categoryDesc = getCategoryDescription(category.name)
   const totalReadingTime = posts.reduce(
-    (sum, post) => sum + calculateReadingTime(post.content),
+    (sum, post) => sum + post.readingTime,
     0
   )
 
@@ -267,7 +267,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                     post={{
                       slug: post.slug,
                       metadata: post.metadata,
-                      readingTime: calculateReadingTime(post.content),
+                      readingTime: post.readingTime,
                     }}
                   />
                 ))}

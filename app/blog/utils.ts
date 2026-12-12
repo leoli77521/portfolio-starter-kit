@@ -1,12 +1,11 @@
-import path from 'path'
-import sourcePosts from 'app/lib/blog-source.generated.json'
+import blogIndex from 'app/lib/blog-index.generated.json'
 import type { BlogMetadata, Heading } from '@/app/types'
 import {
   formatDate as formatDateUtil,
   calculateReadingTime as calculateReadingTimeUtil,
+  countWords as countWordsUtil,
   slugify,
   getHeadings as getHeadingsUtil,
-  createCleanSlug as createCleanSlugUtil,
 } from '@/app/lib/formatters'
 import { normalizeTagName } from 'app/lib/tag-utils'
 import { defaultLocale, isLocale } from 'app/lib/i18n-paths'
@@ -22,35 +21,24 @@ export type { Heading } from '@/app/types'
 
 type Metadata = BlogMetadata
 
-const slugAliasMappings: Record<string, string> = {
-  seo: 'seo-optimization-guide',
+type IndexedPostEntry = {
+  metadata: Partial<Metadata> & { tags?: string[] }
+  readingTime: number
+  wordCount: number
+  headings: Heading[]
+  excerpt: string
+  internalLinkCount?: number
 }
 
-function parseTagList(value: string): string[] {
-  const normalizedValue = value.trim()
-  if (!normalizedValue) {
-    return []
-  }
+type BlogIndexShape = {
+  sources: Record<string, IndexedPostEntry>
+  translations: Record<string, Record<string, IndexedPostEntry>>
+}
 
-  if (normalizedValue.startsWith('[') && normalizedValue.endsWith(']')) {
-    try {
-      const parsed = JSON.parse(normalizedValue)
-      if (Array.isArray(parsed)) {
-        return parsed.map((tag) => normalizeTagName(String(tag))).filter(Boolean)
-      }
-    } catch {
-      return normalizedValue
-        .slice(1, -1)
-        .split(',')
-        .map((tag) => normalizeTagName(tag))
-        .filter(Boolean)
-    }
-  }
+const typedBlogIndex = blogIndex as unknown as BlogIndexShape
 
-  return normalizedValue
-    .split(',')
-    .map((tag) => normalizeTagName(tag))
-    .filter(Boolean)
+const slugAliasMappings: Record<string, string> = {
+  seo: 'seo-optimization-guide',
 }
 
 export function resolveBlogSlug(requestedSlug: string) {
@@ -68,38 +56,23 @@ export function resolveBlogSlug(requestedSlug: string) {
   return slugAliasMappings[lowerCased] || lowerCased
 }
 
-function parseFrontmatter(fileContent: string) {
-  const frontmatterRegex = /---\s*([\s\S]*?)\s*---/
-  const match = frontmatterRegex.exec(fileContent)
-  const frontMatterBlock = match![1]
-  const content = fileContent.replace(frontmatterRegex, '').trim()
-  const frontMatterLines = frontMatterBlock.trim().split('\n')
-  const metadata: Partial<Metadata> = {}
-
-  frontMatterLines.forEach((line) => {
-    const [key, ...valueArr] = line.split(': ')
-    let value = valueArr.join(': ').trim()
-    value = value.replace(/^['"](.*)['"]$/, '$1')
-
-    const trimmedKey = key.trim() as keyof Metadata
-    if (trimmedKey === 'tags') {
-      metadata[trimmedKey] = parseTagList(value) as any
-    } else {
-      metadata[trimmedKey] = value as any
-    }
-  })
-
-  return { metadata: metadata as Metadata, content }
+function normalizeMetadata(raw: Partial<Metadata>): Metadata {
+  const tags = Array.isArray(raw.tags)
+    ? raw.tags.map((tag) => normalizeTagName(String(tag))).filter(Boolean)
+    : undefined
+  return {
+    ...(raw as Metadata),
+    ...(tags ? { tags } : {}),
+  }
 }
 
-function createCleanSlug(filename: string): string {
-  return createCleanSlugUtil(path.basename(filename, path.extname(filename)))
-}
-
-type BlogPost = {
+export type BlogPost = {
   metadata: Metadata
   slug: string
   content: string
+  readingTime: number
+  wordCount: number
+  headings: Heading[]
   locale: string
   requestedLocale: string
   isTranslated: boolean
@@ -123,15 +96,21 @@ const translatableMetadataKeys: Array<keyof Metadata> = [
   'reviewStatus',
 ]
 
+let sourcePostCache: BlogPost[] | undefined
+
 function getMDXData(): BlogPost[] {
-  return Object.entries(sourcePosts).map(([filename, rawContent]) => {
-    const { metadata, content } = parseFrontmatter(rawContent)
-    const slug = createCleanSlug(filename)
+  if (sourcePostCache) return sourcePostCache
+
+  sourcePostCache = Object.entries(typedBlogIndex.sources).map(([slug, entry]) => {
+    const metadata = normalizeMetadata(entry.metadata)
 
     return {
       metadata,
       slug,
-      content,
+      content: entry.excerpt || '',
+      readingTime: entry.readingTime || 1,
+      wordCount: entry.wordCount || 0,
+      headings: entry.headings || [],
       locale: defaultLocale,
       requestedLocale: defaultLocale,
       isTranslated: false,
@@ -139,6 +118,7 @@ function getMDXData(): BlogPost[] {
       href: getArticlePath(slug, defaultLocale),
     }
   })
+  return sourcePostCache
 }
 
 function getSafeLocale(locale = defaultLocale) {
@@ -151,22 +131,15 @@ function mergeTranslationMetadata(source: Metadata, translation: Partial<Metadat
   translatableMetadataKeys.forEach((key) => {
     const value = translation[key]
     if (value !== undefined && value !== '') {
-      ;(merged as any)[key] = value
+      ;(merged as Record<string, unknown>)[key] = value
     }
   })
 
   return merged
 }
 
-function getTranslationContent(locale: string, slug: string): string | undefined {
-  switch (locale) {
-    case 'zh': return require('app/lib/blog-translations-zh.generated.json')[slug]
-    case 'de': return require('app/lib/blog-translations-de.generated.json')[slug]
-    case 'fr': return require('app/lib/blog-translations-fr.generated.json')[slug]
-    case 'th': return require('app/lib/blog-translations-th.generated.json')[slug]
-    case 'pt': return require('app/lib/blog-translations-pt.generated.json')[slug]
-    default: return undefined
-  }
+function getTranslationEntry(locale: string, slug: string): IndexedPostEntry | undefined {
+  return typedBlogIndex.translations[locale]?.[slug]
 }
 
 function localizePost(post: BlogPost, locale = defaultLocale): BlogPost {
@@ -184,14 +157,16 @@ function localizePost(post: BlogPost, locale = defaultLocale): BlogPost {
     }
   }
 
-  const translation = getTranslationContent(safeLocale, post.slug)
+  const translation = getTranslationEntry(safeLocale, post.slug)
   if (!translation) return post
-  const { metadata, content } = parseFrontmatter(translation)
 
   return {
     ...post,
-    metadata: mergeTranslationMetadata(post.metadata, metadata),
-    content,
+    metadata: mergeTranslationMetadata(post.metadata, translation.metadata),
+    content: translation.excerpt || post.content,
+    readingTime: translation.readingTime || post.readingTime,
+    wordCount: translation.wordCount || post.wordCount,
+    headings: translation.headings?.length ? translation.headings : post.headings,
     locale: safeLocale,
     requestedLocale: safeLocale,
     isTranslated: true,
@@ -242,7 +217,8 @@ export function getBlogPostsMetadata(locale = defaultLocale) {
   return posts.map((post) => ({
     slug: post.slug,
     metadata: post.metadata,
-    readingTime: calculateReadingTime(post.content),
+    readingTime: post.readingTime,
+    wordCount: post.wordCount,
     locale: post.locale,
     requestedLocale: post.requestedLocale,
     isTranslated: post.isTranslated,
@@ -253,6 +229,10 @@ export function getBlogPostsMetadata(locale = defaultLocale) {
 
 export function calculateReadingTime(content: string): number {
   return calculateReadingTimeUtil(content)
+}
+
+export function countWords(content: string): number {
+  return countWordsUtil(content)
 }
 
 export function formatDate(date: string, includeRelative = false): string {

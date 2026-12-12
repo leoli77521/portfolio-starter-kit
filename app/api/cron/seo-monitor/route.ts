@@ -1,16 +1,6 @@
-import { timingSafeEqual } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { POST as triggerSeoHealth } from 'app/api/seo-health/route'
-
-function isAuthorized(authHeader: string | null, secret: string) {
-  const expected = `Bearer ${secret}`
-
-  if (!authHeader || authHeader.length !== expected.length) {
-    return false
-  }
-
-  return timingSafeEqual(Buffer.from(authHeader), Buffer.from(expected))
-}
+import { verifyBearerSecret } from 'app/lib/api-auth'
 
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get('authorization')
@@ -21,18 +11,21 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Server misconfigured' }, { status: 500 })
   }
 
-  if (!isAuthorized(authHeader, cronSecret)) {
+  if (!verifyBearerSecret(authHeader, cronSecret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   try {
-    const response = await triggerSeoHealth(new NextRequest(`${request.nextUrl.origin}/api/seo-health`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ webhook: true }),
-    }))
+    const response = await triggerSeoHealth(
+      new NextRequest(`${request.nextUrl.origin}/api/seo-health`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          authorization: `Bearer ${cronSecret}`,
+        },
+        body: JSON.stringify({ webhook: true }),
+      })
+    )
 
     if (!response.ok) {
       throw new Error(`SEO health check failed: ${response.status}`)
@@ -53,7 +46,7 @@ export async function GET(request: NextRequest) {
       {
         success: false,
         timestamp: new Date().toISOString(),
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: 'SEO monitoring job failed',
       },
       { status: 500 }
     )

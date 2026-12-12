@@ -1,9 +1,18 @@
 import { baseUrl } from './constants'
+import ogManifest from './og-manifest.generated.json'
 
 const ABSOLUTE_URL_PATTERN = /^https?:\/\//i
+const STATIC_WEBP_IMAGES = new Set([
+  '/images/geo-optimization-hero.png',
+  '/images/gpt-oss-cover.png',
+  '/images/hardware-requirements.png',
+  '/images/local-vs-cloud-ai.png',
+  '/images/open-source-ecosystem.png',
+  '/images/sam-altman-announcement.png',
+])
 
 export const siteName = 'ToLearn Blog'
-export const defaultOgImage = `${baseUrl}/og`
+export const defaultOgImage = `${baseUrl}/og/default.png`
 const metadataTitleSuffix = ` | ${siteName}`
 const DEFAULT_SEO_TITLE_LENGTH = 60 - metadataTitleSuffix.length
 const DEFAULT_SOCIAL_TITLE_LENGTH = 72 - metadataTitleSuffix.length
@@ -67,11 +76,38 @@ export function trimSocialTitle(
   return trimTitleToLength(safeTitle, maxLength)
 }
 
-export function resolveOgImage(image: string | undefined, fallbackTitle?: string): string {
+function lookupStaticOgByTitle(rawTitle: string | undefined): string | null {
+  if (!rawTitle) return null
+  const normalized = rawTitle.trim().replace(/\s+/g, ' ').toLowerCase()
+  return (ogManifest.byTitle as Record<string, string>)[normalized] || null
+}
+
+function resolveDynamicOgToStatic(image: string, slug?: string): string | null {
+  if (slug) {
+    const bySlug = (ogManifest.bySlug as Record<string, string>)[slug]
+    if (bySlug) return bySlug
+  }
+  try {
+    const parsed = new URL(image, baseUrl)
+    const title = parsed.searchParams.get('title') || undefined
+    return lookupStaticOgByTitle(title) || '/og/default.png'
+  } catch {
+    return '/og/default.png'
+  }
+}
+
+export function resolveOgImage(image: string | undefined, fallbackTitle?: string, slug?: string): string {
   if (!image) {
-    return fallbackTitle
-      ? `${defaultOgImage}?title=${encodeURIComponent(fallbackTitle)}`
-      : defaultOgImage
+    if (slug && (ogManifest.bySlug as Record<string, string>)[slug]) {
+      return `${baseUrl}${(ogManifest.bySlug as Record<string, string>)[slug]}`
+    }
+    const matched = lookupStaticOgByTitle(fallbackTitle)
+    return matched ? `${baseUrl}${matched}` : defaultOgImage
+  }
+
+  if (image.startsWith('/og?') || image === '/og') {
+    const staticPath = resolveDynamicOgToStatic(image, slug)
+    return `${baseUrl}${staticPath}`
   }
 
   if (ABSOLUTE_URL_PATTERN.test(image)) {
@@ -83,6 +119,17 @@ export function resolveOgImage(image: string | undefined, fallbackTitle?: string
   }
 
   return `${baseUrl}/${image}`
+}
+
+export function resolveArticleDisplayImage(image: string | undefined, slug: string): string | undefined {
+  if (!image) return undefined
+  if (image.startsWith('/og?') || image === '/og') {
+    return resolveDynamicOgToStatic(image, slug) || '/og/default.png'
+  }
+  if (STATIC_WEBP_IMAGES.has(image)) {
+    return image.replace(/\.png$/, '.webp')
+  }
+  return image
 }
 
 export function getDescriptiveImageAlt(alt: string | undefined, src: string | undefined): string {

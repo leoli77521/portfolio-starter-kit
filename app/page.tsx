@@ -1,5 +1,5 @@
 import { defaultOgImage } from 'app/lib/seo'
-import { baseUrl } from './sitemap'
+import { baseUrl, organization } from 'app/lib/constants'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { getBlogPosts } from 'app/blog/utils'
@@ -92,19 +92,6 @@ export default async function Page() {
   const searchUrl = getCanonicalUrl('/search', locale, baseUrl)
   const languageTag = getLocaleLanguageTag(locale)
 
-  const organization = {
-    '@type': 'Organization',
-    '@id': `${baseUrl}/#organization`,
-    name: 'ToLearn Blog',
-    url: baseUrl,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${baseUrl}/favicon.ico`,
-      width: 32,
-      height: 32,
-    },
-  }
-
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -122,7 +109,7 @@ export default async function Page() {
     publisher: organization,
     mainEntity: {
       '@type': 'Blog',
-      '@id': `${baseUrl}/blog/#blog`,
+      '@id': `${baseUrl}/blog#blog`,
       name: 'ToLearn Tech Blog',
       description:
         'Practical analysis, implementation notes, and strategic writeups on AI systems, search visibility, and modern web execution.',
@@ -162,7 +149,7 @@ export default async function Page() {
 
       <HomepageFeaturedSeriesCard series={featuredSeries} />
 
-      <LatestPostsList limit={3} />
+      <LatestPostsList limit={3} posts={allPosts} />
 
       <NewsletterCTA />
 

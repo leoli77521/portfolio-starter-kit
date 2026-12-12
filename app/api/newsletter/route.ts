@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server'
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
 export async function POST(request: Request) {
-  let payload: { email?: unknown }
+  let payload: { email?: unknown; website?: unknown }
 
   try {
     payload = await request.json()
@@ -9,16 +11,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid request payload' }, { status: 400 })
   }
 
-  const { email } = payload
-  const normalizedEmail = typeof email === 'string' ? email.trim() : ''
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return NextResponse.json({ error: 'Invalid request payload' }, { status: 400 })
+  }
+
+  // Honeypot trap: silently accept bot submissions without hitting ConvertKit.
+  if (typeof payload.website === 'string' && payload.website.trim().length > 0) {
+    return NextResponse.json({ error: '' }, { status: 200 })
+  }
+
+  const normalizedEmail = typeof payload.email === 'string' ? payload.email.trim() : ''
 
   if (!normalizedEmail) {
     return NextResponse.json({ error: 'Email is required' }, { status: 400 })
   }
 
-  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
-
-  if (!isEmailValid) {
+  if (normalizedEmail.length > 254 || !EMAIL_PATTERN.test(normalizedEmail)) {
     return NextResponse.json(
       { error: 'Please enter a valid email address' },
       { status: 400 }
@@ -31,17 +39,18 @@ export async function POST(request: Request) {
 
   if (!apiKey || !formId) {
     return NextResponse.json(
-      { error: 'Newsletter is not configured with server-side credentials' },
-      { status: 500 }
+      { error: 'Newsletter service is temporarily unavailable' },
+      { status: 503 }
     )
   }
 
   try {
-    const response = await fetch(`https://api.convertkit.com/v3/forms/${formId}/subscribe`, {
+    const response = await fetch(`https://api.convertkit.com/v3/forms/${encodeURIComponent(formId)}/subscribe`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
+      signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
         email: normalizedEmail,
         api_key: apiKey,
@@ -49,18 +58,17 @@ export async function POST(request: Request) {
     })
 
     if (response.status >= 400) {
-      const errorData = await response.json()
       return NextResponse.json(
-        { error: errorData.message || 'Subscription failed' },
-        { status: response.status }
+        { error: 'Unable to complete subscription. Please try again later.' },
+        { status: response.status >= 500 ? 502 : 400 }
       )
     }
 
     return NextResponse.json({ error: '' }, { status: 200 })
-  } catch (error) {
+  } catch {
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Subscription failed' },
-      { status: 500 }
+      { error: 'Unable to complete subscription. Please try again later.' },
+      { status: 502 }
     )
   }
 }

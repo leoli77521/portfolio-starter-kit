@@ -2,12 +2,12 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import pseoData from '@/data/pseo_data.json'
-import { calculateReadingTime } from 'app/blog/utils'
 import { PostCard } from 'app/components/post-card'
 import { findRelevantGuides, findRelevantPosts, findRelevantTopicHubs } from 'app/lib/pseo-content'
 import { baseUrl } from 'app/sitemap'
 import { generateBreadcrumbSchema, schemaToJsonLd } from 'app/lib/schemas'
 import { buildSocialTitle, resolveOgImage, trimSeoTitle } from 'app/lib/seo'
+import { getReviewedSeoDecision } from 'app/lib/seo-indexing-policy'
 
 interface Feature {
   slug: string
@@ -139,6 +139,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const socialTitle = buildSocialTitle(seoTitle)
   const ogImage = resolveOgImage(undefined, seoTitle)
 
+  const shouldIndex = getReviewedSeoDecision(`/solutions/${params.feature}`)?.decision === 'index'
+
   return {
     title: seoTitle,
     description,
@@ -158,6 +160,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     alternates: {
       canonical: `${baseUrl}/solutions/${params.feature}`,
+    },
+    robots: {
+      index: shouldIndex,
+      follow: true,
+      googleBot: {
+        index: shouldIndex,
+        follow: true,
+      },
     },
   }
 }
@@ -393,7 +403,7 @@ export default function FeaturePage({ params }: PageProps) {
                   </h2>
                 </div>
                 <p className="max-w-xl text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                  These guides add the implementation detail that a thin feature page usually lacks.
+                  Step-by-step architectural guides for implementing this capability cleanly in production.
                 </p>
               </div>
 
@@ -427,7 +437,7 @@ export default function FeaturePage({ params }: PageProps) {
                   </h2>
                 </div>
                 <p className="max-w-xl text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                  These hubs make the feature page part of a broader search and browsing path instead of a dead-end landing page.
+                  Explore related engineering tracks and curated references across the archive.
                 </p>
               </div>
 
@@ -461,7 +471,7 @@ export default function FeaturePage({ params }: PageProps) {
                   </h2>
                 </div>
                 <p className="max-w-xl text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                  Internal reading keeps these landing pages closer to a real topic cluster instead of isolated pSEO entries.
+                  Deep-dive articles covering trade-offs, benchmarks, and real production patterns.
                 </p>
               </div>
 
@@ -472,7 +482,7 @@ export default function FeaturePage({ params }: PageProps) {
                     post={{
                       slug: post.slug,
                       metadata: post.metadata,
-                      readingTime: calculateReadingTime(post.content),
+                      readingTime: post.readingTime,
                     }}
                   />
                 ))}

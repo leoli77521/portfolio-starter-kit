@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { ArrowRight, ArrowUpRight, Clock } from 'lucide-react'
-import { calculateReadingTime, formatDate, getBlogPosts } from 'app/blog/utils'
+import { formatDate, getBlogPosts, type BlogPost } from 'app/blog/utils'
 import { truncateSummary } from 'app/lib/formatters'
 import { getCategoryColor } from 'app/lib/categories'
 import { getContentPath, localizePath } from 'app/lib/i18n-paths'
@@ -20,19 +20,21 @@ const categoryBadgeStyles = {
 export function LatestPostsList({
   limit = 3,
   skipFirst = 0,
+  posts: providedPosts,
 }: {
   limit?: number
   skipFirst?: number
+  posts?: BlogPost[]
 }) {
   const locale = useLocale()
   const t = useTranslations('Home')
   const common = useTranslations('Common')
-  const posts = getBlogPosts(locale)
+  const sourcePosts = providedPosts ?? getBlogPosts(locale)
     .sort(
       (a, b) =>
         new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime()
     )
-    .slice(skipFirst, skipFirst + limit)
+  const posts = sourcePosts.slice(skipFirst, skipFirst + limit)
 
   if (!posts.length) {
     return null
@@ -97,7 +99,7 @@ export function LatestPostsList({
 
                 <div className="mt-5 inline-flex items-center gap-1 text-xs font-medium uppercase tracking-[0.16em] text-slate-500 theme-dark:text-slate-400">
                   <Clock className="h-3.5 w-3.5" />
-                  {common('readTime', { minutes: calculateReadingTime(post.content) })}
+                  {common('readTime', { minutes: post.readingTime })}
                 </div>
               </Link>
             </article>

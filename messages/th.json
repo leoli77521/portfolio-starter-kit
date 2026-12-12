@@ -21,7 +21,8 @@
     "articles": "{count} บทความ",
     "posts": "{count} โพสต์",
     "hubs": "{count} ฮับ",
-    "readTime": "อ่าน {minutes} นาที"
+    "readTime": "อ่าน {minutes} นาที",
+    "aiAgents": "เอเจนต์ AI"
   },
   "Metadata": {
     "homeTitle": "ToLearn Blog | AI, Search และงานเว็บยุคใหม่",
@@ -44,7 +45,8 @@
     "explore": "สำรวจ",
     "browseLibrary": "เรียกดูคลังเนื้อหา",
     "focusTracks": "เส้นทางหลัก",
-    "startHere": "เริ่มที่นี่"
+    "startHere": "เริ่มที่นี่",
+    "aiAgentsTitle": "สำรวจสารบบเอเจนต์เขียนโค้ด AI"
   },
   "LanguageSwitcher": {
     "label": "ภาษา",
@@ -78,7 +80,8 @@
     "browse": "เรียกดู",
     "collections": "คอลเลกชัน",
     "company": "เว็บไซต์",
-    "copyright": "ลิขสิทธิ์ {year} ToLearn สงวนลิขสิทธิ์"
+    "copyright": "ลิขสิทธิ์ {year} ToLearn สงวนลิขสิทธิ์",
+    "privacySettings": "การตั้งค่าความเป็นส่วนตัวและคุกกี้"
   },
   "Newsletter": {
     "label": "Newsletter",
@@ -190,7 +193,10 @@
     "noMatchKicker": "ไม่มีผลลัพธ์ตรง",
     "noMatchTitle": "ไม่มีบทความที่ตรงกับ “{query}”",
     "noMatchBody": "ลองใช้วลีที่สั้นกว่า ชื่อผลิตภัณฑ์ หรือหัวข้อกว้าง ๆ เช่น AI agents, search หรือ Next.js",
-    "browseAll": "เรียกดูบทความทั้งหมด"
+    "browseAll": "เรียกดูบทความทั้งหมด",
+    "inputLabel": "คำค้นหา",
+    "inputPlaceholder": "ค้นหาระบบ AI เอเจนต์เขียนโค้ด และ SEO...",
+    "submit": "ค้นหา"
   },
   "NotFound": {
     "title": "404 - ไม่พบหน้า",
@@ -204,5 +210,24 @@
     "recent": "บทความล่าสุด",
     "backHome": "กลับหน้าแรก",
     "browseAll": "เรียกดูบทความทั้งหมด"
+  },
+  "Article": {
+    "published": "เผยแพร่เมื่อ",
+    "readingTime": "เวลาในการอ่าน",
+    "wordCount": "จำนวนคำ",
+    "words": "{count} คำ",
+    "topics": "หัวข้อ",
+    "linkedTags": "{count} แท็กที่เกี่ยวข้อง",
+    "articleBriefing": "สรุปบทความ",
+    "primaryAiTrack": "เส้นทาง AI หลัก",
+    "continueThrough": "ศึกษาต่อใน {title}",
+    "openFullHub": "เปิดฮับทั้งหมด",
+    "sameTrack": "ในเส้นทางเดียวกัน",
+    "readNext": "อ่านต่อ",
+    "actionChecklist": "รายการตรวจสอบ",
+    "implementationSteps": "ขั้นตอนการดำเนินการ",
+    "step": "ขั้นตอนที่ {index}",
+    "faqKicker": "คำถามที่พบบ่อย",
+    "commonQuestions": "คำถามที่พบบ่อย"
   }
 }

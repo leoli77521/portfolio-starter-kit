@@ -1,4 +1,11 @@
 import type { Heading } from '@/app/types'
+import {
+  slugify as slugifyUtil,
+  createCleanSlug as createCleanSlugUtil,
+  extractHeadings,
+  countWords as countWordsUtil,
+  calculateReadingTime as calculateReadingTimeUtil,
+} from './slug-utils'
 
 /**
  * Format a date string to a human-readable format
@@ -72,9 +79,11 @@ export function calculateReadingTime(
   content: string,
   wordsPerMinute = 225
 ): number {
-  const words = content.trim().split(/\s+/).length
-  const minutes = Math.ceil(words / wordsPerMinute)
-  return minutes
+  return calculateReadingTimeUtil(content, wordsPerMinute)
+}
+
+export function countWords(content: string): number {
+  return countWordsUtil(content)
 }
 
 /**
@@ -83,15 +92,7 @@ export function calculateReadingTime(
  * @returns URL-friendly slug
  */
 export function slugify(str: string): string {
-  return str
-    .toString()
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, '-')       // Replace spaces with -
-    .replace(/&/g, '-and-')     // Replace & with 'and'
-    .replace(/[^\w\-]+/g, '')   // Remove all non-word characters except for -
-    .replace(/\-\-+/g, '-')     // Replace multiple - with single -
-    .replace(/^-|-$/g, '')      // Remove leading and trailing -
+  return slugifyUtil(str)
 }
 
 /**
@@ -112,28 +113,7 @@ export function truncateSummary(summary: string, maxLength = 160): string {
  * @returns Array of headings with level, text, and slug
  */
 export function getHeadings(content: string): Heading[] {
-  const headings: Heading[] = []
-  const lines = content.split('\n')
-  let inCodeBlock = false
-
-  lines.forEach((line) => {
-    if (line.trim().startsWith('```')) {
-      inCodeBlock = !inCodeBlock
-      return
-    }
-
-    if (inCodeBlock) return
-
-    const lineMatch = line.match(/^(#{1,6})\s+(.+)$/)
-    if (lineMatch) {
-      const level = lineMatch[1].length
-      const text = lineMatch[2].trim()
-      const slug = slugify(text)
-      headings.push({ level, text, slug })
-    }
-  })
-
-  return headings
+  return extractHeadings(content)
 }
 
 /**
@@ -142,27 +122,7 @@ export function getHeadings(content: string): Heading[] {
  * @returns Clean slug
  */
 export function createCleanSlug(filename: string): string {
-  // Remove file extension
-  const slug = filename.replace(/\.[^/.]+$/, '')
-
-  // Custom mappings for special filenames
-  const slugMappings: Record<string, string> = {
-    'SEO': 'seo-optimization-guide',
-    'AI生成PPT': 'ai-generated-presentations',
-    'AI-Revolution-Finance': 'ai-revolution-finance',
-    'AI-Revolution-American-Workplaces': 'ai-revolution-american-workplaces',
-  }
-
-  if (slugMappings[slug]) {
-    return slugMappings[slug]
-  }
-
-  // Standard normalization
-  return slug
-    .toLowerCase()
-    .replace(/[^a-z0-9\-]/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
+  return createCleanSlugUtil(filename)
 }
 
 /**

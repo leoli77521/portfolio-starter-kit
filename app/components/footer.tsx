@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { localizePath } from 'app/lib/i18n-paths'
 import NewsletterForm from './newsletter-form'
+import GooglePrivacySettings from './google-privacy-settings'
 
 const browseLinks = [
   { href: '/blog', labelKey: 'Common.journal' },
@@ -12,7 +13,7 @@ const browseLinks = [
 const collectionLinks = [
   { href: '/topics', labelKey: 'Common.topics' },
   { href: '/guides', labelKey: 'Common.guides' },
-  { href: '/templates', labelKey: 'Common.templates' },
+  { href: '/ai-coding-agents', labelKey: 'Common.aiAgents', keepRoot: true },
 ]
 
 const companyLinks = [
@@ -65,7 +66,7 @@ export default async function Footer() {
             </h3>
             <div className="mt-4 space-y-3">
               {collectionLinks.map((link) => (
-                <Link key={link.href} href={hrefFor(link.href)} className="footer-link">
+                <Link key={link.href} href={hrefFor(link.href, link.keepRoot)} className="footer-link">
                   {t(link.labelKey)}
                 </Link>
               ))}
@@ -95,6 +96,7 @@ export default async function Footer() {
                 {t(link.labelKey)}
               </Link>
             ))}
+            <GooglePrivacySettings label={t('Footer.privacySettings')} />
             <a
               href="https://nextjs.org"
               rel="noopener noreferrer"

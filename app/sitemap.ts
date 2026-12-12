@@ -125,7 +125,11 @@ export default async function sitemap() {
     },
     {
       url: `${baseUrl}/topics`,
-      lastModified: getLatestTimestamp(topicSourceLastModified, latestPostLastModified),
+      lastModified: getLatestTimestamp(
+        topicSourceLastModified,
+        latestPostLastModified,
+        ...topicHubs.map((topic) => topic.updatedAt)
+      ),
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     },
@@ -205,8 +209,8 @@ export default async function sitemap() {
         (categoryYearCounts[post.metadata.category][year] || 0) + 1
     }
 
-    post.metadata.tags?.forEach((tag) => {
-      const slug = toTagSlug(tag)
+    const postTagSlugs = new Set(post.metadata.tags?.map(toTagSlug) || [])
+    postTagSlugs.forEach((slug) => {
       if (slug) {
         tagCounts.set(slug, (tagCounts.get(slug) || 0) + 1)
       }
@@ -298,6 +302,7 @@ export default async function sitemap() {
       url: `${baseUrl}/topics/${topic.slug}`,
       lastModified: getLatestTimestamp(
         topicSourceLastModified,
+        topic.updatedAt,
         ...matchingPosts.map(getPostLastModified)
       ),
       changeFrequency: 'weekly' as const,

@@ -2,32 +2,47 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
-import { ArrowUpRight, CalendarDays, Clock3, FileText, Layers3 } from 'lucide-react'
+import { getTranslations } from 'next-intl/server'
+import { CalendarDays, Clock3, FileText, Layers3 } from 'lucide-react'
 import { CustomMDX } from 'app/components/mdx'
-import { TableOfContents } from 'app/components/toc'
-import {
-  formatDate,
-  getBlogPost,
-  getBlogPosts,
-  getHeadings,
-  calculateReadingTime,
-} from 'app/blog/utils'
+import { formatDate, getBlogPost, getBlogPosts } from 'app/blog/utils'
 import { baseUrl } from 'app/sitemap'
 import { RelatedPosts } from 'app/components/related-posts'
 import { SocialShare } from 'app/components/SocialShare'
 import { InArticleAd } from 'app/components/AdUnit'
 import Comments from 'app/components/comments'
-import type { FAQItem, HowToStep } from 'app/types'
+import {
+  ArticleContinueSection,
+  ArticleFaqSection,
+  ArticleHowToSection,
+  ArticleSidebar,
+  ArticleTopicTrackSection,
+} from 'app/components/article-sections'
+import {
+  buildArticleDescription,
+  buildArticleStructuredData,
+  normalizeFaqItems,
+  normalizeHowToSteps,
+} from 'app/lib/article-helpers'
 import { getCategorySlug } from 'app/lib/categories'
-import { buildSocialTitle, resolveOgImage, trimSeoTitle, trimSocialTitle } from 'app/lib/seo'
+import {
+  buildSocialTitle,
+  resolveArticleDisplayImage,
+  resolveOgImage,
+  trimSeoTitle,
+  trimSocialTitle,
+} from 'app/lib/seo'
 import {
   defaultLocale,
-  getLocaleLanguageTag,
   getLocaleOpenGraph,
   isLocale,
   localizePath,
 } from 'app/lib/i18n-paths'
-import { getAbsoluteArticleAlternates, getArticlePath, isPostTranslationReviewed } from 'app/lib/blog-i18n'
+import {
+  getAbsoluteArticleAlternates,
+  getArticlePath,
+  isPostTranslationReviewed,
+} from 'app/lib/blog-i18n'
 import { findRelevantGuides } from 'app/lib/pseo-content'
 import {
   getFeaturedSeriesContextForPost,
@@ -37,97 +52,6 @@ import {
   topicHubs,
 } from 'app/lib/topic-hubs'
 import { normalizeTagName, toTagSlug } from 'app/lib/tags'
-
-function parseJsonArray(value: unknown): unknown[] | null {
-  if (!value) return null
-  if (Array.isArray(value)) return value
-  if (typeof value !== 'string') return null
-
-  const trimmed = value.trim()
-  if (!trimmed.startsWith('[') || !trimmed.endsWith(']')) return null
-
-  try {
-    const parsed = JSON.parse(trimmed)
-    return Array.isArray(parsed) ? parsed : null
-  } catch {
-    return null
-  }
-}
-
-function normalizeFaqItems(value: unknown): FAQItem[] {
-  const rawItems = parseJsonArray(value)
-  if (!rawItems) return []
-
-  return rawItems
-    .map((item) => {
-      if (!item || typeof item !== 'object') return null
-
-      const record = item as Record<string, unknown>
-      const question =
-        typeof record.question === 'string'
-          ? record.question
-          : typeof record.q === 'string'
-            ? record.q
-            : null
-      const answer =
-        typeof record.answer === 'string'
-          ? record.answer
-          : typeof record.a === 'string'
-            ? record.a
-            : null
-
-      if (!question || !answer) return null
-
-      return {
-        question: question.trim(),
-        answer: answer.trim(),
-      }
-    })
-    .filter((item): item is FAQItem => Boolean(item))
-}
-
-function normalizeHowToSteps(value: unknown): HowToStep[] {
-  const rawItems = parseJsonArray(value)
-  if (!rawItems) return []
-
-  return rawItems.reduce<HowToStep[]>((acc, item, index) => {
-    if (typeof item === 'string') {
-      const text = item.trim()
-      if (text) {
-        acc.push({ name: `Step ${index + 1}`, text })
-      }
-      return acc
-    }
-
-    if (!item || typeof item !== 'object') return acc
-
-    const record = item as Record<string, unknown>
-    const textValue =
-      typeof record.text === 'string'
-        ? record.text
-        : typeof record.step === 'string'
-          ? record.step
-          : typeof record.description === 'string'
-            ? record.description
-            : null
-
-    if (!textValue || !textValue.trim()) return acc
-
-    const nameValue =
-      typeof record.name === 'string'
-        ? record.name
-        : typeof record.title === 'string'
-          ? record.title
-          : undefined
-
-    acc.push({
-      name: nameValue,
-      text: textValue.trim(),
-    })
-
-    return acc
-  }, [])
-}
 
 export async function generateStaticParams() {
   const posts = getBlogPosts(defaultLocale)
@@ -146,57 +70,6 @@ interface ArticlePageProps {
 
 function getArticleLocale(params: ArticlePageProps['params']) {
   return params.locale && isLocale(params.locale) ? params.locale : defaultLocale
-}
-
-function buildDescription(
-  category: string | undefined,
-  summary: string | undefined,
-  title: string | undefined,
-  publishedAt: string | undefined
-): string {
-  const safeSummary = summary || 'Professional technology insights and practical solutions.'
-  const lowerTitle = title?.toLowerCase() || ''
-  const lowerCategory = category?.toLowerCase() || ''
-
-  let prefix = ''
-  if (lowerTitle.includes('comparison') || lowerTitle.includes('showdown') || lowerTitle.includes('vs')) {
-    prefix = 'Which option stands out? '
-  } else if (lowerTitle.includes('benchmark')) {
-    prefix = 'Real data shows: '
-  } else if (lowerTitle.includes('guide') || lowerTitle.includes('tutorial') || lowerTitle.includes('how to')) {
-    prefix = 'Learn how to: '
-  } else if (lowerCategory.includes('ai')) {
-    const publishedYear = publishedAt ? new Date(publishedAt).getFullYear() : NaN
-    prefix = Number.isNaN(publishedYear) ? 'Latest analysis: ' : `${publishedYear} analysis: `
-  }
-
-  const suffixes: Record<string, string> = {
-    'ai technology': ' | Read the full analysis',
-    'ai & seo': ' | Read the full analysis',
-    'seo optimization': ' | Get the strategies',
-    programming: ' | See the code examples',
-    'web development': ' | Start building today',
-  }
-
-  const suffix = suffixes[lowerCategory] || ' | Read more'
-  const maxSummaryLength = Math.max(40, 155 - prefix.length - suffix.length)
-
-  let optimizedSummary = safeSummary
-  if (optimizedSummary.length > maxSummaryLength) {
-    const truncated = optimizedSummary.slice(0, maxSummaryLength)
-    const lastPeriod = truncated.lastIndexOf('.')
-    const lastQuestion = truncated.lastIndexOf('?')
-    const lastSentence = Math.max(lastPeriod, lastQuestion)
-
-    if (lastSentence > maxSummaryLength * 0.6) {
-      optimizedSummary = truncated.slice(0, lastSentence + 1)
-    } else {
-      const lastSpace = truncated.lastIndexOf(' ')
-      optimizedSummary = `${truncated.slice(0, lastSpace > 0 ? lastSpace : maxSummaryLength)}...`
-    }
-  }
-
-  return `${prefix}${optimizedSummary}${suffix}`
 }
 
 function generateArticleMetadata({ params }: ArticlePageProps): Metadata {
@@ -225,7 +98,7 @@ function generateArticleMetadata({ params }: ArticlePageProps): Metadata {
   const seoTitle = trimSeoTitle(metadataSeoTitle || title)
   const socialTitle = buildSocialTitle(trimSocialTitle(title))
   const modifiedTime = updatedAt || publishedTime
-  const ogImage = resolveOgImage(image, title)
+  const ogImage = resolveOgImage(image, title, post.slug)
   const hasFreshLocalizedContent = locale === defaultLocale || post.isTranslated
   const shouldIndex = locale === defaultLocale ||
     (hasFreshLocalizedContent && isPostTranslationReviewed(post.slug, locale))
@@ -233,7 +106,7 @@ function generateArticleMetadata({ params }: ArticlePageProps): Metadata {
   const canonicalUrl = `${baseUrl}${articlePath}`
   const optimizedDescription =
     seoDescription ||
-    buildDescription(
+    buildArticleDescription(
       post.metadata.category,
       description,
       title,
@@ -280,7 +153,6 @@ function generateArticleMetadata({ params }: ArticlePageProps): Metadata {
     robots: {
       index: shouldIndex,
       follow: true,
-      nocache: true,
       googleBot: {
         index: shouldIndex,
         follow: true,
@@ -297,7 +169,7 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
   return generateArticleMetadata({ params })
 }
 
-export default function BlogArticle({ params }: ArticlePageProps) {
+export default async function BlogArticle({ params }: ArticlePageProps) {
   const requestedSlug = params.slug
   const locale = getArticleLocale(params)
   const post = getBlogPost(requestedSlug, locale, {
@@ -319,16 +191,20 @@ export default function BlogArticle({ params }: ArticlePageProps) {
     permanentRedirect(getArticlePath(post.slug, locale))
   }
 
+  const [t, common] = await Promise.all([
+    getTranslations({ locale, namespace: 'Article' }),
+    getTranslations({ locale, namespace: 'Common' }),
+  ])
+
   const allPosts = getBlogPosts(locale)
   const cleanSlug = post.slug
   const articlePath = getArticlePath(cleanSlug, locale)
   const articleUrl = `${baseUrl}${articlePath}`
   const hrefFor = (href: string) => localizePath(href, locale)
   const articleHrefFor = (slug: string) => getArticlePath(slug, locale)
-  const headings = getHeadings(post.content)
-  const readingTime = calculateReadingTime(post.content)
-  const wordCount = post.content.trim().split(/\s+/).filter(Boolean).length
-  const modifiedTime = post.metadata.updatedAt || post.metadata.publishedAt
+  const headings = post.headings
+  const readingTime = post.readingTime
+  const wordCount = post.wordCount
   const faqItems = normalizeFaqItems(post.metadata.faq)
   const howToSteps = normalizeHowToSteps(post.metadata.howto)
   const tags = post.metadata.tags?.map(normalizeTagName).filter(Boolean) || []
@@ -370,6 +246,7 @@ export default function BlogArticle({ params }: ArticlePageProps) {
     .sort((left, right) => right.score - left.score || left.hub.title.localeCompare(right.hub.title))
     .slice(0, 3)
     .map(({ hub }) => hub)
+
   const featuredSeriesContext = getFeaturedSeriesContextForPost(cleanSlug)
   const featuredSeriesNextPost = featuredSeriesContext?.nextSlug
     ? allPosts.find((item) => item.slug === featuredSeriesContext.nextSlug) || null
@@ -390,6 +267,7 @@ export default function BlogArticle({ params }: ArticlePageProps) {
         InArticleAdPlacement: () => <InArticleAd slot={inArticleAdSlot} />,
       }
     : undefined
+
   let nextStepCard = {
     label: 'Archive',
     title: 'Keep reading in the journal',
@@ -424,138 +302,16 @@ export default function BlogArticle({ params }: ArticlePageProps) {
     }
   }
 
-  const organization = {
-    '@type': 'Organization',
-    '@id': `${baseUrl}/#organization`,
-    name: 'ToLearn Blog',
-    url: baseUrl,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${baseUrl}/favicon.ico`,
-      width: 32,
-      height: 32,
-    },
-  }
-
-  const structuredData: Record<string, unknown>[] = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      '@id': `${articleUrl}#article`,
-      headline: post.metadata.title,
-      description: post.metadata.summary,
-      image: {
-        '@type': 'ImageObject',
-        url: resolveOgImage(post.metadata.image, post.metadata.title),
-        width: 1200,
-        height: 630,
-      },
-      datePublished: post.metadata.publishedAt,
-      dateModified: modifiedTime,
-      author: {
-        '@type': 'Organization',
-        '@id': `${baseUrl}/#organization`,
-        name: 'ToLearn Blog',
-        url: baseUrl,
-      },
-      publisher: organization,
-      mainEntityOfPage: {
-        '@type': 'WebPage',
-        '@id': articleUrl,
-      },
-      url: articleUrl,
-      isPartOf: {
-        '@id': `${baseUrl}${hrefFor('/blog')}#blog`,
-      },
-      wordCount,
-      timeRequired: `PT${readingTime}M`,
-      keywords: post.metadata.tags?.length
-        ? post.metadata.tags
-        : ['programming technology', 'AI artificial intelligence', 'SEO optimization', 'web development'],
-      articleSection: post.metadata.category || 'Technology Articles',
-      inLanguage: getLocaleLanguageTag(locale),
-      isAccessibleForFree: true,
-      speakable: {
-        '@type': 'SpeakableSpecification',
-        cssSelector: ['article', 'h1', '.prose'],
-      },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: baseUrl,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Blog',
-          item: `${baseUrl}${hrefFor('/blog')}`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: post.metadata.title,
-          item: articleUrl,
-        },
-      ],
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': articleUrl,
-      url: articleUrl,
-      name: post.metadata.title,
-      description: post.metadata.summary,
-      isPartOf: {
-        '@type': 'WebSite',
-        '@id': `${baseUrl}/#website`,
-        url: baseUrl,
-        name: 'ToLearn Blog',
-      },
-      primaryImageOfPage: {
-        '@type': 'ImageObject',
-        url: resolveOgImage(post.metadata.image, post.metadata.title),
-      },
-    },
-  ]
-
-  if (faqItems.length > 0) {
-    structuredData.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      '@id': `${articleUrl}#faq`,
-      mainEntity: faqItems.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    })
-  }
-
-  if (howToSteps.length > 0) {
-    structuredData.push({
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': `${articleUrl}#howto`,
-      name: post.metadata.title,
-      description: post.metadata.summary,
-      step: howToSteps.map((step, index) => ({
-        '@type': 'HowToStep',
-        position: index + 1,
-        name: step.name || `Step ${index + 1}`,
-        text: step.text,
-      })),
-      inLanguage: getLocaleLanguageTag(locale),
-    })
-  }
+  const displayHeroImage = resolveArticleDisplayImage(post.metadata.image, cleanSlug)
+  const structuredData = buildArticleStructuredData({
+    post,
+    cleanSlug,
+    articleUrl,
+    locale,
+    hrefFor,
+    faqItems,
+    howToSteps,
+  })
 
   const relatedPostsData = allPosts.map((item) => ({
     slug: item.slug,
@@ -564,7 +320,7 @@ export default function BlogArticle({ params }: ArticlePageProps) {
     category: item.metadata.category,
     tags: item.metadata.tags,
     publishedAt: item.metadata.publishedAt,
-    readingTime: calculateReadingTime(item.content),
+    readingTime: item.readingTime,
     href: item.href,
   }))
 
@@ -577,6 +333,20 @@ export default function BlogArticle({ params }: ArticlePageProps) {
     publishedAt: post.metadata.publishedAt,
     readingTime,
     href: articlePath,
+  }
+
+  const sectionLabels = {
+    primaryAiTrack: t('primaryAiTrack'),
+    continueThrough: primaryTopicHub ? t('continueThrough', { title: primaryTopicHub.title }) : '',
+    openFullHub: t('openFullHub'),
+    sameTrack: t('sameTrack'),
+    readNext: t('readNext'),
+    actionChecklist: t('actionChecklist'),
+    implementationSteps: t('implementationSteps'),
+    step: (index: number) => t('step', { index }),
+    faqKicker: t('faqKicker'),
+    commonQuestions: t('commonQuestions'),
+    published: t('published'),
   }
 
   return (
@@ -597,13 +367,13 @@ export default function BlogArticle({ params }: ArticlePageProps) {
             <ol className="flex flex-wrap items-center gap-2 text-slate-500 theme-dark:text-slate-400">
               <li>
                 <Link href={hrefFor('/')} className="transition-colors hover:text-slate-950 theme-dark:hover:text-white">
-                  Home
+                  {common('home')}
                 </Link>
               </li>
               <li>/</li>
               <li>
                 <Link href={hrefFor('/blog')} className="transition-colors hover:text-slate-950 theme-dark:hover:text-white">
-                  Blog
+                  {common('journal')}
                 </Link>
               </li>
               <li>/</li>
@@ -641,8 +411,8 @@ export default function BlogArticle({ params }: ArticlePageProps) {
             <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <div className="stat-pill">
                 <span className="inline-flex items-center gap-2 text-slate-700 theme-dark:text-slate-200">
-                  <CalendarDays className="h-4 w-4" />
-                  Published
+                  <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                  {t('published')}
                 </span>
                 <span className="text-base font-semibold text-slate-950 theme-dark:text-white">
                   {formatDate(post.metadata.publishedAt, false)}
@@ -650,29 +420,29 @@ export default function BlogArticle({ params }: ArticlePageProps) {
               </div>
               <div className="stat-pill">
                 <span className="inline-flex items-center gap-2 text-slate-700 theme-dark:text-slate-200">
-                  <Clock3 className="h-4 w-4" />
-                  Reading time
+                  <Clock3 className="h-4 w-4" aria-hidden="true" />
+                  {t('readingTime')}
                 </span>
                 <span className="text-base font-semibold text-slate-950 theme-dark:text-white">
-                  {readingTime} min read
+                  {common('readTime', { minutes: readingTime })}
                 </span>
               </div>
               <div className="stat-pill">
                 <span className="inline-flex items-center gap-2 text-slate-700 theme-dark:text-slate-200">
-                  <FileText className="h-4 w-4" />
-                  Word count
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  {t('wordCount')}
                 </span>
                 <span className="text-base font-semibold text-slate-950 theme-dark:text-white">
-                  {wordCount.toLocaleString()} words
+                  {t('words', { count: wordCount.toLocaleString() })}
                 </span>
               </div>
               <div className="stat-pill">
                 <span className="inline-flex items-center gap-2 text-slate-700 theme-dark:text-slate-200">
-                  <Layers3 className="h-4 w-4" />
-                  Topics
+                  <Layers3 className="h-4 w-4" aria-hidden="true" />
+                  {t('topics')}
                 </span>
                 <span className="text-base font-semibold text-slate-950 theme-dark:text-white">
-                  {tags.length > 0 ? `${tags.length} linked tags` : 'Article briefing'}
+                  {tags.length > 0 ? t('linkedTags', { count: tags.length }) : t('articleBriefing')}
                 </span>
               </div>
             </div>
@@ -682,13 +452,15 @@ export default function BlogArticle({ params }: ArticlePageProps) {
 
       <div className="mt-10 grid gap-8 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-8">
-          {post.metadata.image ? (
+          {displayHeroImage ? (
             <div className="surface-panel overflow-hidden p-2 md:p-3">
               <Image
-                src={post.metadata.image}
+                src={displayHeroImage}
                 alt={post.metadata.title}
-                width={1024}
-                height={1024}
+                width={1200}
+                height={630}
+                priority
+                fetchPriority="high"
                 unoptimized
                 sizes="(max-width: 1280px) 100vw, 900px"
                 className="h-auto w-full rounded-[1.6rem] border border-slate-200/70 object-cover theme-dark:border-slate-800/80"
@@ -708,227 +480,30 @@ export default function BlogArticle({ params }: ArticlePageProps) {
           </article>
 
           {primaryTopicHub ? (
-            <section className="surface-panel px-6 py-7 md:px-8">
-              <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <p className="section-kicker">Primary AI track</p>
-                  <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-slate-950 theme-dark:text-white">
-                    Continue through {primaryTopicHub.title}
-                  </h2>
-                </div>
-                <Link href={hrefFor(`/topics/${primaryTopicHub.slug}`)} className="editorial-link">
-                  Open the full hub
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                {primaryTopicHub.description}
-              </p>
-
-              {clusterSiblingPosts.length > 0 ? (
-                <div className="mt-6 grid gap-4 lg:grid-cols-3">
-                  {clusterSiblingPosts.map((siblingPost) => (
-                    <Link
-                      key={siblingPost.slug}
-                      href={articleHrefFor(siblingPost.slug)}
-                      className="surface-card block px-5 py-5"
-                    >
-                      <p className="section-kicker">Same track</p>
-                      <h3 className="mt-3 text-xl font-semibold tracking-[-0.03em] text-slate-950 theme-dark:text-white">
-                        {siblingPost.metadata.title}
-                      </h3>
-                      <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                        {siblingPost.metadata.summary}
-                      </p>
-                      <div className="mt-5 editorial-link">
-                        Read next
-                        <ArrowUpRight className="h-4 w-4" />
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-            </section>
+            <ArticleTopicTrackSection
+              primaryTopicHub={primaryTopicHub}
+              clusterSiblingPosts={clusterSiblingPosts}
+              hrefFor={hrefFor}
+              articleHrefFor={articleHrefFor}
+              labels={sectionLabels}
+            />
           ) : null}
 
           {howToSteps.length > 0 ? (
-            <section className="surface-card px-6 py-7 md:px-8">
-              <p className="section-kicker">Action checklist</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-slate-950 theme-dark:text-white">
-                Implementation steps
-              </h2>
-              <div className="mt-6 grid gap-4">
-                {howToSteps.map((step, index) => (
-                  <div
-                    key={`${step.name || step.text}-${index}`}
-                    className="rounded-[1.5rem] border border-slate-200/80 bg-white/86 px-5 py-5 theme-dark:border-slate-800 theme-dark:bg-slate-950/80"
-                  >
-                    <p className="section-kicker">Step {index + 1}</p>
-                    <h3 className="mt-2 text-xl font-semibold tracking-[-0.03em] text-slate-950 theme-dark:text-white">
-                      {step.name || `Step ${index + 1}`}
-                    </h3>
-                    <p className="mt-3 text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                      {step.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
+            <ArticleHowToSection howToSteps={howToSteps} labels={sectionLabels} />
           ) : null}
 
           {faqItems.length > 0 ? (
-            <section className="surface-panel px-6 py-7 md:px-8">
-              <p className="section-kicker">FAQ</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-slate-950 theme-dark:text-white">
-                Common questions
-              </h2>
-              <div className="mt-6 grid gap-4">
-                {faqItems.map((item) => (
-                  <div
-                    key={item.question}
-                    className="rounded-[1.5rem] border border-slate-200/80 bg-white/86 px-5 py-5 theme-dark:border-slate-800 theme-dark:bg-slate-950/80"
-                  >
-                    <h3 className="text-lg font-semibold tracking-[-0.03em] text-slate-950 theme-dark:text-white">
-                      {item.question}
-                    </h3>
-                    <p className="mt-3 text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                      {item.answer}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
+            <ArticleFaqSection faqItems={faqItems} labels={sectionLabels} />
           ) : null}
 
-          {relatedGuides.length > 0 || relatedTopicHubs.length > 0 ? (
-            <section className="surface-panel px-6 py-7 md:px-8">
-              <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <p className="section-kicker">Continue in the archive</p>
-                  <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-slate-950 theme-dark:text-white">
-                    Related guides and topic hubs
-                  </h2>
-                </div>
-                <p className="max-w-2xl text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                  These links turn a single article into a stronger learning path and help the archive behave more like a topic cluster.
-                </p>
-              </div>
-
-              <div className="mt-6 grid gap-5 lg:grid-cols-2">
-                {relatedGuides.length > 0 ? (
-                  <div className="surface-card px-5 py-5">
-                    <p className="section-kicker">Guides</p>
-                    <div className="mt-4 space-y-3">
-                      {relatedGuides.map((guide) => (
-                        <Link
-                          key={guide.slug}
-                          href={hrefFor(`/guides/${guide.slug}`)}
-                          className="block rounded-[1.25rem] border border-slate-200/80 bg-slate-50/80 px-4 py-4 transition-colors hover:border-indigo-300 theme-dark:border-slate-800 theme-dark:bg-slate-950/70 theme-dark:hover:border-indigo-500/60"
-                        >
-                          <div className="text-sm font-semibold text-slate-950 theme-dark:text-slate-100">
-                            {guide.title}
-                          </div>
-                          <div className="mt-2 text-sm leading-6 text-slate-600 theme-dark:text-slate-300">
-                            {guide.description}
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-
-                {relatedTopicHubs.length > 0 ? (
-                  <div className="surface-card px-5 py-5">
-                    <p className="section-kicker">Topic hubs</p>
-                    <div className="mt-4 space-y-3">
-                      {relatedTopicHubs.map((hub) => (
-                        <Link
-                          key={hub.slug}
-                          href={hrefFor(`/topics/${hub.slug}`)}
-                          className="block rounded-[1.25rem] border border-slate-200/80 bg-slate-50/80 px-4 py-4 transition-colors hover:border-indigo-300 theme-dark:border-slate-800 theme-dark:bg-slate-950/70 theme-dark:hover:border-indigo-500/60"
-                        >
-                          <div className="text-sm font-semibold text-slate-950 theme-dark:text-slate-100">
-                            {hub.title}
-                          </div>
-                          <div className="mt-2 text-sm leading-6 text-slate-600 theme-dark:text-slate-300">
-                            {hub.description}
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-              </div>
-            </section>
-          ) : null}
-
-          <section className="surface-panel px-6 py-7 md:px-8">
-            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="section-kicker">Next step</p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-slate-950 theme-dark:text-white">
-                  Choose where to go from here
-                </h2>
-              </div>
-              <p className="max-w-2xl text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                Good archive pages should always suggest the next best action, not just another
-                loose list of links.
-              </p>
-            </div>
-
-            <div className="mt-6 grid gap-5 lg:grid-cols-3">
-              <Link href={nextStepCard.href} className="surface-card block px-5 py-5">
-                <p className="section-kicker">{nextStepCard.label}</p>
-                <h3 className="mt-3 text-xl font-semibold text-slate-950 theme-dark:text-white">
-                  {nextStepCard.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                  {nextStepCard.description}
-                </p>
-                <div className="mt-6 editorial-link">
-                  {nextStepCard.cta}
-                  <ArrowUpRight className="h-4 w-4" />
-                </div>
-              </Link>
-
-              <Link
-                href={primaryTopicHub ? hrefFor(`/topics/${primaryTopicHub.slug}`) : hrefFor('/topics')}
-                className="surface-card block px-5 py-5"
-              >
-                <p className="section-kicker">
-                  {primaryTopicHub ? 'Topic hub' : 'Guided paths'}
-                </p>
-                <h3 className="mt-3 text-xl font-semibold text-slate-950 theme-dark:text-white">
-                  {primaryTopicHub ? 'Explore this topic hub' : 'Browse topic hubs'}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                  {primaryTopicHub
-                    ? primaryTopicHub.description
-                    : 'Switch from a single article to curated paths that connect related work.'}
-                </p>
-                <div className="mt-6 editorial-link">
-                  {primaryTopicHub ? 'Open the hub' : 'View all topic hubs'}
-                  <ArrowUpRight className="h-4 w-4" />
-                </div>
-              </Link>
-
-              <Link href={hrefFor('/#newsletter')} className="surface-card block px-5 py-5">
-                <p className="section-kicker">Weekly brief</p>
-                <h3 className="mt-3 text-xl font-semibold text-slate-950 theme-dark:text-white">
-                  Get the weekly brief
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                  Get one concise email each week with signal-first analysis on AI systems, search
-                  visibility, and modern web execution.
-                </p>
-                <div className="mt-6 editorial-link">
-                  Subscribe
-                  <ArrowUpRight className="h-4 w-4" />
-                </div>
-              </Link>
-            </div>
-          </section>
+          <ArticleContinueSection
+            relatedGuides={relatedGuides}
+            relatedTopicHubs={relatedTopicHubs}
+            primaryTopicHub={primaryTopicHub}
+            nextStepCard={nextStepCard}
+            hrefFor={hrefFor}
+          />
 
           <SocialShare
             title={post.metadata.title}
@@ -946,65 +521,16 @@ export default function BlogArticle({ params }: ArticlePageProps) {
           <Comments />
         </div>
 
-        <aside className="hidden xl:block">
-          <div className="sticky top-24 space-y-4">
-            <section className="surface-panel p-5">
-              <p className="section-kicker">Article facts</p>
-              <dl className="mt-5 space-y-4 text-sm text-slate-600 theme-dark:text-slate-300">
-                <div>
-                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 theme-dark:text-slate-400">
-                    Published
-                  </dt>
-                  <dd className="mt-1 text-base font-semibold text-slate-950 theme-dark:text-white">
-                    {formatDate(post.metadata.publishedAt, false)}
-                  </dd>
-                </div>
-                {post.metadata.updatedAt ? (
-                  <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 theme-dark:text-slate-400">
-                      Updated
-                    </dt>
-                    <dd className="mt-1 text-base font-semibold text-slate-950 theme-dark:text-white">
-                      {formatDate(post.metadata.updatedAt, false)}
-                    </dd>
-                  </div>
-                ) : null}
-                {categoryHref && post.metadata.category ? (
-                  <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 theme-dark:text-slate-400">
-                      Category
-                    </dt>
-                    <dd className="mt-2">
-                      <Link href={categoryHref} className="editorial-link">
-                        {post.metadata.category}
-                        <ArrowUpRight className="h-4 w-4" />
-                      </Link>
-                    </dd>
-                  </div>
-                ) : null}
-              </dl>
-
-              {tags.length > 0 ? (
-                <div className="mt-6 border-t border-slate-200/70 pt-5 theme-dark:border-slate-800">
-                  <p className="section-kicker">Tagged with</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {tags.map((tag) => (
-                      <Link
-                        key={tag}
-                        href={hrefFor(`/tags/${toTagSlug(tag)}`)}
-                        className="meta-chip normal-case tracking-[0.04em]"
-                      >
-                        {tag}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-            </section>
-
-            <TableOfContents headings={headings} />
-          </div>
-        </aside>
+        <ArticleSidebar
+          publishedAt={post.metadata.publishedAt}
+          updatedAt={post.metadata.updatedAt}
+          category={post.metadata.category}
+          categoryHref={categoryHref}
+          tags={tags}
+          headings={headings}
+          hrefFor={hrefFor}
+          publishedLabel={t('published')}
+        />
       </div>
     </section>
   )

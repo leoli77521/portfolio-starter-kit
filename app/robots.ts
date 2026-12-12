@@ -24,13 +24,11 @@ export default function robots() {
       userAgent: 'Googlebot',
       allow: ['/', '/blog/', '/guides/', '/rss', '/sitemap.xml'],
       disallow: ['/api/', '*.json'],
-      crawlDelay: 1,
     },
     {
       userAgent: 'Bingbot',
       allow: ['/', '/blog/', '/guides/', '/rss', '/sitemap.xml'],
       disallow: ['/api/', '*.json'],
-      crawlDelay: 1,
     },
     {
       userAgent: 'Slurp',

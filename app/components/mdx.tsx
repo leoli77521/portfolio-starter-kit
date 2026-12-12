@@ -203,6 +203,7 @@ const baseComponents = {
   ),
   Table,
   table: NativeTable,
+  InArticleAdPlacement: () => null,
 } as MDXComponents
 
 interface CustomMDXProps {

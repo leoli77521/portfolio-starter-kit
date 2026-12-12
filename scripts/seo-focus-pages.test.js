@@ -8,7 +8,7 @@ const focusPages = [
   {
     file: 'app/blog/posts/llm-coding-benchmark-comparison-2026.mdx',
     primaryKeyword: 'llm benchmark scores',
-    expectedUpdatedAt: '2026-08-21',
+    expectedUpdatedAt: '2026-10-19',
   },
   {
     file: 'app/blog/posts/2026-04-02-claw-code-ai-coding-agent-architecture.mdx',
@@ -103,7 +103,7 @@ test('high-opportunity SEO pages use the planned title and actionable performanc
 
   assert.match(
     topicHubs,
-    /seoTitle: 'SEO Fundamentals: 2026 Beginner Checklist'/
+    /seoTitle: 'SEO Fundamentals: Audit Your Website'/
   )
   assert.match(guides, /metric: 'LCP'[\s\S]*target: '≤ 2\.5 seconds'/)
   assert.match(guides, /metric: 'INP'[\s\S]*target: '≤ 200 milliseconds'/)

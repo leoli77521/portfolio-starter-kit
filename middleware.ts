@@ -2,6 +2,8 @@ import createMiddleware from 'next-intl/middleware'
 import { NextRequest, NextResponse } from 'next/server'
 import { routing } from './i18n/routing'
 import { slugify } from './app/lib/formatters'
+import { normalizeTagSlug } from './app/lib/tag-utils'
+import { resolveLegacyRedirect } from './app/lib/legacy-blog-redirects'
 import {
   defaultLocale,
   getContentPath,
@@ -10,7 +12,11 @@ import {
   shouldUseLocaleRouting,
   stripLocaleFromPath,
 } from './app/lib/i18n-paths'
-import { hasKnownPostTranslation } from './app/lib/blog-translation-manifest'
+import {
+  hasFreshPostTranslation,
+  hasKnownPostTranslation,
+  resolveKnownPostSlug,
+} from './app/lib/blog-translation-manifest'
 
 const intlMiddleware = createMiddleware(routing)
 const NEXT_INTL_LOCALE_HEADER = 'X-NEXT-INTL-LOCALE'
@@ -53,6 +59,14 @@ function normalizeSlug(value: string) {
   return decoded.trim().toLowerCase().replace(/\s+/g, '-')
 }
 
+function hasNestedEncoding(value: string) {
+  try {
+    return /%[0-9a-f]{2}/i.test(decodeURIComponent(value))
+  } catch {
+    return false
+  }
+}
+
 function localizedRedirectPath(pathname: string, locale: string) {
   if (pathname === '/rss') {
     return '/rss'
@@ -62,10 +76,13 @@ function localizedRedirectPath(pathname: string, locale: string) {
 }
 
 function redirectTo(url: URL, from: string, to: string, reasons: string[], status = 308) {
-  url.pathname = to
+  // A NextURL can retain the source path's trailingSlash formatting even after
+  // pathname changes. A plain URL preserves search without restoring that slash.
+  const destination = new URL(url.href)
+  destination.pathname = to
   logRedirect(from, to, status)
 
-  const response = NextResponse.redirect(url, status)
+  const response = NextResponse.redirect(destination, status)
   response.headers.set('Cache-Control', 'public, max-age=31536000, immutable')
 
   if (reasons.length > 0) {
@@ -79,6 +96,15 @@ export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone()
   const pathname = url.pathname
 
+  // Resolve these before the extension skip and article translation checks:
+  // old .aspx aliases and localized deleted articles must keep their existing
+  // permanent destination while retaining the complete original query.
+  const legacyPath = pathname.replace(/\/+/g, '/').replace(/\/$/, '') || '/'
+  const legacyDestination = resolveLegacyRedirect(legacyPath)
+  if (legacyDestination) {
+    return redirectTo(url, pathname, legacyDestination, ['legacy-url-redirect'])
+  }
+
   if (shouldSkipMiddleware(pathname)) {
     return NextResponse.next()
   }
@@ -88,19 +114,9 @@ export function middleware(request: NextRequest) {
   let pathAlreadyModified = false
   const redirectReasons: string[] = []
 
-  const trackingParamNames = new Set(['gclid', 'fbclid', 'msclkid', 'igshid', 'ref', 'ref_src'])
-  let removedTrackingParams = false
-  for (const paramKey of [...url.searchParams.keys()]) {
-    const lowerKey = paramKey.toLowerCase()
-    if (lowerKey.startsWith('utm_') || trackingParamNames.has(lowerKey)) {
-      url.searchParams.delete(paramKey)
-      removedTrackingParams = true
-    }
-  }
-  if (removedTrackingParams) {
-    shouldRedirect = true
-    redirectReasons.push('tracking-param-cleanup')
-  }
+  // Keep click IDs and campaign parameters through every redirect so Google
+  // tags can read them on the landing page. Page metadata supplies clean
+  // canonical URLs without discarding attribution before the tags load.
 
   if (pathname !== '/' && pathname.endsWith('/')) {
     newPathname = pathname.slice(0, -1)
@@ -120,25 +136,6 @@ export function middleware(request: NextRequest) {
   const strippedPath = stripLocaleFromPath(pathToNormalize)
   const activeLocale = strippedPath.locale
   const contentPath = strippedPath.pathname
-
-  if (activeLocale !== defaultLocale && isArticlePath(contentPath)) {
-    const articleMatch = contentPath.match(/^\/blog\/([^/]+)$/)
-    let slug = articleMatch?.[1] || ''
-
-    try {
-      slug = decodeURIComponent(slug)
-    } catch {
-      // Keep the raw slug when decoding fails.
-    }
-
-    if (!hasKnownPostTranslation(slug, activeLocale)) {
-      url.pathname = contentPath
-      logRedirect(pathname, contentPath, 302)
-      const response = NextResponse.redirect(url, 302)
-      response.headers.set('X-Redirect-Reason', 'localized-article-fallback')
-      return response
-    }
-  }
 
   const blogRedirects: Record<string, string> = {
     '/posts': '/blog',
@@ -187,9 +184,56 @@ export function middleware(request: NextRequest) {
   const nextContentPath = nextStrippedPath.pathname
   const nextLocale = nextStrippedPath.locale
 
+  if (isArticlePath(nextContentPath)) {
+    const articleMatch = nextContentPath.match(/^\/blog\/([^/]+)$/)
+    let slug = articleMatch?.[1] || ''
+
+    try {
+      slug = decodeURIComponent(slug)
+    } catch {
+      // Leave malformed or unknown slugs to the page's not-found handling.
+    }
+
+    const canonicalSlug = resolveKnownPostSlug(slug)
+    const translationSlug = canonicalSlug || slug
+    const canonicalArticlePath = canonicalSlug
+      ? `/blog/${encodeURIComponent(canonicalSlug)}`
+      : nextContentPath
+
+    if (nextLocale !== defaultLocale) {
+      if (!hasKnownPostTranslation(translationSlug, nextLocale)) {
+        url.pathname = canonicalArticlePath
+        logRedirect(pathname, canonicalArticlePath, 302)
+        const response = NextResponse.redirect(url, 302)
+        response.headers.set('X-Redirect-Reason', 'localized-article-fallback')
+        return response
+      }
+
+      if (!hasFreshPostTranslation(translationSlug, nextLocale)) {
+        const response = redirectTo(url, pathname, canonicalArticlePath,
+          [...redirectReasons, 'stale-translation-fallback'], 302)
+        // A translation can become current again after the next content update.
+        response.headers.set('Cache-Control', 'private, no-store')
+        return response
+      }
+    }
+
+    // The article page also canonicalizes aliases and case. Do it here while
+    // the complete query is available instead of dropping it in a page redirect.
+    if (canonicalSlug && canonicalArticlePath !== nextContentPath) {
+      newPathname = getContentPath(canonicalArticlePath, nextLocale)
+      shouldRedirect = true
+      pathAlreadyModified = true
+      redirectReasons.push('article-slug-normalization')
+    }
+  }
+
   const legacyTagMatch = nextContentPath.match(/^\/tag\/(.+)$/)
   if (legacyTagMatch) {
-    const normalizedTag = normalizeSlug(legacyTagMatch[1])
+    if (hasNestedEncoding(legacyTagMatch[1])) {
+      return new NextResponse('Not Found', {status: 404})
+    }
+    const normalizedTag = normalizeTagSlug(legacyTagMatch[1])
     if (normalizedTag) {
       const canonicalPath = localizePath(`/tags/${normalizedTag}`, nextLocale)
       if (canonicalPath !== nextPathToNormalize) {
@@ -203,7 +247,10 @@ export function middleware(request: NextRequest) {
 
   const tagMatch = nextContentPath.match(/^\/tags\/(.+)$/)
   if (tagMatch) {
-    const normalizedTag = normalizeSlug(tagMatch[1])
+    if (hasNestedEncoding(tagMatch[1])) {
+      return new NextResponse('Not Found', {status: 404})
+    }
+    const normalizedTag = normalizeTagSlug(tagMatch[1])
     if (normalizedTag) {
       const canonicalPath = localizePath(`/tags/${normalizedTag}`, nextLocale)
       if (canonicalPath !== nextPathToNormalize) {
@@ -216,13 +263,14 @@ export function middleware(request: NextRequest) {
   }
 
   const legacyCategoryMatch =
-    nextContentPath.match(/^\/category\/(.+)$/) ||
-    nextContentPath.match(/^\/blog\/category\/(.+)$/)
+    nextContentPath.match(/^\/category\/([^/]+)(?:\/(\d{4}))?$/) ||
+    nextContentPath.match(/^\/blog\/category\/([^/]+)(?:\/(\d{4}))?$/)
 
   if (legacyCategoryMatch) {
     const normalizedCategory = normalizeSlug(legacyCategoryMatch[1])
     if (normalizedCategory) {
-      const canonicalPath = localizePath(`/categories/${normalizedCategory}`, nextLocale)
+      const yearSuffix = legacyCategoryMatch[2] ? `/${legacyCategoryMatch[2]}` : ''
+      const canonicalPath = localizePath(`/categories/${normalizedCategory}${yearSuffix}`, nextLocale)
       if (canonicalPath !== nextPathToNormalize) {
         newPathname = canonicalPath
         shouldRedirect = true
@@ -232,11 +280,12 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  const categoryMatch = nextContentPath.match(/^\/categories\/(.+)$/)
+  const categoryMatch = nextContentPath.match(/^\/categories\/([^/]+)(?:\/(\d{4}))?$/)
   if (categoryMatch) {
     const normalizedCategory = normalizeSlug(categoryMatch[1])
     if (normalizedCategory) {
-      const canonicalPath = localizePath(`/categories/${normalizedCategory}`, nextLocale)
+      const yearSuffix = categoryMatch[2] ? `/${categoryMatch[2]}` : ''
+      const canonicalPath = localizePath(`/categories/${normalizedCategory}${yearSuffix}`, nextLocale)
       if (canonicalPath !== nextPathToNormalize) {
         newPathname = canonicalPath
         shouldRedirect = true

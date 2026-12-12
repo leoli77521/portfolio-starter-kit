@@ -1,7 +1,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import {createRequire} from 'node:module'
 import {compile} from '@mdx-js/mdx'
 import remarkGfm from 'remark-gfm'
+
+const require = createRequire(import.meta.url)
+const {createCleanSlug} = require('../app/lib/slug-utils')
 
 const root = process.cwd()
 const output = path.join(root, 'app', 'lib', 'mdx-generated')
@@ -29,7 +33,7 @@ const bundle = JSON.parse(fs.readFileSync(path.join(root, 'app', 'lib', 'blog-co
 const entries = []
 let count = 0
 
-async function add(name, content, key) {
+async function add(content, key) {
   const identifier = `Post${count++}`
   const compiled = await compile(content.replace(/---\s*[\s\S]*?\s*---/, '').trim(), {
     outputFormat: 'program',
@@ -40,13 +44,21 @@ async function add(name, content, key) {
   entries.push(`  ${JSON.stringify(key)}: () => import('./${file}'),`)
 }
 
+// Compile each English post once with the conditional InArticleAdPlacement slot.
+// CustomMDX renders InArticleAdPlacement as null when ads are disabled, avoiding
+// duplicate compiled MDX modules for every English article.
 for (const [slug, raw] of Object.entries(bundle.sources)) {
-  await add(slug, raw, `en/${slug}`)
-  await add(slug, insertInArticleAd(raw), `en-ad/${slug}`)
+  const cleanSlug = createCleanSlug(slug)
+  await add(insertInArticleAd(raw), `en/${cleanSlug}`)
 }
 for (const [locale, posts] of Object.entries(bundle.translations)) {
-  for (const [slug, raw] of Object.entries(posts)) await add(slug, raw, `${locale}/${slug}`)
+  for (const [slug, raw] of Object.entries(posts)) {
+    await add(raw, `${locale}/${slug}`)
+  }
 }
 
-fs.writeFileSync(path.join(output, 'index.js'), `const modules = {\n${entries.join('\n')}\n}\nexport async function getCompiledMdx(slug, locale = 'en', withAd = false) {\n  const load = modules[\`${'${withAd ? `${locale}-ad` : locale}/${slug}'}\`] || modules[\`en/${'${slug}'}\`]\n  return load ? (await load()).default : null\n}\n`)
+fs.writeFileSync(
+  path.join(output, 'index.js'),
+  `const modules = {\n${entries.join('\n')}\n}\nexport async function getCompiledMdx(slug, locale = 'en', _withAd = false) {\n  const load = modules[\`\${locale}/\${slug}\`] || modules[\`en/\${slug}\`]\n  return load ? (await load()).default : null\n}\n`
+)
 console.log(`Compiled ${count} MDX modules for Cloudflare.`)

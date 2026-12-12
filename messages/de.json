@@ -21,7 +21,8 @@
     "articles": "{count, plural, one {# Artikel} other {# Artikel}}",
     "posts": "{count, plural, one {# Beitrag} other {# Beiträge}}",
     "hubs": "{count, plural, one {# Hub} other {# Hubs}}",
-    "readTime": "{minutes} Min. Lesezeit"
+    "readTime": "{minutes} Min. Lesezeit",
+    "aiAgents": "KI-Agenten"
   },
   "Metadata": {
     "homeTitle": "ToLearn Blog | KI, Suche und moderne Web-Arbeit",
@@ -44,7 +45,8 @@
     "explore": "Entdecken",
     "browseLibrary": "Bibliothek durchsuchen",
     "focusTracks": "Fokuspfade",
-    "startHere": "Hier starten"
+    "startHere": "Hier starten",
+    "aiAgentsTitle": "KI-Coding-Agenten-Verzeichnis erkunden"
   },
   "LanguageSwitcher": {
     "label": "Sprache",
@@ -78,7 +80,8 @@
     "browse": "Stöbern",
     "collections": "Sammlungen",
     "company": "Site",
-    "copyright": "Copyright {year} ToLearn. Alle Rechte vorbehalten."
+    "copyright": "Copyright {year} ToLearn. Alle Rechte vorbehalten.",
+    "privacySettings": "Datenschutz- und Cookie-Einstellungen"
   },
   "Newsletter": {
     "label": "Newsletter",
@@ -190,7 +193,10 @@
     "noMatchKicker": "Kein direkter Treffer",
     "noMatchTitle": "Keine Artikel passen zu „{query}“",
     "noMatchBody": "Versuche eine kürzere Phrase, einen Produktnamen oder ein breiteres Thema wie AI agents, search oder Next.js.",
-    "browseAll": "Alle Artikel durchsuchen"
+    "browseAll": "Alle Artikel durchsuchen",
+    "inputLabel": "Suchbegriff",
+    "inputPlaceholder": "Nach KI-Systemen, Coding-Agenten, SEO suchen...",
+    "submit": "Suchen"
   },
   "NotFound": {
     "title": "404 - Seite nicht gefunden",
@@ -204,5 +210,24 @@
     "recent": "Aktuelle Artikel",
     "backHome": "Zur Startseite",
     "browseAll": "Alle Artikel durchsuchen"
+  },
+  "Article": {
+    "published": "Veröffentlicht",
+    "readingTime": "Lesezeit",
+    "wordCount": "Wortzahl",
+    "words": "{count} Wörter",
+    "topics": "Themen",
+    "linkedTags": "{count} verknüpfte Tags",
+    "articleBriefing": "Artikelübersicht",
+    "primaryAiTrack": "Primärer KI-Pfad",
+    "continueThrough": "Weiter mit {title}",
+    "openFullHub": "Vollständigen Hub öffnen",
+    "sameTrack": "Gleicher Pfad",
+    "readNext": "Weiterlesen",
+    "actionChecklist": "Aktions-Checkliste",
+    "implementationSteps": "Umsetzungsschritte",
+    "step": "Schritt {index}",
+    "faqKicker": "FAQ",
+    "commonQuestions": "Häufige Fragen"
   }
 }

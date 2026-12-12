@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import { getLocale } from 'next-intl/server'
 import { baseUrl } from './constants'
 import {
+  defaultLocale,
   getAbsoluteLocalizedAlternates,
   getCanonicalUrl,
   getLocaleOpenGraph,
+  isUntranslatedStaticPath,
 } from './i18n-paths'
 
 export async function withLocalizedMetadata(
@@ -12,10 +14,19 @@ export async function withLocalizedMetadata(
   metadata: Metadata
 ): Promise<Metadata> {
   const locale = await getLocale()
-  const canonicalUrl = getCanonicalUrl(pathname, locale, baseUrl)
+  const isUntranslatedCopy = locale !== defaultLocale && isUntranslatedStaticPath(pathname)
+  const canonicalLocale = isUntranslatedCopy ? defaultLocale : locale
+  const canonicalUrl = getCanonicalUrl(pathname, canonicalLocale, baseUrl)
 
   return {
     ...metadata,
+    ...(isUntranslatedCopy ? {
+      robots: {
+        index: false,
+        follow: true,
+        googleBot: { index: false, follow: true },
+      },
+    } : {}),
     alternates: {
       ...metadata.alternates,
       canonical: canonicalUrl,
@@ -25,7 +36,7 @@ export async function withLocalizedMetadata(
       ? {
           ...metadata.openGraph,
           url: canonicalUrl,
-          locale: getLocaleOpenGraph(locale),
+          locale: getLocaleOpenGraph(canonicalLocale),
         }
       : metadata.openGraph,
   }

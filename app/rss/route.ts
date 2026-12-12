@@ -11,35 +11,41 @@ function escapeXml(value: string): string {
 }
 
 export async function GET() {
-  let allBlogs = getBlogPosts()
+  const allBlogs = [...getBlogPosts()].sort(
+    (a, b) =>
+      new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime()
+  )
+
+  const lastBuildDate = allBlogs[0]?.metadata.updatedAt || allBlogs[0]?.metadata.publishedAt
+  const lastBuildDateXml = lastBuildDate
+    ? `<lastBuildDate>${new Date(lastBuildDate).toUTCString()}</lastBuildDate>`
+    : ''
 
   const itemsXml = allBlogs
-    .sort((a, b) => {
-      if (new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt)) {
-        return -1
-      }
-      return 1
-    })
-    .map(
-      (post) =>
-        `<item>
+    .map((post) => {
+      const articleUrl = `${baseUrl}/blog/${encodeURIComponent(post.slug)}`
+      const categoryXml = post.metadata.category
+        ? `<category>${escapeXml(post.metadata.category)}</category>`
+        : ''
+      return `<item>
           <title>${escapeXml(post.metadata.title)}</title>
-          <link>${baseUrl}/blog/${post.slug}</link>
+          <link>${articleUrl}</link>
           <description>${escapeXml(post.metadata.summary || '')}</description>
-          <guid>${baseUrl}/blog/${post.slug}</guid>
-          <pubDate>${new Date(
-            post.metadata.publishedAt
-          ).toUTCString()}</pubDate>
+          ${categoryXml}
+          <guid isPermaLink="true">${articleUrl}</guid>
+          <pubDate>${new Date(post.metadata.publishedAt).toUTCString()}</pubDate>
         </item>`
-    )
+    })
     .join('\n')
 
   const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
   <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
-        <title>ToLearn Blog - AI, SEO & Programming Tutorials</title>
+        <title>ToLearn Blog - AI Systems, Coding Agents &amp; Technical SEO</title>
         <link>${baseUrl}</link>
-        <description>Your gateway to AI innovation, SEO mastery, and modern web development.</description>
+        <description>Practical analysis of AI systems, coding agents, search visibility, and modern web execution.</description>
+        <language>en-us</language>
+        ${lastBuildDateXml}
         <atom:link href="${baseUrl}/rss" rel="self" type="application/rss+xml" />
         ${itemsXml}
     </channel>
@@ -47,7 +53,8 @@ export async function GET() {
 
   return new Response(rssFeed, {
     headers: {
-      'Content-Type': 'text/xml',
+      'Content-Type': 'application/rss+xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400',
       'X-Robots-Tag': 'noindex, follow',
     },
   })

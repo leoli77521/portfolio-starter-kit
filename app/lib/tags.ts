@@ -5,15 +5,28 @@ export const MIN_POSTS_FOR_INDEXED_TAG_PAGE = 2
 export { normalizeTagName, normalizeTagSlug, toTagSlug } from 'app/lib/tag-utils'
 
 export function getTagCounts(): Record<string, number> {
-  return getBlogPosts().reduce((acc, post) => {
-    for (const tag of post.metadata.tags || []) {
-      const normalizedTag = normalizeTagName(tag)
-      if (!normalizedTag) continue
-      acc[normalizedTag] = (acc[normalizedTag] || 0) + 1
-    }
+  const countsBySlug = new Map<string, { label: string; count: number }>()
 
-    return acc
-  }, {} as Record<string, number>)
+  for (const post of getBlogPosts()) {
+    const seenSlugs = new Set<string>()
+    for (const tag of post.metadata.tags || []) {
+      const label = normalizeTagName(tag)
+      const slug = toTagSlug(label)
+      if (!label || !slug || seenSlugs.has(slug)) continue
+      seenSlugs.add(slug)
+
+      const entry = countsBySlug.get(slug)
+      if (entry) {
+        entry.count += 1
+      } else {
+        countsBySlug.set(slug, { label, count: 1 })
+      }
+    }
+  }
+
+  return Object.fromEntries(
+    Array.from(countsBySlug.values(), ({ label, count }) => [label, count])
+  )
 }
 
 export function getAllTags(): string[] {

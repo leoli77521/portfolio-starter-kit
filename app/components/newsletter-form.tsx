@@ -7,6 +7,7 @@ import { trackAnalyticsEvent } from 'app/lib/analytics-events'
 
 export default function NewsletterForm() {
   const inputRef = useRef<HTMLInputElement>(null)
+  const honeypotRef = useRef<HTMLInputElement>(null)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -26,6 +27,7 @@ export default function NewsletterForm() {
         },
         body: JSON.stringify({
           email: inputRef.current?.value,
+          website: honeypotRef.current?.value || '',
         }),
       })
 
@@ -71,6 +73,17 @@ export default function NewsletterForm() {
 
       {!success ? (
         <form onSubmit={subscribe} className="mt-5">
+          <div className="sr-only" aria-hidden="true">
+            <label htmlFor="newsletter-website">Website</label>
+            <input
+              id="newsletter-website"
+              ref={honeypotRef}
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
           <div className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/90 p-2 theme-dark:border-slate-800 theme-dark:bg-slate-950/90">
             <input
               ref={inputRef}

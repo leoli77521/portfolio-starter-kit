@@ -63,14 +63,14 @@ test('dynamic non-article routes bypass locale middleware', () => {
 test('localized alternates include all UI locales for localizable pages', () => {
   assert.equal(isLocale('zh'), true)
   assert.equal(isLocale('en-US'), false)
-  assert.deepEqual(getLocalizedAlternates('/about'), {
-    'en-US': '/about',
-    'zh-CN': '/zh/about',
-    'de-DE': '/de/about',
-    'fr-FR': '/fr/about',
-    'th-TH': '/th/about',
-    'pt-BR': '/pt/about',
-    'x-default': '/about',
+  assert.deepEqual(getLocalizedAlternates('/blog'), {
+    'en-US': '/blog',
+    'zh-CN': '/zh/blog',
+    'de-DE': '/de/blog',
+    'fr-FR': '/fr/blog',
+    'th-TH': '/th/blog',
+    'pt-BR': '/pt/blog',
+    'x-default': '/blog',
   })
   assert.deepEqual(getLocalizedAlternates('/blog/example-post'), {
     'en-US': '/blog/example-post',
@@ -85,6 +85,12 @@ test('localized alternates include all UI locales for localizable pages', () => 
     'en-US': '/topics/ai-coding-agent-stack',
     'x-default': '/topics/ai-coding-agent-stack',
   })
+  for (const pathname of ['/categories', '/tags', '/topics', '/guides', '/templates', '/solutions']) {
+    assert.deepEqual(getLocalizedAlternates(`/zh${pathname}`), {
+      'en-US': pathname,
+      'x-default': pathname,
+    })
+  }
 })
 
 test('middleware serves default-locale canonicals directly and removes an explicit en prefix', () => {

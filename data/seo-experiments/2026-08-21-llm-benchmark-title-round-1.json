@@ -6,7 +6,13 @@
   "startedAt": "2026-08-21",
   "measurementDue": "2026-09-11",
   "minimumRuntimeDays": 21,
-  "sequence": ["title", "intro", "table", "internal-links", "ctr-review"],
+  "sequence": [
+    "title",
+    "intro",
+    "table",
+    "internal-links",
+    "ctr-review"
+  ],
   "baseline": {
     "source": "2026-08-21 GSC manual UI snapshot",
     "period": "2026-07-22 through 2026-08-18",
@@ -27,7 +33,11 @@
     "title": "LLM Benchmark Scores 2026: Sources & Tradeoffs",
     "firstParagraph": "If you searched for LLM benchmark scores 2026 coding math reasoning comparison, the short version is this: match the benchmark to the task before choosing a model, then verify the source date, scaffold, and success metric.",
     "table": "Task-first benchmark map remains above the score table.",
-    "internalLinks": ["/topics/ai-model-comparisons", "/blog/ai-benchmark-methodology", "/blog/ai-agent-tools-comparison-2026"]
+    "internalLinks": [
+      "/topics/ai-model-comparisons",
+      "/blog/ai-benchmark-methodology",
+      "/blog/ai-agent-tools-comparison-2026"
+    ]
   },
   "interim": {
     "observedAt": "2026-09-04",
@@ -58,6 +68,23 @@
     "variable": "seoTitle",
     "value": "LLM Coding Benchmarks 2026: Scores",
     "reviewAfter": "2026-10-22"
+  },
+  "subsequentIntervention": {
+    "preparedAt": "2026-10-19",
+    "deploymentStatus": "deployed",
+    "changes": [
+      "body",
+      "visible-title",
+      "seoDescription",
+      "summary",
+      "FAQ",
+      "benchmark-evidence",
+      "internal-links"
+    ],
+    "seoTitlePreserved": "LLM Coding Benchmarks 2026: Scores",
+    "measurementPolicy": "Record the actual deployment timestamp before starting the next comparable window. Once deployed, this is a combined content and snippet intervention; post-deployment results cannot isolate the September 24 SEO-title change. Preserve the earlier observations as historical evidence.",
+    "deployedAt": "2026-10-20T06:34:21.369576Z",
+    "versionId": "9d86b67b-0575-4b44-b807-29cd183b0e29"
   },
   "decisionRule": "Ship the next step only when the completed window has a meaningful CTR lift and no material loss in average position or core-page conversions."
 }

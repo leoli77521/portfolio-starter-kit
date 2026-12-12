@@ -1,5 +1,5 @@
 import { getTopicHub, postBelongsToTopicHub, topicHubs } from 'app/lib/topic-hubs'
-import { calculateReadingTime, getBlogPosts } from 'app/blog/utils'
+import { getBlogPosts } from 'app/blog/utils'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { baseUrl } from 'app/sitemap'
@@ -111,7 +111,7 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
   const learningGoals = hub.learningGoals || []
 
   const totalReadingTime = matchingPosts.reduce(
-    (sum, post) => sum + calculateReadingTime(post.content),
+    (sum, post) => sum + post.readingTime,
     0
   )
 
@@ -151,7 +151,7 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
     name: `${hub.title} Hub`,
     description: hub.longDescription,
     url: `${baseUrl}/topics/${hub.slug}`,
-    dateModified: matchingPosts[0]?.metadata.updatedAt || matchingPosts[0]?.metadata.publishedAt,
+    dateModified: hub.updatedAt || matchingPosts[0]?.metadata.updatedAt || matchingPosts[0]?.metadata.publishedAt,
     items: matchingPosts.map((post, index) => ({
       url: `${baseUrl}/blog/${post.slug}`,
       name: post.metadata.title,
@@ -249,11 +249,19 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
             <p className="mt-4 text-base leading-8 text-slate-600 theme-dark:text-slate-300 md:text-lg">
               {hub.description}
             </p>
+            {hub.updatedAt ? (
+              <p className="mt-3 text-sm text-slate-500 theme-dark:text-slate-400">
+                Updated <time dateTime={hub.updatedAt}>{hub.updatedAt}</time>
+              </p>
+            ) : null}
             {hub.slug === 'seo-fundamentals' ? (
               <nav aria-label="SEO fundamentals guide sections" className="mt-5 flex flex-wrap gap-3 text-sm">
-                <a className="editorial-link" href="#seo-guide">Start with the basics</a>
+                {guideSections.map((section) => section.id ? (
+                  <a key={section.id} className="editorial-link" href={`#${section.id}`}>
+                    {section.title.replace(/^\d+\. /, '')}
+                  </a>
+                ) : null)}
                 <a className="editorial-link" href="#checklist">Use the checklist</a>
-                <a className="editorial-link" href="#faq">Read common questions</a>
               </nav>
             ) : null}
             {!shouldIndex ? (
@@ -308,7 +316,7 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <div className="surface-panel px-6 py-6 md:px-8">
             <p className="section-kicker">Overview</p>
             <p className="mt-4 text-sm leading-8 text-slate-600 theme-dark:text-slate-300 md:text-base">
@@ -322,12 +330,11 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
                 <div>
                   <p className="section-kicker">Guide</p>
                   <h2 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-slate-950 theme-dark:text-white">
-                    SEO Fundamentals for 2026
+                    {hub.guideTitle || `${hub.title} Guide`}
                   </h2>
                 </div>
                 <p className="max-w-2xl text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                  Start with the core search engine optimization signals that help a page get
-                  crawled, understood, trusted, and improved over time.
+                  {hub.guideDescription || hub.description}
                 </p>
               </div>
 
@@ -335,7 +342,8 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
                 {guideSections.map((section, index) => (
                   <section
                     key={section.title}
-                    className="rounded-[1.25rem] border border-slate-200/80 bg-slate-50/80 px-5 py-5 theme-dark:border-slate-800 theme-dark:bg-slate-950/70"
+                    id={section.id}
+                    className="scroll-mt-8 rounded-[1.25rem] border border-slate-200/80 bg-slate-50/80 px-5 py-5 theme-dark:border-slate-800 theme-dark:bg-slate-950/70"
                   >
                     <p className="section-kicker">Part {index + 1}</p>
                     <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-slate-950 theme-dark:text-white">
@@ -351,6 +359,16 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
                         </p>
                       ))}
                     </div>
+                    {section.example ? (
+                      <figure className="mt-5 min-w-0">
+                        <figcaption className="mb-2 text-sm font-semibold text-slate-700 theme-dark:text-slate-200">
+                          {section.example.label}
+                        </figcaption>
+                        <pre className="max-w-full overflow-x-auto whitespace-pre rounded-lg bg-slate-950 p-4 text-sm leading-7 text-slate-100">
+                          <code className={`language-${section.example.language}`}>{section.example.code}</code>
+                        </pre>
+                      </figure>
+                    ) : null}
                     {section.bullets?.length ? (
                       <ul className="mt-5 grid gap-3">
                         {section.bullets.map((bullet) => (
@@ -362,6 +380,15 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
                           </li>
                         ))}
                       </ul>
+                    ) : null}
+                    {section.links?.length ? (
+                      <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+                        {section.links.map((link) => (
+                          <Link key={link.href} href={link.href} className="editorial-link">
+                            {link.label}
+                          </Link>
+                        ))}
+                      </div>
                     ) : null}
                   </section>
                 ))}
@@ -428,7 +455,7 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
                               Step {index + 1}
                             </span>
                             <span className="text-xs uppercase tracking-[0.16em] text-slate-500 theme-dark:text-slate-400">
-                              {calculateReadingTime(post.content)} min read
+                              {post.readingTime} min read
                             </span>
                           </div>
                           <div className="mt-3 text-lg font-semibold text-slate-950 theme-dark:text-slate-100">
@@ -473,7 +500,7 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
             <div id="faq" className="surface-panel px-6 py-6 md:px-8">
               <p className="section-kicker">FAQ</p>
               <h2 className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-slate-950 theme-dark:text-white">
-                Common SEO Fundamentals Questions
+                Common {hub.title} Questions
               </h2>
               <div className="mt-6 grid gap-4">
                 {faqItems.map((item) => (
@@ -535,7 +562,7 @@ export default function TopicHubPage({ params }: { params: { slug: string } }) {
                     post={{
                       slug: post.slug,
                       metadata: post.metadata,
-                      readingTime: calculateReadingTime(post.content),
+                      readingTime: post.readingTime,
                     }}
                   />
                 ))}

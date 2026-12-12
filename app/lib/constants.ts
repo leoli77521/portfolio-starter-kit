@@ -7,9 +7,9 @@ export const organization = {
   url: baseUrl,
   logo: {
     '@type': 'ImageObject',
-    url: `${baseUrl}/favicon.ico`,
-    width: 32,
-    height: 32,
+    url: `${baseUrl}/logo-512.png`,
+    width: 512,
+    height: 512,
   },
   email: 'lileo16881533@gmail.com',
   contactPoint: [

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { runAudit } from 'app/lib/seo-audit'
 
 export const metadata: Metadata = {
@@ -19,6 +20,13 @@ const severityStyles: Record<string, string> = {
 }
 
 export default function SeoAuditPage() {
+  if (
+    process.env.NODE_ENV === 'production' &&
+    process.env.ENABLE_INTERNAL_SEO_PAGES !== 'true'
+  ) {
+    notFound()
+  }
+
   const report = runAudit()
   const topIssues = report.issues.slice(0, 24)
 

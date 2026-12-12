@@ -10,6 +10,7 @@ const {
   getPostTranslationPath,
   isPostTranslationFresh,
 } = require('../app/lib/blog-i18n');
+const { createCleanSlug } = require('../app/lib/slug-utils');
 
 const translatableMetadataKeys = [
   'title',
@@ -64,31 +65,6 @@ function getMDXFiles(dir) {
 function readMDXFile(filePath) {
   const rawContent = fs.readFileSync(filePath, 'utf-8');
   return parseFrontmatter(rawContent);
-}
-
-function createCleanSlug(filename) {
-  // Remove file extension
-  const slug = filename.replace(/\.[^/.]+$/, '');
-
-  // Custom mappings for special filenames
-  // MUST MATCH app/lib/formatters.ts
-  const slugMappings = {
-    'SEO': 'seo-optimization-guide',
-    'AI生成PPT': 'ai-generated-presentations',
-    'AI-Revolution-Finance': 'ai-revolution-finance',
-    'AI-Revolution-American-Workplaces': 'ai-revolution-american-workplaces',
-  };
-
-  if (slugMappings[slug]) {
-    return slugMappings[slug];
-  }
-
-  // Standard normalization
-  return slug
-    .toLowerCase()
-    .replace(/[^a-z0-9\-]/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '');
 }
 
 function mergeTranslationMetadata(source, translation) {

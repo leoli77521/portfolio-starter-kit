@@ -28,7 +28,7 @@ const exploreLinks: NavItem[] = [
   { href: '/categories', nameKey: 'Common.categories', titleKey: 'Nav.categoriesTitle' },
   { href: '/tags', nameKey: 'Common.tags', titleKey: 'Nav.tagsTitle' },
   { href: '/guides', nameKey: 'Common.guides', titleKey: 'Nav.guidesTitle' },
-  { href: '/templates', nameKey: 'Common.templates', titleKey: 'Nav.templatesTitle' },
+  { href: '/ai-coding-agents', nameKey: 'Common.aiAgents', titleKey: 'Nav.aiAgentsTitle' },
 ]
 
 const focusTopics = categories
@@ -54,7 +54,7 @@ export function Navbar() {
   const hrefFor = (href: string) => localizePath(href, locale)
 
   return (
-    <header className="sticky top-3 z-50 mb-12 md:mb-16" role="banner">
+    <header className="sticky top-3 z-50 mb-12 md:mb-16">
       <div className="surface-panel px-4 py-3 lg:px-6">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
             <div className="flex items-center gap-4 lg:gap-8">
@@ -106,7 +106,7 @@ export function Navbar() {
                       isItemActive(pathname, '/categories') ||
                       isItemActive(pathname, '/tags') ||
                       isItemActive(pathname, '/guides') ||
-                      isItemActive(pathname, '/templates')
+                      isItemActive(pathname, '/ai-coding-agents')
                         ? 'bg-slate-900 text-white theme-dark:bg-slate-100 theme-dark:text-slate-950'
                         : 'text-slate-600 hover:text-slate-950 theme-dark:text-slate-300 theme-dark:hover:text-white'
                     }`}

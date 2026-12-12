@@ -1,0 +1,38 @@
+{
+  "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution?fc=alwaysshow&fctype=gdpr",
+  "tcf": {
+    "success": true,
+    "eventStatus": "cmpuishown",
+    "gdprApplies": true
+  },
+  "consentDataReady": false,
+  "eligible": false,
+  "consent": {
+    "analytics_storage": "denied",
+    "ad_storage": "denied",
+    "ad_user_data": "denied",
+    "ad_personalization": "denied"
+  },
+  "fundingChoices": {
+    "adStoragePurposeConsentStatus": 3,
+    "adUserDataPurposeConsentStatus": 3,
+    "adPersonalizationPurposeConsentStatus": 3,
+    "analyticsStoragePurposeConsentStatus": 4
+  },
+  "sdk": "undefined",
+  "meta": "ca-pub-8944496077703633",
+  "consentMessageVisible": true,
+  "units": [],
+  "adResources": [],
+  "homepage": {
+    "status": 200,
+    "meta": [
+      "<meta name=\"google-adsense-account\" content=\"ca-pub-8944496077703633\"/>"
+    ]
+  },
+  "adsTxt": {
+    "status": 200,
+    "type": "text/plain",
+    "body": "google.com, pub-8944496077703633, DIRECT, f08c47fec0942fa0"
+  }
+}

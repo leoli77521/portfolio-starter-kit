@@ -1,5 +1,5 @@
 import { getGuide, guides } from 'app/lib/guides'
-import { calculateReadingTime, getBlogPosts } from 'app/blog/utils'
+import { getBlogPosts } from 'app/blog/utils'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { baseUrl } from 'app/sitemap'
@@ -11,7 +11,7 @@ import {
   generateCourseSchema,
   schemaToJsonLd,
 } from 'app/lib/schemas'
-import { slugify } from 'app/lib/formatters'
+import { toTagSlug } from 'app/lib/tags'
 
 const difficultyBadgeStyles = {
   Beginner:
@@ -76,11 +76,14 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
   }
 
   const allPosts = getBlogPosts()
-  const normalizedGuideTags = guide.relatedTags.map((tag) => tag.toLowerCase())
+  const availableTagSlugs = new Set(
+    allPosts.flatMap((post) => (post.metadata.tags || []).map(toTagSlug))
+  )
+  const normalizedGuideTags = new Set(guide.relatedTags.map(toTagSlug))
   const relatedPosts = allPosts
     .filter((post) => {
       if (!post.metadata.tags) return false
-      return post.metadata.tags.some((tag) => normalizedGuideTags.includes(tag.toLowerCase()))
+      return post.metadata.tags.some((tag) => normalizedGuideTags.has(toTagSlug(tag)))
     })
     .sort(
       (a, b) =>
@@ -389,7 +392,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                     post={{
                       slug: post.slug,
                       metadata: post.metadata,
-                      readingTime: calculateReadingTime(post.content),
+                      readingTime: post.readingTime,
                     }}
                   />
                 ))}
@@ -418,15 +421,22 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           <div className="surface-card px-5 py-5">
             <p className="section-kicker">Topics covered</p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {guide.relatedTags.map((tag) => (
-                <Link
-                  key={tag}
-                  href={`/tags/${slugify(tag)}`}
-                  className="meta-chip normal-case tracking-normal"
-                >
-                  {tag}
-                </Link>
-              ))}
+              {guide.relatedTags.map((tag) => {
+                const tagSlug = toTagSlug(tag)
+                return availableTagSlugs.has(tagSlug) ? (
+                  <Link
+                    key={tag}
+                    href={`/tags/${tagSlug}`}
+                    className="meta-chip normal-case tracking-normal"
+                  >
+                    {tag}
+                  </Link>
+                ) : (
+                  <span key={tag} className="meta-chip normal-case tracking-normal">
+                    {tag}
+                  </span>
+                )
+              })}
             </div>
           </div>
 

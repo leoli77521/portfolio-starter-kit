@@ -21,7 +21,8 @@
     "articles": "{count, plural, one {# article} other {# articles}}",
     "posts": "{count, plural, one {# article} other {# articles}}",
     "hubs": "{count, plural, one {# hub} other {# hubs}}",
-    "readTime": "{minutes} min de lecture"
+    "readTime": "{minutes} min de lecture",
+    "aiAgents": "Agents IA"
   },
   "Metadata": {
     "homeTitle": "ToLearn Blog | IA, recherche et travail web moderne",
@@ -44,7 +45,8 @@
     "explore": "Explorer",
     "browseLibrary": "Parcourir la bibliothèque",
     "focusTracks": "Axes clés",
-    "startHere": "Commencer ici"
+    "startHere": "Commencer ici",
+    "aiAgentsTitle": "Explorer le répertoire des agents IA de codage"
   },
   "LanguageSwitcher": {
     "label": "Langue",
@@ -78,7 +80,8 @@
     "browse": "Parcourir",
     "collections": "Collections",
     "company": "Site",
-    "copyright": "Copyright {year} ToLearn. Tous droits réservés."
+    "copyright": "Copyright {year} ToLearn. Tous droits réservés.",
+    "privacySettings": "Paramètres de confidentialité et de cookies"
   },
   "Newsletter": {
     "label": "Newsletter",
@@ -190,7 +193,10 @@
     "noMatchKicker": "Aucun match direct",
     "noMatchTitle": "Aucun article ne correspond à « {query} »",
     "noMatchBody": "Essayez une phrase plus courte, un nom de produit ou un sujet plus large comme AI agents, search ou Next.js.",
-    "browseAll": "Parcourir tous les articles"
+    "browseAll": "Parcourir tous les articles",
+    "inputLabel": "Requête de recherche",
+    "inputPlaceholder": "Rechercher systèmes IA, agents de code, SEO...",
+    "submit": "Rechercher"
   },
   "NotFound": {
     "title": "404 - Page introuvable",
@@ -204,5 +210,24 @@
     "recent": "Articles récents",
     "backHome": "Retour à l'accueil",
     "browseAll": "Parcourir tous les articles"
+  },
+  "Article": {
+    "published": "Publié",
+    "readingTime": "Temps de lecture",
+    "wordCount": "Nombre de mots",
+    "words": "{count} mots",
+    "topics": "Sujets",
+    "linkedTags": "{count} tags associés",
+    "articleBriefing": "Synthèse de l’article",
+    "primaryAiTrack": "Parcours IA principal",
+    "continueThrough": "Poursuivre avec {title}",
+    "openFullHub": "Ouvrir le hub complet",
+    "sameTrack": "Même parcours",
+    "readNext": "Lire la suite",
+    "actionChecklist": "Liste d’actions",
+    "implementationSteps": "Étapes de mise en œuvre",
+    "step": "Étape {index}",
+    "faqKicker": "FAQ",
+    "commonQuestions": "Questions fréquentes"
   }
 }

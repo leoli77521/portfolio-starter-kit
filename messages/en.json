@@ -21,7 +21,8 @@
     "articles": "{count, plural, one {# article} other {# articles}}",
     "posts": "{count, plural, one {# post} other {# posts}}",
     "hubs": "{count, plural, one {# hub} other {# hubs}}",
-    "readTime": "{minutes} min read"
+    "readTime": "{minutes} min read",
+    "aiAgents": "AI Agents"
   },
   "Metadata": {
     "homeTitle": "ToLearn Blog | AI, Search, and Modern Web Work",
@@ -44,7 +45,8 @@
     "explore": "Explore",
     "browseLibrary": "Browse the library",
     "focusTracks": "Focus tracks",
-    "startHere": "Start Here"
+    "startHere": "Start Here",
+    "aiAgentsTitle": "Explore AI coding agents directory"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -78,7 +80,8 @@
     "browse": "Browse",
     "collections": "Collections",
     "company": "Company",
-    "copyright": "Copyright {year} ToLearn. All rights reserved."
+    "copyright": "Copyright {year} ToLearn. All rights reserved.",
+    "privacySettings": "Privacy and cookie settings"
   },
   "Newsletter": {
     "label": "Newsletter",
@@ -190,7 +193,10 @@
     "noMatchKicker": "No direct match",
     "noMatchTitle": "No articles matched \"{query}\"",
     "noMatchBody": "Try a shorter phrase, a product name, or a broader topic like AI agents, search, or Next.js.",
-    "browseAll": "Browse all articles"
+    "browseAll": "Browse all articles",
+    "inputLabel": "Search query",
+    "inputPlaceholder": "Search AI systems, coding agents, SEO...",
+    "submit": "Search"
   },
   "NotFound": {
     "title": "404 - Page Not Found",
@@ -204,5 +210,24 @@
     "recent": "Recent Articles",
     "backHome": "Back to Home",
     "browseAll": "Browse All Articles"
+  },
+  "Article": {
+    "published": "Published",
+    "readingTime": "Reading time",
+    "wordCount": "Word count",
+    "words": "{count} words",
+    "topics": "Topics",
+    "linkedTags": "{count} linked tags",
+    "articleBriefing": "Article briefing",
+    "primaryAiTrack": "Primary AI track",
+    "continueThrough": "Continue through {title}",
+    "openFullHub": "Open the full hub",
+    "sameTrack": "Same track",
+    "readNext": "Read next",
+    "actionChecklist": "Action checklist",
+    "implementationSteps": "Implementation steps",
+    "step": "Step {index}",
+    "faqKicker": "FAQ",
+    "commonQuestions": "Common questions"
   }
 }

@@ -1,4 +1,4 @@
-import { calculateReadingTime, getBlogPosts } from 'app/blog/utils'
+import { getBlogPosts } from 'app/blog/utils'
 import { PostCard } from 'app/components/post-card'
 import { baseUrl } from 'app/sitemap'
 import Link from 'next/link'
@@ -37,7 +37,7 @@ export default async function SearchPage({
   const t = await getTranslations({ locale, namespace: 'SearchPage' })
   const common = await getTranslations({ locale, namespace: 'Common' })
   const q = typeof searchParams.q === 'string' ? searchParams.q : ''
-  const posts = getBlogPosts()
+  const posts = getBlogPosts(locale)
 
   const filteredPosts = posts
     .filter((post) => {
@@ -61,6 +61,31 @@ export default async function SearchPage({
         <p className="mt-4 max-w-3xl text-base leading-8 text-slate-600 theme-dark:text-slate-300 md:text-lg">
           {t('intro')}
         </p>
+
+        <form
+          method="GET"
+          action={localizePath('/search', locale)}
+          role="search"
+          className="mt-6 flex flex-col gap-3 sm:flex-row"
+        >
+          <label htmlFor="archive-search-input" className="sr-only">
+            {t('inputLabel')}
+          </label>
+          <input
+            id="archive-search-input"
+            type="search"
+            name="q"
+            defaultValue={q}
+            placeholder={t('inputPlaceholder')}
+            className="min-w-0 flex-1 rounded-full border border-slate-200/80 bg-white/90 px-5 py-3 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-indigo-400 theme-dark:border-slate-800 theme-dark:bg-slate-950/90 theme-dark:text-slate-100 theme-dark:placeholder:text-slate-500 theme-dark:focus:border-indigo-500/70"
+          />
+          <button
+            type="submit"
+            className="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 theme-dark:bg-slate-100 theme-dark:text-slate-950"
+          >
+            {t('submit')}
+          </button>
+        </form>
 
         <div className="mt-6 flex flex-wrap gap-3">
           {q ? (
@@ -97,7 +122,7 @@ export default async function SearchPage({
               post={{
                 slug: post.slug,
                 metadata: post.metadata,
-                readingTime: calculateReadingTime(post.content),
+                readingTime: post.readingTime,
               }}
             />
           ))}

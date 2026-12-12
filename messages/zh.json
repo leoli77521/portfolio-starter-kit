@@ -21,7 +21,8 @@
     "articles": "{count} 篇文章",
     "posts": "{count} 篇文章",
     "hubs": "{count} 个专题",
-    "readTime": "约 {minutes} 分钟阅读"
+    "readTime": "约 {minutes} 分钟阅读",
+    "aiAgents": "AI 智能体"
   },
   "Metadata": {
     "homeTitle": "ToLearn Blog | AI、搜索与现代 Web 实践",
@@ -44,7 +45,8 @@
     "explore": "探索",
     "browseLibrary": "浏览内容库",
     "focusTracks": "重点方向",
-    "startHere": "从这里开始"
+    "startHere": "从这里开始",
+    "aiAgentsTitle": "浏览 AI 编程智能体专题目录"
   },
   "LanguageSwitcher": {
     "label": "语言",
@@ -78,7 +80,8 @@
     "browse": "浏览",
     "collections": "集合",
     "company": "站点",
-    "copyright": "版权所有 {year} ToLearn。保留所有权利。"
+    "copyright": "版权所有 {year} ToLearn。保留所有权利。",
+    "privacySettings": "隐私和 Cookie 设置"
   },
   "Newsletter": {
     "label": "Newsletter",
@@ -190,7 +193,10 @@
     "noMatchKicker": "没有直接匹配",
     "noMatchTitle": "没有文章匹配“{query}”",
     "noMatchBody": "试试更短的短语、产品名称，或 AI agents、search、Next.js 等更宽泛主题。",
-    "browseAll": "浏览所有文章"
+    "browseAll": "浏览所有文章",
+    "inputLabel": "搜索关键词",
+    "inputPlaceholder": "搜索 AI 系统、编程智能体、技术 SEO...",
+    "submit": "搜索"
   },
   "NotFound": {
     "title": "404 - 页面未找到",
@@ -204,5 +210,24 @@
     "recent": "最新文章",
     "backHome": "返回首页",
     "browseAll": "浏览所有文章"
+  },
+  "Article": {
+    "published": "发布日期",
+    "readingTime": "预计阅读",
+    "wordCount": "字数统计",
+    "words": "{count} 字",
+    "topics": "主题标签",
+    "linkedTags": "{count} 个关联标签",
+    "articleBriefing": "文章导读",
+    "primaryAiTrack": "核心 AI 专题",
+    "continueThrough": "继续深入：{title}",
+    "openFullHub": "查看完整专题",
+    "sameTrack": "同专题推荐",
+    "readNext": "继续阅读",
+    "actionChecklist": "行动清单",
+    "implementationSteps": "实施步骤",
+    "step": "第 {index} 步",
+    "faqKicker": "常见问题",
+    "commonQuestions": "高频问答"
   }
 }

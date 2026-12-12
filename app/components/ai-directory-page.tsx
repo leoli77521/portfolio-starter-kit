@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { TrackedLink } from 'app/components/tracked-link'
-import { calculateReadingTime, getBlogPosts } from 'app/blog/utils'
+import { getBlogPosts } from 'app/blog/utils'
 import { PostCard } from 'app/components/post-card'
 import type { AiDirectoryConfig } from 'app/lib/ai-directories'
 import { baseUrl } from 'app/sitemap'
@@ -34,7 +34,7 @@ export function AiDirectoryPage({ config }: { config: AiDirectoryConfig }) {
     .filter((post) => !featuredPosts.some((featuredPost) => featuredPost.slug === post.slug))
     .slice(0, 6)
   const totalReadingTime = hubPosts.reduce(
-    (sum, post) => sum + calculateReadingTime(post.content),
+    (sum, post) => sum + post.readingTime,
     0
   )
 
@@ -230,7 +230,7 @@ export function AiDirectoryPage({ config }: { config: AiDirectoryConfig }) {
               post={{
                 slug: post.slug,
                 metadata: post.metadata,
-                readingTime: calculateReadingTime(post.content),
+                readingTime: post.readingTime,
               }}
             />
           ))}
@@ -258,7 +258,7 @@ export function AiDirectoryPage({ config }: { config: AiDirectoryConfig }) {
                 post={{
                   slug: post.slug,
                   metadata: post.metadata,
-                  readingTime: calculateReadingTime(post.content),
+                  readingTime: post.readingTime,
                 }}
               />
             ))}

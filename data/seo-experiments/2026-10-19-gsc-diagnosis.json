@@ -1,0 +1,2004 @@
+{
+  "schemaVersion": 2,
+  "observedAt": "2026-10-19",
+  "timezone": "America/Los_Angeles",
+  "property": "sc-domain:tolearn.blog",
+  "scope": "Google Search Console web-search impressions and clicks",
+  "status": "live-authenticated-review-complete",
+  "source": "authenticated Google Search Console UI through gstack headed Chrome",
+  "access": {
+    "browserAuthorizedByUser": true,
+    "livePropertyReadConfirmed": true,
+    "connector": "GSC Wizard refused reads due to subscription; the authorized browser source was used.",
+    "scope": "Read reports, URL Inspection and one live URL diagnostic; no indexing requests, fix validations, sitemap submissions or site changes."
+  },
+  "performance": {
+    "currentPeriod": {
+      "start": "2026-09-20",
+      "end": "2026-10-17"
+    },
+    "previousPeriod": {
+      "start": "2026-08-23",
+      "end": "2026-09-19"
+    },
+    "latestDisplayedDate": "2026-10-17",
+    "finalUIRead": {
+      "current": {
+        "clicks": 4,
+        "impressionsDisplay": "3.64K",
+        "impressionsApprox": 3640,
+        "ctrDisplay": "0.1%",
+        "position": 15.4
+      },
+      "previous": {
+        "clicks": 2,
+        "impressionsDisplay": "6.82K",
+        "impressionsApprox": 6820,
+        "ctrDisplay": "0%",
+        "position": 20.9
+      },
+      "sourceFile": "gsc-28d-comparison-final.json",
+      "lastUpdateDisplay": "6 hours ago"
+    },
+    "earlierUIRead": {
+      "currentImpressionsDisplay": "3.64K",
+      "previousImpressionsDisplay": "6.83K",
+      "sourceFile": "gsc-28d-comparison.json"
+    },
+    "note": "Headline impression counts are abbreviated UI values. The prior total changed slightly on reload; do not treat the rounded values as exact counts or infer exact additive page contributions.",
+    "latest7Days": {
+      "start": "2026-10-11",
+      "end": "2026-10-17",
+      "clicks": 0,
+      "impressions": 799,
+      "sourceFile": "gsc-28d-days.json"
+    },
+    "dailyPreview": {
+      "kind": "partial",
+      "note": "Ten latest displayed days, not all 28 days.",
+      "rows": [
+        {
+          "dateLabel": "Oct 17, 2026",
+          "clicks": 0,
+          "impressions": 85,
+          "position": 26
+        },
+        {
+          "dateLabel": "Oct 16, 2026",
+          "clicks": 0,
+          "impressions": 68,
+          "position": 23.3
+        },
+        {
+          "dateLabel": "Oct 15, 2026",
+          "clicks": 0,
+          "impressions": 84,
+          "position": 24.7
+        },
+        {
+          "dateLabel": "Oct 14, 2026",
+          "clicks": 0,
+          "impressions": 90,
+          "position": 22.5
+        },
+        {
+          "dateLabel": "Oct 13, 2026",
+          "clicks": 0,
+          "impressions": 116,
+          "position": 22.9
+        },
+        {
+          "dateLabel": "Oct 12, 2026",
+          "clicks": 0,
+          "impressions": 139,
+          "position": 13.9
+        },
+        {
+          "dateLabel": "Oct 11, 2026",
+          "clicks": 0,
+          "impressions": 217,
+          "position": 13.4
+        },
+        {
+          "dateLabel": "Oct 10, 2026",
+          "clicks": 0,
+          "impressions": 188,
+          "position": 11.6
+        },
+        {
+          "dateLabel": "Oct 9, 2026",
+          "clicks": 1,
+          "impressions": 146,
+          "position": 13.1
+        },
+        {
+          "dateLabel": "Oct 8, 2026",
+          "clicks": 0,
+          "impressions": 167,
+          "position": 18.4
+        }
+      ]
+    },
+    "pages": {
+      "rowCount": 88,
+      "sourceFile": "gsc-28d-pages-all.json",
+      "rows": [
+        {
+          "url": "https://tolearn.blog/blog/ai-search-vs-traditional-search-reliability",
+          "current": {
+            "clicks": 1,
+            "impressions": 68,
+            "ctrDisplay": "1.5%",
+            "position": 12.9
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 17,
+            "ctrDisplay": "0%",
+            "position": 31.8
+          }
+        },
+        {
+          "url": "https://tolearn.blog/",
+          "current": {
+            "clicks": 1,
+            "impressions": 15,
+            "ctrDisplay": "6.7%",
+            "position": 12.3
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 27,
+            "ctrDisplay": "0%",
+            "position": 5.2
+          }
+        },
+        {
+          "url": "https://tolearn.blog/templates/mdx/fullstack-developer",
+          "current": {
+            "clicks": 1,
+            "impressions": 2,
+            "ctrDisplay": "50%",
+            "position": 2.5
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          }
+        },
+        {
+          "url": "https://tolearn.blog/pt/blog/claw-code-usage-guide",
+          "current": {
+            "clicks": 1,
+            "impressions": 1,
+            "ctrDisplay": "100%",
+            "position": 4
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+          "current": {
+            "clicks": 0,
+            "impressions": 1410,
+            "ctrDisplay": "0%",
+            "position": 8.5
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1576,
+            "ctrDisplay": "0%",
+            "position": 10.2
+          }
+        },
+        {
+          "url": "https://tolearn.blog/topics/seo-fundamentals",
+          "current": {
+            "clicks": 0,
+            "impressions": 1075,
+            "ctrDisplay": "0%",
+            "position": 21.9
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 4064,
+            "ctrDisplay": "0%",
+            "position": 20.8
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/ai-agent-tools-comparison-2026",
+          "current": {
+            "clicks": 0,
+            "impressions": 335,
+            "ctrDisplay": "0%",
+            "position": 6.1
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 113,
+            "ctrDisplay": "0%",
+            "position": 12
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/apple-m5-chip-ai-programming-revolution",
+          "current": {
+            "clicks": 0,
+            "impressions": 140,
+            "ctrDisplay": "0%",
+            "position": 8.2
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 28,
+            "ctrDisplay": "0%",
+            "position": 12.3
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/ai-chatbot-detection-methods-2025",
+          "current": {
+            "clicks": 0,
+            "impressions": 98,
+            "ctrDisplay": "0%",
+            "position": 22.9
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 149,
+            "ctrDisplay": "0%",
+            "position": 47.7
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/2026-04-02-claw-code-ai-coding-agent-architecture",
+          "current": {
+            "clicks": 0,
+            "impressions": 84,
+            "ctrDisplay": "0%",
+            "position": 14
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 116,
+            "ctrDisplay": "0%",
+            "position": 18.8
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/claw-code-usage-guide",
+          "current": {
+            "clicks": 0,
+            "impressions": 53,
+            "ctrDisplay": "0%",
+            "position": 23.7
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 52,
+            "ctrDisplay": "0%",
+            "position": 36.6
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/ai-epic-failures",
+          "current": {
+            "clicks": 0,
+            "impressions": 40,
+            "ctrDisplay": "0%",
+            "position": 58.1
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 54,
+            "ctrDisplay": "0%",
+            "position": 60.7
+          }
+        },
+        {
+          "url": "https://tolearn.blog/guides/seo-optimization-complete-guide",
+          "current": {
+            "clicks": 0,
+            "impressions": 40,
+            "ctrDisplay": "0%",
+            "position": 63.9
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 37,
+            "ctrDisplay": "0%",
+            "position": 49.6
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/emerging-ai-development-trends-2025",
+          "current": {
+            "clicks": 0,
+            "impressions": 33,
+            "ctrDisplay": "0%",
+            "position": 39.2
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/ai-benchmark-methodology",
+          "current": {
+            "clicks": 0,
+            "impressions": 32,
+            "ctrDisplay": "0%",
+            "position": 34.4
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 26,
+            "ctrDisplay": "0%",
+            "position": 36
+          }
+        },
+        {
+          "url": "https://tolearn.blog/about",
+          "current": {
+            "clicks": 0,
+            "impressions": 31,
+            "ctrDisplay": "0%",
+            "position": 7.2
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 22,
+            "ctrDisplay": "0%",
+            "position": 10.6
+          }
+        },
+        {
+          "url": "https://tolearn.blog/guides/nextjs-performance-optimization",
+          "current": {
+            "clicks": 0,
+            "impressions": 26,
+            "ctrDisplay": "0%",
+            "position": 18
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 160,
+            "ctrDisplay": "0%",
+            "position": 63.7
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/2026-03-09-gpt-5-4-codex-agent-stack",
+          "current": {
+            "clicks": 0,
+            "impressions": 20,
+            "ctrDisplay": "0%",
+            "position": 6.1
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 15,
+            "ctrDisplay": "0%",
+            "position": 19.3
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/ai-detectors-flag-declaration-independence",
+          "current": {
+            "clicks": 0,
+            "impressions": 19,
+            "ctrDisplay": "0%",
+            "position": 21.2
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 14,
+            "ctrDisplay": "0%",
+            "position": 21.4
+          }
+        },
+        {
+          "url": "https://tolearn.blog/guides/building-ai-agents-with-langchain",
+          "current": {
+            "clicks": 0,
+            "impressions": 19,
+            "ctrDisplay": "0%",
+            "position": 51
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 57,
+            "ctrDisplay": "0%",
+            "position": 62.5
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/2026-04-02-tooling-permissions-mcp-coding-agents",
+          "current": {
+            "clicks": 0,
+            "impressions": 18,
+            "ctrDisplay": "0%",
+            "position": 41.6
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 13,
+            "ctrDisplay": "0%",
+            "position": 53.1
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/2026-04-02-clean-room-rewrites-parity-audits-ai-agents",
+          "current": {
+            "clicks": 0,
+            "impressions": 11,
+            "ctrDisplay": "0%",
+            "position": 9.6
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 11,
+            "ctrDisplay": "0%",
+            "position": 12.5
+          }
+        },
+        {
+          "url": "https://tolearn.blog/templates/tailwindcss/backend-developer",
+          "current": {
+            "clicks": 0,
+            "impressions": 9,
+            "ctrDisplay": "0%",
+            "position": 17.6
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 17,
+            "ctrDisplay": "0%",
+            "position": 44.4
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/2026-04-02-rust-python-ai-agent-runtime-architecture",
+          "current": {
+            "clicks": 0,
+            "impressions": 9,
+            "ctrDisplay": "0%",
+            "position": 22.3
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 11,
+            "ctrDisplay": "0%",
+            "position": 40.5
+          }
+        },
+        {
+          "url": "https://tolearn.blog/topics/ai-development-guide",
+          "current": {
+            "clicks": 0,
+            "impressions": 8,
+            "ctrDisplay": "0%",
+            "position": 44
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 9,
+            "ctrDisplay": "0%",
+            "position": 26.8
+          }
+        },
+        {
+          "url": "https://tolearn.blog/guides",
+          "current": {
+            "clicks": 0,
+            "impressions": 7,
+            "ctrDisplay": "0%",
+            "position": 12.6
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 24,
+            "ctrDisplay": "0%",
+            "position": 5
+          }
+        },
+        {
+          "url": "https://tolearn.blog/tags",
+          "current": {
+            "clicks": 0,
+            "impressions": 7,
+            "ctrDisplay": "0%",
+            "position": 40.4
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 16,
+            "ctrDisplay": "0%",
+            "position": 55.2
+          }
+        },
+        {
+          "url": "https://tolearn.blog/categories/ai-technology",
+          "current": {
+            "clicks": 0,
+            "impressions": 6,
+            "ctrDisplay": "0%",
+            "position": 8
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 18,
+            "ctrDisplay": "0%",
+            "position": 6.9
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog",
+          "current": {
+            "clicks": 0,
+            "impressions": 5,
+            "ctrDisplay": "0%",
+            "position": 7.4
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 33,
+            "ctrDisplay": "0%",
+            "position": 51.3
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/2026-04-02-hooks-plugins-sessions-ai-agents",
+          "current": {
+            "clicks": 0,
+            "impressions": 4,
+            "ctrDisplay": "0%",
+            "position": 7.5
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 8,
+            "ctrDisplay": "0%",
+            "position": 42.4
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/claude-ai-now-executes-code",
+          "current": {
+            "clicks": 0,
+            "impressions": 4,
+            "ctrDisplay": "0%",
+            "position": 8.5
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 11,
+            "ctrDisplay": "0%",
+            "position": 9.6
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/ai-chatbot-detection-methods-2025#how-to-detect-ai-bots-quickly",
+          "current": {
+            "clicks": 0,
+            "impressions": 4,
+            "ctrDisplay": "0%",
+            "position": 9
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/ai-chatbot-detection-methods-2025#how-to-detect-ai-bots-without-overclaiming",
+          "current": {
+            "clicks": 0,
+            "impressions": 4,
+            "ctrDisplay": "0%",
+            "position": 9
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          }
+        },
+        {
+          "url": "https://tolearn.blog/topics",
+          "current": {
+            "clicks": 0,
+            "impressions": 4,
+            "ctrDisplay": "0%",
+            "position": 21.5
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 6,
+            "ctrDisplay": "0%",
+            "position": 32
+          }
+        },
+        {
+          "url": "https://tolearn.blog/templates",
+          "current": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 2
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 4,
+            "ctrDisplay": "0%",
+            "position": 4
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/ai-detection-evaluation-guide",
+          "current": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 5.7
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 6,
+            "ctrDisplay": "0%",
+            "position": 28.8
+          }
+        },
+        {
+          "url": "https://tolearn.blog/fr/blog/ai-chatbot-detection-methods-2025",
+          "current": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 6.3
+          },
+          "previous": {
+            "clicks": 2,
+            "impressions": 7,
+            "ctrDisplay": "28.6%",
+            "position": 6.9
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/2026-03-10-google-gemini-phone-layer",
+          "current": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 7
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          }
+        },
+        {
+          "url": "https://tolearn.blog/contact",
+          "current": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 7.3
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 10
+          }
+        },
+        {
+          "url": "https://tolearn.blog/terms",
+          "current": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 8
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 9
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/verbose-ai-beats-fast-ai-moonshot-k2",
+          "current": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 9.3
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 7,
+            "ctrDisplay": "0%",
+            "position": 29.1
+          }
+        },
+        {
+          "url": "https://tolearn.blog/privacy",
+          "current": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 10
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 11
+          }
+        },
+        {
+          "url": "https://tolearn.blog/de/blog/llm-coding-benchmark-comparison-2026",
+          "current": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 4
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 8,
+            "ctrDisplay": "0%",
+            "position": 10.4
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/2026-08-21-deepseek-harness-open-source",
+          "current": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 5.5
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 14,
+            "ctrDisplay": "0%",
+            "position": 17.2
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/spaces-vs-tabs",
+          "current": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 8.5
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 15,
+            "ctrDisplay": "0%",
+            "position": 44.6
+          }
+        },
+        {
+          "url": "https://tolearn.blog/zh/blog/ai-chatbot-detection-methods-2025",
+          "current": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 15.5
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 13.5
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/seo-optimization-guide",
+          "current": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 50.5
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 73,
+            "ctrDisplay": "0%",
+            "position": 41.6
+          }
+        },
+        {
+          "url": "https://tolearn.blog/ai-tools",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 1
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 14
+          }
+        },
+        {
+          "url": "https://tolearn.blog/tags/azure-ai-foundry",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 1
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 26
+          }
+        },
+        {
+          "url": "https://tolearn.blog/th/blog/claw-code-usage-guide",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 1
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 81
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/2026-03-26-ai-war-wont-be-won-on-benchmarks-itll-be-won-in-distribution",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 7
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 2
+          }
+        },
+        {
+          "url": "https://tolearn.blog/templates/react/frontend-developer",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 7
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 4,
+            "ctrDisplay": "0%",
+            "position": 13.3
+          }
+        },
+        {
+          "url": "https://tolearn.blog/de/blog/spaces-vs-tabs",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 8
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          }
+        },
+        {
+          "url": "https://tolearn.blog/fr/blog/claude-ai-now-executes-code",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 8
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 5
+          }
+        },
+        {
+          "url": "https://tolearn.blog/zh/blog/2026-03-15-microsoft-agent-365-control-plane",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 8
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 9
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/2026-03-15-microsoft-agent-365-control-plane",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 9
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 14,
+            "ctrDisplay": "0%",
+            "position": 6.6
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/2026-08-01-eu-ai-act-transparency-rules-builders",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 9
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 4,
+            "ctrDisplay": "0%",
+            "position": 9.5
+          }
+        },
+        {
+          "url": "https://tolearn.blog/th/blog/ai-chatbot-detection-methods-2025",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 9
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 10,
+            "ctrDisplay": "0%",
+            "position": 6.8
+          }
+        },
+        {
+          "url": "https://tolearn.blog/zh/blog/2026-04-02-hooks-plugins-sessions-ai-agents",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 9
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          }
+        },
+        {
+          "url": "https://tolearn.blog/de/blog/2026-04-02-tooling-permissions-mcp-coding-agents",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 10
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 2
+          }
+        },
+        {
+          "url": "https://tolearn.blog/fr/blog/ai-detection-evaluation-guide",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 17
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 85
+          }
+        },
+        {
+          "url": "https://tolearn.blog/categories/technology",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 20
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 35.5
+          }
+        },
+        {
+          "url": "https://tolearn.blog/de/blog/ai-benchmark-methodology",
+          "current": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 29
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 10
+          }
+        },
+        {
+          "url": "https://tolearn.blog/th/blog/ai-search-vs-traditional-search-reliability",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 10,
+            "ctrDisplay": "0%",
+            "position": 12.3
+          }
+        },
+        {
+          "url": "https://tolearn.blog/topics/ai-coding-agent-stack",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 6,
+            "ctrDisplay": "0%",
+            "position": 6.2
+          }
+        },
+        {
+          "url": "https://tolearn.blog/templates/react/software-engineer",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 4,
+            "ctrDisplay": "0%",
+            "position": 8.8
+          }
+        },
+        {
+          "url": "https://tolearn.blog/th/blog/2025-12-27-geo-explained-for-practitioners",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 8.3
+          }
+        },
+        {
+          "url": "https://tolearn.blog/zh/blog/mcp-model-context-protocol-guide",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 12.7
+          }
+        },
+        {
+          "url": "https://tolearn.blog/categories/web-development",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 3,
+            "ctrDisplay": "0%",
+            "position": 61
+          }
+        },
+        {
+          "url": "https://tolearn.blog/zh/blog/2025-08-15-ai-content-pipeline-seo",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 6.5
+          }
+        },
+        {
+          "url": "https://tolearn.blog/th/blog/ai-revolution-finance",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 7
+          }
+        },
+        {
+          "url": "https://tolearn.blog/pt/blog/ai-chatbot-detection-methods-2025",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 10
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/gpt-5-for-coding",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 37
+          }
+        },
+        {
+          "url": "https://tolearn.blog/categories/seo-and-marketing",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 2,
+            "ctrDisplay": "0%",
+            "position": 41
+          }
+        },
+        {
+          "url": "https://tolearn.blog/topics/ai-search-geo",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 1
+          }
+        },
+        {
+          "url": "https://tolearn.blog/de/blog/ai-detectors-flag-declaration-independence",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 6
+          }
+        },
+        {
+          "url": "https://tolearn.blog/th/blog/2026-08-01-eu-ai-act-transparency-rules-builders",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 6
+          }
+        },
+        {
+          "url": "https://tolearn.blog/topics/enterprise-ai-governance",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 6
+          }
+        },
+        {
+          "url": "https://tolearn.blog/zh/blog/2026-08-01-eu-ai-act-transparency-rules-builders",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 7
+          }
+        },
+        {
+          "url": "https://tolearn.blog/templates/tailwindcss/frontend-developer",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 8
+          }
+        },
+        {
+          "url": "https://tolearn.blog/fr/blog/ai-epic-failures",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 9
+          }
+        },
+        {
+          "url": "https://tolearn.blog/fr/categories",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 9
+          }
+        },
+        {
+          "url": "https://tolearn.blog/th/blog/gpt-5-for-coding",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 9
+          }
+        },
+        {
+          "url": "https://tolearn.blog/solutions/responsive-design",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 17
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/agentic-ai-revolution-2025",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 29
+          }
+        },
+        {
+          "url": "https://tolearn.blog/de/blog/emerging-ai-development-trends-2025",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 36
+          }
+        },
+        {
+          "url": "https://tolearn.blog/zh/blog/2026-03-09-gpt-5-4-codex-agent-stack",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 45
+          }
+        },
+        {
+          "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+          "current": {
+            "clicks": 0,
+            "impressions": 0,
+            "ctrDisplay": "0%",
+            "position": 0
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 1,
+            "ctrDisplay": "0%",
+            "position": 91
+          }
+        }
+      ]
+    },
+    "queries": {
+      "kind": "partial",
+      "rowCount": 10,
+      "note": "First ten displayed query rows. Anonymized queries are excluded by Google; query-row clicks need not equal property clicks.",
+      "sourceFile": "gsc-28d-queries.json",
+      "rows": [
+        {
+          "query": "seo fundamentals",
+          "current": {
+            "clicks": 0,
+            "impressions": 476,
+            "position": 21.1
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 2283,
+            "position": 21.3
+          }
+        },
+        {
+          "query": "llm benchmark scores 2026 coding math reasoning comparison",
+          "current": {
+            "clicks": 0,
+            "impressions": 92,
+            "position": 8.9
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 355,
+            "position": 8.7
+          }
+        },
+        {
+          "query": "seo fundamentals google guide",
+          "current": {
+            "clicks": 0,
+            "impressions": 89,
+            "position": 17.5
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 185,
+            "position": 16.3
+          }
+        },
+        {
+          "query": "fundamentals of seo",
+          "current": {
+            "clicks": 0,
+            "impressions": 82,
+            "position": 22
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 825,
+            "position": 22.3
+          }
+        },
+        {
+          "query": "google seo fundamentals",
+          "current": {
+            "clicks": 0,
+            "impressions": 71,
+            "position": 15
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 91,
+            "position": 14.3
+          }
+        },
+        {
+          "query": "google seo basics",
+          "current": {
+            "clicks": 0,
+            "impressions": 46,
+            "position": 26.6
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 127,
+            "position": 25.5
+          }
+        },
+        {
+          "query": "claw code",
+          "current": {
+            "clicks": 0,
+            "impressions": 36,
+            "position": 22.1
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 49,
+            "position": 22.2
+          }
+        },
+        {
+          "query": "seo fundamentals & concepts",
+          "current": {
+            "clicks": 0,
+            "impressions": 32,
+            "position": 24.3
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 48,
+            "position": 26.9
+          }
+        },
+        {
+          "query": "llm coding benchmarks",
+          "current": {
+            "clicks": 0,
+            "impressions": 30,
+            "position": 27.1
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 12,
+            "position": 37.9
+          }
+        },
+        {
+          "query": "tolearn",
+          "current": {
+            "clicks": 0,
+            "impressions": 29,
+            "position": 7.2
+          },
+          "previous": {
+            "clicks": 0,
+            "impressions": 21,
+            "position": 7.3
+          }
+        }
+      ]
+    }
+  },
+  "indexCoverage": {
+    "readOn": "2026-10-19",
+    "reportUpdatedOn": "2026-10-11",
+    "indexed": 69,
+    "notIndexed": 317,
+    "crawledNotIndexed": 188,
+    "discoveredNotIndexed": 36,
+    "explicitNoindex": 51,
+    "duplicateWithoutUserCanonical": {
+      "count": 17,
+      "validation": "failed",
+      "validationStarted": "2026-10-05",
+      "validationFailed": "2026-10-09"
+    },
+    "redirectErrors": 9,
+    "other4xx": 4,
+    "notFound": 5,
+    "note": "Counts cover all known URLs, including intentional language and utility exclusions; they do not count only English editorial failures.",
+    "sourceFile": "gsc-current-index.json"
+  },
+  "urlInspections": [
+    {
+      "url": "https://tolearn.blog/topics/seo-fundamentals",
+      "indexed": true,
+      "lastCrawl": "2026-09-15",
+      "userCanonical": "self",
+      "googleCanonical": "inspected URL",
+      "fetch": "successful",
+      "sourceFile": "gsc-seo-fundamentals-inspection.json"
+    },
+    {
+      "url": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+      "indexed": true,
+      "lastCrawl": "2026-10-05",
+      "userCanonical": "self",
+      "googleCanonical": "inspected URL",
+      "fetch": "successful",
+      "sourceFile": "gsc-benchmark-inspection.json"
+    },
+    {
+      "url": "https://tolearn.blog/blog/2026-08-21-deepseek-harness-open-source",
+      "indexed": true,
+      "sourceFile": "gsc-deepseek-inspection.json"
+    },
+    {
+      "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+      "indexed": false,
+      "lastCrawl": "2026-10-05",
+      "exclusion": "Duplicate without user-selected canonical",
+      "userCanonical": "None",
+      "googleCanonicalHost": "www.747live.bet",
+      "sourceFile": "gsc-ai-agents-inspection.json",
+      "liveTest": {
+        "testedOn": "2026-10-19",
+        "result": "URL is available to Google; page can be indexed",
+        "fetch": "successful",
+        "userCanonical": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+        "googleCanonical": "Only determined after indexing",
+        "sourceFile": "gsc-ai-agents-live-details.json",
+        "note": "Live availability does not mean indexed recovery. Stored crawled HTML was unavailable; no claim of confirmed hacking or of the historical cause is made."
+      }
+    }
+  ],
+  "manualActions": {
+    "result": "No issues detected",
+    "sourceFile": "gsc-manual-actions.json"
+  },
+  "securityIssues": {
+    "result": "No issues detected",
+    "sourceFile": "gsc-security-issues.json"
+  },
+  "earlierLocalEvidence": {
+    "performance": {
+      "source": "data/seo-experiments/2026-09-24-gsc-indexing-review.json",
+      "currentPeriod": "2026-08-26 to 2026-09-22",
+      "previousPeriod": "2026-07-29 to 2026-08-25",
+      "current": {
+        "clicks": 2,
+        "impressionsApprox": 6340,
+        "averagePosition": 20.4
+      },
+      "previous": {
+        "clicks": 6,
+        "impressionsApprox": 11900,
+        "averagePosition": 16.8
+      },
+      "siteImpressionsChangePercent": -46.72,
+      "benchmarkPageImpressionsChangePercent": -75.62
+    },
+    "index": {
+      "capturedOn": "2026-10-07",
+      "reportUpdatedOn": "2026-10-03",
+      "indexed": 87,
+      "notIndexed": 329,
+      "crawledNotIndexed": 160,
+      "discoveredNotIndexed": 70,
+      "explicitNoindex": 57,
+      "note": "Includes intentional exclusions and historical errors; not a count of broken English articles.",
+      "sources": [
+        ".local/google-audit-2026-10-07/resume-private.txt (only counts extracted locally)",
+        ".local/google-audit-2026-10-07/gsc-current-index.json"
+      ]
+    },
+    "availabilityHistory": [
+      {
+        "date": "2026-10-01",
+        "observation": "Cloudflare exceededCpu and HTTP 503 observed.",
+        "source": ".local/google-audit-2026-10-01/gsc-worker-summary.json"
+      },
+      {
+        "date": "2026-10-05",
+        "observation": "CPU limit 1000ms and article parsing caches deployed; 62 final-version sampled events all ok.",
+        "source": ".local/google-audit-2026-10-05/result-report.md"
+      },
+      {
+        "date": "2026-10-07",
+        "observation": "149 sitemap URLs passed; 45 final-version sampled events, maximum CPU 822ms, no exceededCpu/5xx.",
+        "source": ".local/google-audit-2026-10-07/final-verification-summary.json"
+      }
+    ],
+    "liveChecks": [
+      {
+        "path": "/robots.txt",
+        "status": 200,
+        "url": "https://tolearn.blog/robots.txt",
+        "redirected": false,
+        "durationMs": 294,
+        "type": "text/plain",
+        "headers": {
+          "server": "cloudflare",
+          "cf-cache-status": "HIT",
+          "x-robots-tag": null,
+          "cache-control": "public, max-age=0, must-revalidate",
+          "x-nextjs-cache": null
+        },
+        "body": "User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /_next/static/\nDisallow: /_next/image\nDisallow: /static/\nDisallow: *.json\nDisallow: /manifest.json\nDisallow: /_vercel/\nDisallow: /500\n\nUser-Agent: Googlebot\nAllow: /\nAllow: /blog/\nAllow: /guides/\nAllow: /rss\nAllow: /sitemap.xml\nDisallow: /api/\nDisallow: *.json\nCrawl-delay: 1\n\nUser-Agent: Bingbot\nAllow: /\nAllow: /blog/\nAllow: /guides/\nAllow: /rss\nAllow: /sitemap.xml\nDisallow: /api/\nDisallow: *.json\nCrawl-delay: 1\n\nUser-Agent: Slurp\nAllow: /\nDisallow: /api/\nDisallow: /_next/\nDisallow: /static/\nCrawl-delay: 2\n\nUser-Agent: DuckDuckBot\nAllow: /\nDisallow: /api/\nDisallow: /_next/\nDisallow: /static/\nCrawl-delay: 1\n\nUser-Agent: GPTBot\nUser-Agent: OAI-SearchBot\nUser-Agent: ClaudeBot\nUser-Agent: PerplexityBot\nUser-Agent: Google-Extended\nAllow: /\nAllow: /blog/\nAllow: /guides/\nAllow: /rss\nAllow: /sitemap.xml\nDisallow: /api/\nDisallow: /_next/\nDisallow: /static/\nDisallow: *.json\n\nUser-Agent: AhrefsBot\nUser-Agent: SemrushBot\nUser-Agent: DataForSeoBot\nAllow: /\nAllow: /blog/\nAllow: /guides/\nAllow: /templates/\nAllow: /solutions/\nAllow: /rss\nAllow: /sitemap.xml\nDisallow: /api/\nDisallow: /_next/\nDisallow: /static/\nDisallow: *.json\nCrawl-delay: 5\n\nUser-Agent: MJ12bot\nUser-Agent: DotBot\nUser-Agent: AspiegelBot\nUser-Agent: BLEXBot\nDisallow: /\n\nHost: tolearn.blog\nSitemap: https://tolearn.blog/sitemap.xml\nSitemap: https://tolearn.blog/sitemap/zh.xml\nSitemap: https://tolearn.blog/sitemap/de.xml\nSitemap: https://tolearn.blog/sitemap/fr.xml\nSitemap: https://tolearn.blog/sitemap/th.xml\nSitemap: https://tolearn.blog/sitemap/pt.xml\n",
+        "urlCount": 0
+      },
+      {
+        "path": "/sitemap.xml",
+        "status": 200,
+        "url": "https://tolearn.blog/sitemap.xml",
+        "redirected": false,
+        "durationMs": 469,
+        "type": "application/xml",
+        "headers": {
+          "server": "cloudflare",
+          "cf-cache-status": "MISS",
+          "x-robots-tag": null,
+          "cache-control": "public, max-age=0, must-revalidate",
+          "x-nextjs-cache": null
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url>\n<loc>https://tolearn.blog</loc>\n<lastmod>2026-08-21T00:00:00.000Z</lastmod>\n<changefreq>daily</changefreq>\n<priority>1</priority>\n</url>\n<url>\n<loc>https://tolearn.blog/blog</loc>\n<lastmod>2026-08-21T00:00:00.000Z</lastmod>\n<changefreq>daily</changefreq>\n<priority>0.9</priority>\n</url>\n<url>\n<loc>https://tolearn.blog/guides/getting-started-with-ai-development</loc>\n<lastmod>2026-09-04T00:00:00.000Z</lastmod>\n<changefreq>weekly</changefreq>\n<priority>0.85</priority>\n</url>\n<url>\n<loc>https://tolearn.blog/guides/seo-optimization-complete-guide</loc>\n<lastmod>2026-09-04T00:00:00.000Z</lastmod>\n<changefreq>weekly</changefreq>\n<priority>0.85</priority>\n</url>\n<url>\n<loc>https://tolearn.blog/guides/building-ai-agents-with-langchain</loc>\n<lastmod>2026-09-04T00:00:00.000Z</lastmod>\n<changefreq>weekly</changefreq>\n<priority>0.85</priority>\n</url>\n<url>\n<loc>https://tolearn.blog/guides/nextjs-performance-optimization</loc>\n<lastmod>2026-09-04T00:00:00.000Z</lastmod>\n<changefreq>weekly</changefreq>\n<priority>0.85</priority>\n</url>\n<url>\n<loc>https://tolearn.blog/about</loc>\n<lastmod>2026-08-20T00:00:00.000Z</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.8</priority>\n</url>\n<url>\n<loc>https://tolearn.blog/topics/ai-development-guide</loc>\n<lastmod>2026-09-04T00:00:00.000Z</lastmod>\n<changefreq>weekly</changefreq>\n<priority>0.8</priority>\n</url>\n<url>\n<loc>https://tolearn.blog/topics/seo-fundamentals</loc>\n<lastmod>2026-09-04T00:00:00.000Z</lastmod>\n<changefreq>weekly</changefreq>\n<priority>0.8</priority>\n</url>\n<url>\n<loc>https://tolearn.blog/topics/ai-tools-for-developers</loc>\n<lastmod>2026-09-04T00:00:00.000Z</lastmod>\n<changefreq>weekly</changefreq>\n<priority>0.8</",
+        "urlCount": 139
+      },
+      {
+        "path": "/sitemap/zh.xml",
+        "status": 200,
+        "url": "https://tolearn.blog/sitemap/zh.xml",
+        "redirected": false,
+        "durationMs": 667,
+        "type": "application/xml",
+        "headers": {
+          "server": "cloudflare",
+          "cf-cache-status": "HIT",
+          "x-robots-tag": null,
+          "cache-control": "public, max-age=0, must-revalidate",
+          "x-nextjs-cache": null
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://tolearn.blog/zh</loc>\n    <lastmod>2026-09-04T00:00:00.000Z</lastmod>\n  </url>\n  <url>\n    <loc>https://tolearn.blog/zh/blog</loc>\n    <lastmod>2026-09-04T00:00:00.000Z</lastmod>\n  </url>\n</urlset>",
+        "urlCount": 2
+      },
+      {
+        "path": "/api/seo-metrics",
+        "status": 200,
+        "url": "https://tolearn.blog/api/seo-metrics",
+        "redirected": false,
+        "durationMs": 588,
+        "type": "application/json",
+        "headers": {
+          "server": "cloudflare",
+          "cf-cache-status": null,
+          "x-robots-tag": null,
+          "cache-control": "no-store, max-age=0",
+          "x-nextjs-cache": "MISS"
+        },
+        "json": {
+          "updatedAt": "2026-08-21T03:14:22-07:00"
+        }
+      },
+      {
+        "path": "/topics/seo-fundamentals",
+        "status": 200,
+        "url": "https://tolearn.blog/topics/seo-fundamentals",
+        "redirected": false,
+        "durationMs": 381,
+        "type": "text/html; charset=utf-8",
+        "headers": {
+          "server": "cloudflare",
+          "cf-cache-status": null,
+          "x-robots-tag": null,
+          "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "x-nextjs-cache": null
+        },
+        "title": "SEO Fundamentals: 2026 Beginner Checklist | ToLearn Blog",
+        "robots": "index, follow",
+        "canonical": "https://tolearn.blog/topics/seo-fundamentals",
+        "h1": "SEO Fundamentals",
+        "error1102": false
+      },
+      {
+        "path": "/blog/llm-coding-benchmark-comparison-2026",
+        "status": 200,
+        "url": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+        "redirected": false,
+        "durationMs": 780,
+        "type": "text/html; charset=utf-8",
+        "headers": {
+          "server": "cloudflare",
+          "cf-cache-status": null,
+          "x-robots-tag": null,
+          "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "x-nextjs-cache": null
+        },
+        "title": "LLM Coding Benchmarks 2026: Scores | ToLearn Blog",
+        "robots": "index, follow, nocache",
+        "canonical": "https://tolearn.blog/blog/llm-coding-benchmark-comparison-2026",
+        "h1": "LLM Benchmark Scores 2026: Sources & Tradeoffs",
+        "error1102": false
+      },
+      {
+        "path": "/blog/2026-08-21-deepseek-harness-open-source",
+        "status": 200,
+        "url": "https://tolearn.blog/blog/2026-08-21-deepseek-harness-open-source",
+        "redirected": false,
+        "durationMs": 373,
+        "type": "text/html; charset=utf-8",
+        "headers": {
+          "server": "cloudflare",
+          "cf-cache-status": null,
+          "x-robots-tag": null,
+          "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "x-nextjs-cache": null
+        },
+        "title": "DeepSeek Harness Is Open Source | ToLearn Blog",
+        "robots": "index, follow, nocache",
+        "canonical": "https://tolearn.blog/blog/2026-08-21-deepseek-harness-open-source",
+        "h1": "DeepSeek Harness Is Open Source: What Developers Should Know",
+        "error1102": false
+      },
+      {
+        "path": "/th/blog/spaces-vs-tabs",
+        "status": 200,
+        "url": "https://tolearn.blog/th/blog/spaces-vs-tabs",
+        "redirected": false,
+        "durationMs": 626,
+        "type": "text/html; charset=utf-8",
+        "headers": {
+          "server": "cloudflare",
+          "cf-cache-status": null,
+          "x-robots-tag": null,
+          "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "x-nextjs-cache": null
+        },
+        "title": "Spaces vs Tabs 2025: คำแนะนำสำหรับนักพัฒนายุค | ToLearn Blog",
+        "robots": "noindex, follow, nocache",
+        "canonical": "https://tolearn.blog/th/blog/spaces-vs-tabs",
+        "h1": "Spaces vs Tabs 2025: คำแนะนำสำหรับนักพัฒนายุคใหม่",
+        "error1102": false
+      },
+      {
+        "path": "/tags/keyword-research",
+        "status": 200,
+        "url": "https://tolearn.blog/tags/keyword-research",
+        "redirected": false,
+        "durationMs": 444,
+        "type": "text/html; charset=utf-8",
+        "headers": {
+          "server": "cloudflare",
+          "cf-cache-status": null,
+          "x-robots-tag": null,
+          "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "x-nextjs-cache": null
+        },
+        "title": "Keyword Research | ToLearn Blog",
+        "robots": "noindex, follow",
+        "canonical": "https://tolearn.blog/tags/keyword-research",
+        "h1": "Keyword Research",
+        "error1102": false
+      },
+      {
+        "path": "/templates/nextjs/backend-developer",
+        "status": 200,
+        "url": "https://tolearn.blog/templates/nextjs/backend-developer",
+        "redirected": false,
+        "durationMs": 329,
+        "type": "text/html; charset=utf-8",
+        "headers": {
+          "server": "cloudflare",
+          "cf-cache-status": null,
+          "x-robots-tag": null,
+          "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+          "x-nextjs-cache": null
+        },
+        "title": "Next.js Portfolio Template for Backend | ToLearn Blog",
+        "robots": "noindex, follow",
+        "canonical": "https://tolearn.blog/templates/nextjs/backend-developer",
+        "h1": "Best Next.js portfolio template for Backend Developers",
+        "error1102": false
+      },
+      {
+        "path": "/th/blog/ai-agents-production-guide",
+        "status": 200,
+        "url": "https://tolearn.blog/th/blog/ai-agents-production-guide",
+        "redirected": false,
+        "title": "AI Agents Production 2025 | ToLearn Blog",
+        "robots": "noindex, follow, nocache",
+        "canonical": "https://tolearn.blog/th/blog/ai-agents-production-guide",
+        "error1102": false
+      },
+      {
+        "path": "/zh/blog/ai-agent-tools-comparison-2026",
+        "status": 200,
+        "url": "https://tolearn.blog/zh/blog/ai-agent-tools-comparison-2026",
+        "redirected": false,
+        "title": "2026 年 AI 代理工具比较指南 | ToLearn Blog",
+        "robots": "noindex, follow, nocache",
+        "canonical": "https://tolearn.blog/zh/blog/ai-agent-tools-comparison-2026",
+        "error1102": false
+      },
+      {
+        "path": "/pt/blog/2026-04-02-hooks-plugins-sessions-ai-agents",
+        "status": 200,
+        "url": "https://tolearn.blog/pt/blog/2026-04-02-hooks-plugins-sessions-ai-agents",
+        "redirected": false,
+        "title": "Ganchos, plug-ins e sessões em agentes de | ToLearn Blog",
+        "robots": "noindex, follow, nocache",
+        "canonical": "https://tolearn.blog/pt/blog/2026-04-02-hooks-plugins-sessions-ai-agents",
+        "error1102": false
+      },
+      {
+        "path": "/th/blog/ai-javascript-seo-blog",
+        "status": 200,
+        "url": "https://tolearn.blog/th/blog/ai-javascript-seo-blog",
+        "redirected": false,
+        "title": "AI JavaScript SEO: การเขียนอัตโนมัติ | ToLearn Blog",
+        "robots": "noindex, follow, nocache",
+        "canonical": "https://tolearn.blog/th/blog/ai-javascript-seo-blog",
+        "error1102": false
+      },
+      {
+        "path": "/de/blog/ai-generated-presentations",
+        "status": 200,
+        "url": "https://tolearn.blog/de/blog/ai-generated-presentations",
+        "redirected": false,
+        "title": "AI PowerPoint Generator 2025 | ToLearn Blog",
+        "robots": "noindex, follow, nocache",
+        "canonical": "https://tolearn.blog/de/blog/ai-generated-presentations",
+        "error1102": false
+      },
+      {
+        "path": "/fr/blog/2026-03-10-google-gemini-phone-layer",
+        "status": 200,
+        "url": "https://tolearn.blog/fr/blog/2026-03-10-google-gemini-phone-layer",
+        "redirected": false,
+        "title": "Google veut que Gemini fasse fonctionner | ToLearn Blog",
+        "robots": "noindex, follow, nocache",
+        "canonical": "https://tolearn.blog/fr/blog/2026-03-10-google-gemini-phone-layer",
+        "error1102": false
+      },
+      {
+        "path": "/blog/sora-2-azure-ai-generated-reality",
+        "status": 200,
+        "url": "https://tolearn.blog/blog/sora-2-azure-ai-generated-reality",
+        "redirected": false,
+        "title": "Sora 2 on Azure: Are We Ready | ToLearn Blog",
+        "robots": "index, follow, nocache",
+        "canonical": "https://tolearn.blog/blog/sora-2-azure-ai-generated-reality",
+        "error1102": false
+      },
+      {
+        "path": "/topics/ai-model-comparisons",
+        "status": 200,
+        "url": "https://tolearn.blog/ai-models",
+        "redirected": true,
+        "title": "AI Models and Benchmarks | ToLearn Blog",
+        "robots": "index, follow, nocache",
+        "canonical": "https://tolearn.blog/ai-models",
+        "error1102": false
+      }
+    ],
+    "content": {
+      "englishPosts": 47,
+      "latestEnglishArticleDate": "2026-08-21",
+      "daysSinceLatestEnglishArticle": 59,
+      "benchmarkNumbersLastReviewed": "2026-06-08",
+      "daysSinceNumbersReview": 133,
+      "pendingTranslationCount": 230,
+      "note": "No publication frequency ranking claim. Freshness matters here because the main comparison targets time-sensitive model scores."
+    }
+  },
+  "conclusions": {
+    "verified": [
+      "The latest seven displayed days have zero clicks but 799 impressions.",
+      "Latest 28-day impressions fell by about 47%, while clicks increased from 2 to 4 and aggregate average position improved.",
+      "SEO Fundamentals is the main observed page-level impression loss, from 4064 to 1075.",
+      "Benchmark has 1410 impressions and zero clicks, while its average position improved from 10.2 to 8.5.",
+      "Three sampled core English pages are indexed.",
+      "One sampled English article remains excluded with an unrelated external Google-selected canonical in the stored index record; its live test now identifies the correct self-canonical.",
+      "No manual action or security issue is shown in the relevant GSC reports."
+    ],
+    "unresolved": [
+      "Why impressions on the stable-ranking SEO queries contracted; GSC alone does not distinguish demand, presentation, geographic mix and coverage causes.",
+      "Why Google previously selected the unrelated canonical and whether the next index processing will resolve it.",
+      "The degree to which earlier CPU failures affected actual Googlebot crawling."
+    ]
+  }
+}

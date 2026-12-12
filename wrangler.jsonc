@@ -6,6 +6,7 @@
   "main": "cloudflare-worker.js",
   "compatibility_date": "2026-09-24",
   "compatibility_flags": ["nodejs_compat"],
+  "limits": {"cpu_ms": 1000},
   "triggers": {"crons": ["0 9 * * *"]},
   "routes": [
     {"pattern": "tolearn.blog/*", "zone_name": "tolearn.blog"},
@@ -15,5 +16,8 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "observability": {"enabled": true}
+  "observability": {
+    "enabled": true,
+    "traces": {"enabled": true}
+  }
 }

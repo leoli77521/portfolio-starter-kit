@@ -1,4 +1,4 @@
-import { localizePath } from 'app/lib/i18n-paths'
+import { isUntranslatedStaticPath, localizePath } from 'app/lib/i18n-paths'
 import { getArticlePath, isPostTranslationReviewed } from 'app/lib/blog-i18n'
 import { getBlogPosts } from 'app/blog/utils'
 import { baseUrl } from 'app/lib/constants'
@@ -43,10 +43,12 @@ export function buildLocalizedSitemap(locale: string) {
         new Date(left.metadata.updatedAt || left.metadata.publishedAt).getTime()
     )
 
-  const staticEntries = localizedStaticPaths.map((pathname) => ({
-    loc: `${baseUrl}${localizePath(pathname, locale) === '/' ? '' : localizePath(pathname, locale)}`,
-    lastmod: STATIC_LAST_MODIFIED,
-  }))
+  const staticEntries = localizedStaticPaths
+    .filter((pathname) => !isUntranslatedStaticPath(pathname))
+    .map((pathname) => ({
+      loc: `${baseUrl}${localizePath(pathname, locale) === '/' ? '' : localizePath(pathname, locale)}`,
+      lastmod: STATIC_LAST_MODIFIED,
+    }))
   const articleEntries = posts.map((post) => ({
     loc: `${baseUrl}${getArticlePath(post.slug, locale)}`,
     lastmod: safeIsoDate(post.metadata.updatedAt || post.metadata.publishedAt),

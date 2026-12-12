@@ -1,0 +1,85 @@
+{
+  "url": "https://tolearn.blog/blog/from-chatbots-to-ai-agents-quiet-revolution",
+  "tcf": {
+    "success": true,
+    "gdprApplies": false
+  },
+  "consentDataReady": true,
+  "eligible": true,
+  "consent": {
+    "analytics_storage": "denied",
+    "ad_storage": "denied",
+    "ad_user_data": "denied",
+    "ad_personalization": "denied"
+  },
+  "fundingChoices": {
+    "adStoragePurposeConsentStatus": 3,
+    "adUserDataPurposeConsentStatus": 3,
+    "adPersonalizationPurposeConsentStatus": 3,
+    "analyticsStoragePurposeConsentStatus": 4
+  },
+  "sdk": "object",
+  "meta": "ca-pub-8944496077703633",
+  "consentMessageVisible": false,
+  "units": [
+    {
+      "slot": "5086618750",
+      "status": "done",
+      "fill": "unfilled",
+      "layout": "in-article"
+    },
+    {
+      "status": "done",
+      "fill": "unfilled"
+    }
+  ],
+  "adResources": [
+    {
+      "host": "pagead2.googlesyndication.com",
+      "path": "/pagead/js/lidar.js"
+    },
+    {
+      "host": "pagead2.googlesyndication.com",
+      "path": "/pagead/js/adsbygoogle.js"
+    },
+    {
+      "host": "pagead2.googlesyndication.com",
+      "path": "/pagead/managed/js/adsense/m202610200101/show_ads_impl.js"
+    },
+    {
+      "host": "pagead2.googlesyndication.com",
+      "path": "/pagead/gen_204"
+    },
+    {
+      "host": "googleads.g.doubleclick.net",
+      "path": "/pagead/html/r20261023/r20190131/zrt_lookup.html"
+    },
+    {
+      "host": "googleads.g.doubleclick.net",
+      "path": "/pagead/ads"
+    },
+    {
+      "host": "pagead2.googlesyndication.com",
+      "path": "/pagead/gen_204"
+    },
+    {
+      "host": "googleads.g.doubleclick.net",
+      "path": "/pagead/ads"
+    },
+    {
+      "host": "pagead2.googlesyndication.com",
+      "path": "/pagead/ping"
+    }
+  ],
+  "homepage": {
+    "status": 200,
+    "meta": [
+      "<meta name=\"google-adsense-account\" content=\"ca-pub-8944496077703633\"/>"
+    ]
+  },
+  "adsTxt": {
+    "status": 200,
+    "type": "text/plain",
+    "body": "google.com, pub-8944496077703633, DIRECT, f08c47fec0942fa0"
+  }
+}

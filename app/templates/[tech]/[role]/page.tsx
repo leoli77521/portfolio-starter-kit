@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import pseoData from '@/data/pseo_data.json'
-import { calculateReadingTime } from 'app/blog/utils'
 import { PostCard } from 'app/components/post-card'
 import { findRelevantGuides, findRelevantPosts, findRelevantTopicHubs } from 'app/lib/pseo-content'
 import { baseUrl } from 'app/sitemap'
@@ -482,7 +481,7 @@ export default function TechRoleTemplatePage({ params }: PageProps) {
                   </h2>
                 </div>
                 <p className="max-w-xl text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                  These guides add implementation depth that makes the template page feel more actionable.
+                  Walk through architecture checklists and hands-on setup guides paired with this stack.
                 </p>
               </div>
 
@@ -519,7 +518,7 @@ export default function TechRoleTemplatePage({ params }: PageProps) {
                   </h2>
                 </div>
                 <p className="max-w-xl text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-                  These hubs connect the landing page to broader themes so the template route behaves more like part of a learning cluster.
+                  Continue into curated engineering tracks covering architecture, AI workflows, and technical SEO.
                 </p>
               </div>
 
@@ -564,7 +563,7 @@ export default function TechRoleTemplatePage({ params }: PageProps) {
                     post={{
                       slug: post.slug,
                       metadata: post.metadata,
-                      readingTime: calculateReadingTime(post.content),
+                      readingTime: post.readingTime,
                     }}
                   />
                 ))}

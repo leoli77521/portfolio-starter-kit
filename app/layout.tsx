@@ -2,8 +2,6 @@ import './global.css'
 import type { Metadata, Viewport } from 'next'
 import { geistMono, geistSans } from './fonts'
 import { Navbar } from './components/nav'
-import { Analytics } from '@vercel/analytics/react'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import Footer from './components/footer'
@@ -32,6 +30,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'Metadata' })
   const title = t('homeTitle')
   const description = t('rootDescription')
+  const configuredAdSenseId = process.env.NEXT_PUBLIC_ADSENSE_ID?.trim() || ''
+  const adSenseClient = configuredAdSenseId.startsWith('ca-')
+    ? configuredAdSenseId
+    : `ca-${configuredAdSenseId}`
 
   return {
     metadataBase: new URL(baseUrl),
@@ -64,7 +66,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       images: [
         {
-          url: `${baseUrl}/og`,
+          url: `${baseUrl}/og/default.png`,
           width: 1200,
           height: 630,
           alt: 'ToLearn Blog homepage preview',
@@ -75,12 +77,11 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: [`${baseUrl}/og`],
+      images: [`${baseUrl}/og/default.png`],
     },
     robots: {
       index: true,
       follow: true,
-      nocache: true,
       googleBot: {
         index: true,
         follow: true,
@@ -96,6 +97,10 @@ export async function generateMetadata(): Promise<Metadata> {
     verification: {
       google: process.env.GOOGLE_SITE_VERIFICATION,
     },
+    // Keep account verification in server-rendered HTML, even before ad consent.
+    other: /^ca-pub-\d+$/.test(adSenseClient)
+      ? { 'google-adsense-account': adSenseClient }
+      : {},
     category: 'technology',
     manifest: '/manifest.json',
   }
@@ -130,7 +135,7 @@ export default async function RootLayout({
         <meta name="apple-mobile-web-app-title" content="ToLearn Blog" />
         <meta name="theme-color" content="#fafafa" />
 
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
 
@@ -153,14 +158,14 @@ export default async function RootLayout({
           <GooglePrivacyMessage />
           <GoogleAnalytics />
           <WebVitals />
-          <main id="main-content" className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0" role="main">
+          <div className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
             <Navbar />
-            {children}
+            <main id="main-content" tabIndex={-1} className="flex-auto min-w-0 focus:outline-none">
+              {children}
+            </main>
             <Footer />
-            <Analytics />
-            <SpeedInsights />
             <GoogleAdSense />
-          </main>
+          </div>
         </NextIntlClientProvider>
       </body>
     </html>

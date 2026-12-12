@@ -1,5 +1,4 @@
 const createNextIntlPlugin = require('next-intl/plugin')
-const {getLegacyBlogRedirects} = require('./app/lib/legacy-blog-redirects')
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
 
@@ -44,15 +43,6 @@ const nextConfig = {
         {key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()'},
       ],
     }]
-  },
-  redirects: async () => {
-    return [
-      {source: '/sitemap', destination: '/sitemap.xml', permanent: true},
-      {source: '/index.html', destination: '/', permanent: true},
-      {source: '/index.php', destination: '/', permanent: true},
-      {source: '/index.htm', destination: '/', permanent: true},
-      ...getLegacyBlogRedirects(),
-    ]
   },
 }
 

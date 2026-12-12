@@ -202,7 +202,10 @@ test('Worker edge-caches public HTML pages across tracking queries and bypasses 
   const {worker, calls} = loadWorker(
     () => new Response('<html><body>Hello</body></html>', {
       status: 200,
-      headers: {'Content-Type': 'text/html; charset=utf-8'},
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'private, no-cache, no-store, max-age=0, must-revalidate',
+      },
     }),
     {caches: mockCaches}
   )

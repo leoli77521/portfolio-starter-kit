@@ -61,8 +61,6 @@ function buildEdgeCacheKey(request, url) {
 function isCacheableHtmlResponse(response) {
   if (response.status !== 200) return false
   if (response.headers.get('set-cookie')) return false
-  const cacheControl = (response.headers.get('cache-control') || '').toLowerCase()
-  if (cacheControl.includes('private') || cacheControl.includes('no-store')) return false
   const contentType = (response.headers.get('content-type') || '').toLowerCase()
   return contentType.includes('text/html')
 }

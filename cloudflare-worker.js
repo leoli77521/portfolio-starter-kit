@@ -87,6 +87,23 @@ export default {
       shouldRedirect = true
     }
 
+    // Block OpenNext's dev-only /cdn-cgi/image proxy (raw or percent-encoded)
+    // before delegating to the adapter, neutralizing path-normalization SSRF
+    // while images.unoptimized is enabled in Next.js.
+    let decodedPath = normalizedPath
+    try {
+      decodedPath = decodeURIComponent(normalizedPath)
+    } catch {
+      // Ignore malformed escapes; still check raw normalizedPath below.
+    }
+    const normalizedDecodedPath = decodedPath.replace(/[\\/]+/g, '/')
+    if (
+      normalizedPath.toLowerCase().includes('/cdn-cgi/image') ||
+      normalizedDecodedPath.toLowerCase().includes('/cdn-cgi/image')
+    ) {
+      return new Response('Not Found', { status: 404 })
+    }
+
     if (shouldRedirect) {
       return Response.redirect(url, 308)
     }

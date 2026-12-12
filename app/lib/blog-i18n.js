@@ -21,9 +21,13 @@ function normalizeSlug(value) {
 
 // The generated bundle is immutable until the next build. Rebuilding this map
 // for every locale check turns a single article render into quadratic work.
+const sourceFiles = metadataBundle.sourceFiles || {}
 const sourcePostMap = new Map(
-  Object.keys(metadataBundle.sources)
-    .map((slug) => [createCleanSlug(slug), path.join(blogPostsDirectory, `${slug}.mdx`)])
+  Object.keys(metadataBundle.sources).map((slug) => {
+    const cleanSlug = createCleanSlug(slug)
+    const rawFileBase = sourceFiles[cleanSlug] || slug
+    return [cleanSlug, path.join(blogPostsDirectory, `${rawFileBase}.mdx`)]
+  })
 )
 
 function getPostSourcePath(slug) {

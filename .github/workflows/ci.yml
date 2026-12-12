@@ -29,14 +29,20 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: TypeScript type check
-        run: pnpm typecheck
+      - name: Prepare generated i18n, MDX, OG, and search artifacts
+        run: pnpm prepare:i18n
 
-      - name: Run unit & SEO regression tests
-        run: pnpm test
+      - name: TypeScript type check
+        run: pnpm exec tsc --noEmit
+
+      - name: Run unit, SEO, security, and MDX completeness tests
+        run: node --test scripts/*.test.js
+
+      - name: Audit blog translations
+        run: pnpm audit:i18n
 
       - name: Build Cloudflare OpenNext bundle
-        run: pnpm cf:build
+        run: pnpm exec opennextjs-cloudflare build && node scripts/copy-cloudflare-static.js
 
       - name: Enforce Worker bundle size budget
         run: pnpm audit:bundle

@@ -239,3 +239,17 @@ test('Worker edge-caches public HTML pages across tracking queries and bypasses 
   await worker.fetch(new Request('https://tolearn.blog/search?q=agents'), {}, ctx)
   assert.equal(calls.length, 3)
 })
+
+test('Worker blocks /cdn-cgi/image SSRF attempts including encoded bypasses before OpenNext', async () => {
+  const {worker, calls} = loadWorker()
+  for (const pathname of [
+    '/cdn-cgi/image/width=100/https://example.com/secret',
+    '/%63dn-cgi/image/width=100/https://example.com/secret',
+    '/cdn-cgi//image/width=100/https://example.com/secret',
+    '/prefix/cdn-cgi/image/width=100/https://example.com/secret',
+  ]) {
+    const res = await worker.fetch(new Request(`https://tolearn.blog${pathname}`), {}, {})
+    assert.equal(res.status, 404, pathname)
+  }
+  assert.equal(calls.length, 0, 'SSRF probe must never reach the OpenNext adapter')
+})

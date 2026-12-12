@@ -10,18 +10,19 @@ const {
 
 const root = path.join(process.cwd(), 'app', 'blog')
 
-function readMdx(directory, normalizeKeys = false) {
-  if (!fs.existsSync(directory)) return {}
-  return Object.fromEntries(
-    fs.readdirSync(directory)
-      .filter((file) => file.endsWith('.mdx'))
-      .sort()
-      .map((file) => {
-        const rawSlug = file.slice(0, -4)
-        const key = normalizeKeys ? createCleanSlug(rawSlug) : rawSlug
-        return [key, fs.readFileSync(path.join(directory, file), 'utf8')]
-      })
-  )
+function readMdxWithSourceFiles(directory, normalizeKeys = false) {
+  if (!fs.existsSync(directory)) return {posts: {}, sourceFiles: {}}
+  const posts = {}
+  const sourceFiles = {}
+  for (const file of fs.readdirSync(directory).filter((item) => item.endsWith('.mdx')).sort()) {
+    const rawSlug = file.slice(0, -4)
+    const key = normalizeKeys ? createCleanSlug(rawSlug) : rawSlug
+    posts[key] = fs.readFileSync(path.join(directory, file), 'utf8')
+    if (normalizeKeys) {
+      sourceFiles[key] = rawSlug
+    }
+  }
+  return {posts, sourceFiles}
 }
 
 function parseTagList(value) {
@@ -112,17 +113,19 @@ function buildIndexEntry(raw, includeAuditFields = false) {
   return entry
 }
 
+const sourceData = readMdxWithSourceFiles(path.join(root, 'posts'), true)
 const bundle = {
-  sources: readMdx(path.join(root, 'posts'), true),
+  sources: sourceData.posts,
   translations: Object.fromEntries(
     locales.filter((locale) => locale !== defaultLocale)
-      .map((locale) => [locale, readMdx(path.join(root, 'translations', locale), false)])
+      .map((locale) => [locale, readMdxWithSourceFiles(path.join(root, 'translations', locale), false).posts])
   ),
 }
 
 const libraryDirectory = path.join(root, '..', 'lib')
 
 const metadata = {
+  sourceFiles: sourceData.sourceFiles,
   sources: Object.fromEntries(
     Object.entries(bundle.sources).map(([slug, raw]) => [slug, parseFrontmatterFull(raw).rawMetadata])
   ),

@@ -30,6 +30,7 @@ function loadRoute(relativePath, {env = {}, dependencies = {}} = {}) {
         Object.hasOwn(dependencies, specifier) ? dependencies[specifier] : requireFromFile(specifier),
       process: {env: {NODE_ENV: 'production', ...env}},
       Buffer,
+      TextEncoder,
       URL,
       Request,
       Response,

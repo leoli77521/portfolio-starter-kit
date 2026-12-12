@@ -9,10 +9,11 @@ export function verifyBearerSecret(authHeader: string | null, secret: string | u
     return false
   }
 
-  const expected = Buffer.from(`Bearer ${normalizedSecret}`, 'utf8')
-  const actual = Buffer.from(authHeader, 'utf8')
+  const encoder = new TextEncoder()
+  const expected = encoder.encode(`Bearer ${normalizedSecret}`)
+  const actual = encoder.encode(authHeader)
 
-  if (actual.length !== expected.length) {
+  if (actual.byteLength !== expected.byteLength) {
     return false
   }
 

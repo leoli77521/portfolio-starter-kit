@@ -49,6 +49,17 @@ test('every English blog article resolves a non-null compiled MDX module and ren
   }
 })
 
+test('getPostSourcePath resolves every clean slug to an existing source MDX file on disk', () => {
+  const fs = require('node:fs')
+  const blogIndex = require('../app/lib/blog-index.generated.json')
+  const {getPostSourcePath} = require('../app/lib/blog-i18n')
+
+  for (const slug of Object.keys(blogIndex.sources)) {
+    const filePath = getPostSourcePath(slug)
+    assert.ok(fs.existsSync(filePath), `Source file for ${slug} does not exist at ${filePath}`)
+  }
+})
+
 test('word count and reading time handle English, CJK, and Thai content accurately', () => {
   const {countWords, calculateReadingTime} = require('../app/lib/slug-utils')
 

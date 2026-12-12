@@ -13,6 +13,10 @@
 /.open-next/
 /.wrangler/
 /app/lib/mdx-generated/
+/app/lib/blog-index.generated.json
+/app/lib/og-manifest.generated.json
+/app/lib/.og-hashes.generated.json
+/app/lib/cache-version.generated.js
 /app/lib/blog-content.generated.json
 /app/lib/blog-source.generated.json
 /app/lib/blog-translation-metadata.generated.json
@@ -22,6 +26,7 @@
 # production
 /build
 /public/search-index.json
+/public/og/
 
 # misc
 .DS_Store
@@ -34,6 +39,11 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 .local/
+.codex-screens/
+.codex-*.log
+build.log
+package-lock.json
+package.json.backup
 
 # env files
 .env

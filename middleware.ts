@@ -132,6 +132,13 @@ export function middleware(request: NextRequest) {
     redirectReasons.push('double-slash-cleanup')
   }
 
+  if (newPathname !== '/' && newPathname.endsWith('/')) {
+    newPathname = newPathname.slice(0, -1)
+    shouldRedirect = true
+    pathAlreadyModified = true
+    redirectReasons.push('trailing-slash-removal')
+  }
+
   const pathToNormalize = pathAlreadyModified ? newPathname : pathname
   const strippedPath = stripLocaleFromPath(pathToNormalize)
   const activeLocale = strippedPath.locale

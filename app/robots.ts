@@ -1,7 +1,7 @@
 import { baseUrl } from 'app/sitemap'
 import { defaultLocale, locales } from 'app/lib/i18n-paths'
 
-const sharedDisallowRules = ['/api/', '/_next/', '/static/', '*.json']
+const sharedDisallowRules = ['/api/', '/_next/', '/static/', '*.json', '/seo-audit', '/seo-dashboard']
 const allowSeoToolBots = process.env.BLOCK_SEO_TOOL_BOTS !== 'true'
 
 export default function robots() {
@@ -16,8 +16,9 @@ export default function robots() {
         '/static/',
         '*.json',
         '/manifest.json',
-        '/_vercel/',
         '/500',
+        '/seo-audit',
+        '/seo-dashboard',
       ],
     },
     {

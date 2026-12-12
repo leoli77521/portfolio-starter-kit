@@ -75,33 +75,34 @@ export function HomepageStartHere({
 const homepageDirectoryLinks = [
   {
     href: '/ai-models',
-    label: 'AI Models & Benchmarks',
-    description: 'Compare models by benchmark, task, cost, and production fit.',
+    labelKey: 'dirModelsLabel',
+    descKey: 'dirModelsDesc',
   },
   {
     href: '/ai-tools',
-    label: 'AI Tools for Developers',
-    description: 'Choose tools by workflow, review burden, and automation surface.',
+    labelKey: 'dirToolsLabel',
+    descKey: 'dirToolsDesc',
   },
   {
     href: '/ai-coding-agents',
-    label: 'AI Coding Agents',
-    description: 'Study runtimes, permissions, MCP, sessions, and migration practice.',
+    labelKey: 'dirAgentsLabel',
+    descKey: 'dirAgentsDesc',
   },
-]
+] as const
 
 export function HomepageDirectoryLinks() {
   const locale = useLocale()
+  const t = useTranslations('Home')
 
   return (
     <section className="content-section pt-0">
       <div className="mb-8">
-        <p className="section-kicker">Editorial directories</p>
+        <p className="section-kicker">{t('directoriesKicker')}</p>
         <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-slate-950 theme-dark:text-white md:text-4xl">
-          Three clear ways into the AI archive
+          {t('directoriesTitle')}
         </h2>
         <p className="section-copy mt-3 max-w-2xl">
-          Start with the directory that matches your decision: model choice, tool choice, or agent architecture.
+          {t('directoriesBody')}
         </p>
       </div>
 
@@ -114,12 +115,12 @@ export function HomepageDirectoryLinks() {
           >
             <div className="flex items-start justify-between gap-3">
               <h3 className="text-xl font-semibold tracking-[-0.03em] text-slate-950 transition-colors group-hover:text-indigo-700 theme-dark:text-white theme-dark:group-hover:text-indigo-300">
-                {entry.label}
+                {t(entry.labelKey)}
               </h3>
-              <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-slate-400" />
+              <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-indigo-700 theme-dark:group-hover:text-indigo-300" />
             </div>
             <p className="mt-3 text-sm leading-7 text-slate-600 theme-dark:text-slate-300">
-              {entry.description}
+              {t(entry.descKey)}
             </p>
           </Link>
         ))}
